@@ -75060,6 +75060,69 @@
       }
     ]
   },
+  "hBP10-045": {
+    "card_number": "hBP10-045",
+    "name": { "jp": "百灯キョーコ", "en": "Hyakuto Kyoko" },
+    "card_type": "holomem",
+    "colors": [ "red" ],
+    "hp": 190,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "bloom",
+        "name": { "jp": null, "en": "The Only Way to Solve Your Problems Is Head-On!" },
+        "text": {
+          "en": "If your Oshi holomem is <Hyakuto Kyoko>, you may send 1~2 cheers from your archive to this holomem."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "red", "red", "colorless", "colorless" ],
+        "name": { "jp": null, "en": "Overflowing Passion" },
+        "power": "150",
+        "advantage": [ "purple", 50 ],
+        "text": {
+          "en": "Draw cards until your hand has the same number of cards as the number of cheers on your stage."
+        }
+      }
+    ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-045",
+        "manage_id": { },
+        "rarity": "RR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-045_RR.webp", "en": null },
+        "img_hash": "v3|H32=ktkzm6maN88tJm2miWXNpOJZ0GlWWeJbUh/MNpKEnHTWjlRLW0WwpKWVa1poqaWujZpKlLK0lrZWuhWjkaoqXbZUtvE|CYM=192E2F|L=JP",
+        "img_placeholder": "1fIGCshZOFZOlaR2VKZKqIk0USkQNcqahTcmemaQalx2LVGzh6bsVm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C47" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-045",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-045_UR.webp", "en": null },
+        "img_hash": "v3|H32=VuOtzuKqlIvrGLSbGT1MNpkrVmXLMbNbWXXqlDmsaDVP6FZZnSqqQlKVSZq0pdG0aqlJ0rbS1pJwpZWkrRZ+Kaotppc|CYM=1A4E45|L=JP",
+        "img_placeholder": "1dJGEnkqt71nKZdXI1k3bIn9mQ5kEC5UaQl4_l92Qi06tBJI0Ygx7S",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K47" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-046": {
     "card_number": "hBP10-046",
     "name": { "jp": "儒烏風亭らでん", "en": "Juufuutei Raden" },
@@ -75417,6 +75480,54 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      }
+    ]
+  },
+  "hBP10-058": {
+    "card_number": "hBP10-058",
+    "name": { "jp": "水宮枢", "en": "Mizumiya Su" },
+    "card_type": "holomem",
+    "colors": [ "blue" ],
+    "hp": 200,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Mochi is Delicious" },
+        "text": {
+          "en": "Choose 1 of your opponent's back holomem whose HP is reduced by 100 or more. Swap the chosen holomem with your opponent's center holomem."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "blue" ],
+        "name": { "jp": null, "en": "Pyaaaaaa" },
+        "power": "50",
+        "advantage": [ "red", 50 ],
+        "text": {
+          "en": "Attach 1 <Aura> from your archive to this holomem. If your opponent's center holomem requires 5 or more colorless for its baton pass, draw 1 card."
+        }
+      }
+    ],
+    "tags": [ { "en": "#DEV_IS" }, { "en": "#FLOW GLOW" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-058",
+        "manage_id": { },
+        "rarity": "RR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-058_RR.webp", "en": null },
+        "img_hash": "v3|H32=yJpMK7sqja53IpSKTplays7ZS0vSpbNNVrfTtLRbTvObWtRqVLXqlY0qpVhN2gmXaVmalqaWSq1Hy9a1lrSGysol0ko|CYM=1F2029|L=JP",
+        "img_placeholder": "1gXuAlkm26mzJ2eUdgZnxqkprkTcccqrrjRmGSWVC3qYdJF1VIbl3l",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C60" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -75829,6 +75940,67 @@
       }
     ]
   },
+  "hBP10-071": {
+    "card_number": "hBP10-071",
+    "name": { "jp": "熱千めら", "en": "Achichi Mela" },
+    "card_type": "holomem",
+    "colors": [ "purple" ],
+    "hp": 210,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "gift",
+        "name": { "jp": null, "en": "I Won't Fall for Nothin'!" },
+        "text": { "en": "If this holomem is downed, you may return 1 <Achichi Mela> from your archive to your hand." }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "purple", "colorless", "colorless" ],
+        "name": { "jp": null, "en": "I Won't Lose, Ya Hear!" },
+        "power": "150",
+        "advantage": [ "green", 50 ],
+        "text": {
+          "en": "You may return 20 holomem with Gift from your archive to your deck. If returned, shuffle your deck and your opponent gets life -1."
+        }
+      }
+    ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-071",
+        "manage_id": { },
+        "rarity": "RR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-071_RR.webp", "en": null },
+        "img_hash": "v3|H32=DKu3BMhrNIvpUnSwzlrNcBZlCUs0pVlHdh3JakYrwlQqTpZqRtVpddUqarXw1bWq1appWstqLpXpU7S1LcvWCqtS1tI|CYM=282F10|L=JP",
+        "img_placeholder": "1g352ckfR6ZVh9loQ1eVy5eaVdbWTadc8kSVqmuGahZJXlZZdYOtra",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C73" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-071",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-071_UR.webp", "en": null },
+        "img_hash": "v3|H32=lNtSQpnJdCqFTCgsFrd5pF6T1bJMSdmyLGlqljMpYpaXrZZKShUbNKSqy6qqtBKt1VJVVVqhtFQlVaqqqlJXpYUrKlM|CYM=2E2C10|L=JP",
+        "img_placeholder": "1g3p1hohV7TvSGJyNmdnSb_SHbmEjpjskbLbifQm4uwx2b0sf8PO-N",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K73" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-072": {
     "card_number": "hBP10-072",
     "name": { "jp": "鈴鳴つづり", "en": "Suzuna Tsuzuri" },
@@ -76040,6 +76212,69 @@
         "img_placeholder": "1e4aHhWhJ0ZW3oqUislqGWIubk6rWlKpNekVbylWFk0_ZW-mOoDiY5",
         "ogbajoj_sheet_cells": [ [ 505534664, "C79" ] ],
         "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-078": {
+    "card_number": "hBP10-078",
+    "name": { "jp": "鈴鳴つづり", "en": "Suzuna Tsuzuri" },
+    "card_type": "holomem",
+    "colors": [ "yellow" ],
+    "hp": 200,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "gift",
+        "name": { "jp": null, "en": "Secretly Working as a Courier" },
+        "text": {
+          "en": "[Center Position Only] During your opponent's turn, if the number of cheers on your stage is less than your opponent's, this holomem takes -20 Arts damage."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "yellow", "yellow" ],
+        "name": { "jp": null, "en": "Resident Comfort-Type Member" },
+        "power": "110+",
+        "advantage": [ "blue", 50 ],
+        "text": {
+          "en": "If there are 5 or more cheers on your opponent's stage, this Arts gets +50. If there are 7 or more cheers on your opponent's stage, this Arts gets +80 instead."
+        }
+      }
+    ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-078",
+        "manage_id": { },
+        "rarity": "RR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-078_RR.webp", "en": null },
+        "img_hash": "v3|H32=qqotquWqCddrVVbVq1WlqtSqtcrMVlLSSlWStFoMMCmlJpYqpVQuFVrVtIqVNmTVS63qkWpNUJEWm+gkhSto+qpq0lY|CYM=162739|L=JP",
+        "img_placeholder": "1hHyHfZhF62xe8aBW8mGtVbdMy2sqdqjzopmAmRYm-lloaVYZMhUmi",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C80" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-078",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-078_UR.webp", "en": null },
+        "img_hash": "v3|H32=ZLjPSoY7MpKbchLDEydZ7WPJTVWsVEuVnjZLpHOLTCUlzJJqfLW8tPGo0VINT5aqtJRpk9pUnao9WrE0tiSqDStLUpI|CYM=383326|L=JP",
+        "img_placeholder": "1fnh2ckLGiUxWWu5hvdLaJCWsjirzthikjl1AeXObgAH3T-jJI16kv",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K80" ] ],
+        "similarity_index": 2,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": null
