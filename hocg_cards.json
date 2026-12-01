@@ -38246,7 +38246,7 @@
         "img_placeholder": "1iYF7ldk2U3RWJqIZkVIqXchTckrbter0bl5p5MmVaKZcpluWtpmlk",
         "ogbajoj_sheet_cells": [ [ 419749048, "C96" ] ],
         "similarity_index": 5,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10001" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -45467,7 +45467,7 @@
         "img_placeholder": "1inuCgcgycJM5omlR4iGiVcaUcrlVhsdLbtnaan7nWqlGlmWnKqV6-",
         "ogbajoj_sheet_cells": [ [ 419749048, "C113" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10002" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -46355,7 +46355,7 @@
         "img_placeholder": "1h4eBobmiT1yyHlZeGVmdaShSiqSbbcsraZ1ptrnU71qZVbrpSlWHm",
         "ogbajoj_sheet_cells": [ [ 419749048, "C117" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10003" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -51705,7 +51705,7 @@
         "img_placeholder": "1jIWGjjauLnTF5mKdpini4skTljkajyVVtkhp5KlgGRTSVZJbdPopl",
         "ogbajoj_sheet_cells": [ [ 419749048, "C138" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10004" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -55753,7 +55753,7 @@
         "img_placeholder": "1gIp8ffnCEYT1ahnhlmoXWrlaVjScmbdrzW5i2EueLlUVFEdlVptll",
         "ogbajoj_sheet_cells": [ [ 419749048, "C151" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10005" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -61149,7 +61149,7 @@
         "img_placeholder": "1ioZ_pemmUHReZaGd2eIaqcrTrbsSjtlsbk1n6FXlpaZpqlaqVtpeo",
         "ogbajoj_sheet_cells": [ [ 419749048, "C163" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10006" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -62640,7 +62640,7 @@
         "img_placeholder": "1hYB8olmxcZrCHllhmh3emjZSktmDabbhkp3YxVrXUWJNemayb-maJ",
         "ogbajoj_sheet_cells": [ [ 419749048, "C168" ] ],
         "similarity_index": 3,
-        "yuyutei_sell_paths": null,
+        "yuyutei_sell_paths": [ "/hocg/card/ohc04/10007" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": null
       },
@@ -74498,6 +74498,51 @@
         "img_hash": "v3|H32=LqpMzamqXIOTlpeimHSnqOhII2leXThXUlXYlFYTpKzenrRKq1QLpVqpSKsFq0q1Uqkq0KkqUqkPq1B70KJSWfJKUlI|CYM=3B210F|L=JP",
         "img_placeholder": "1fnV1illZEWqvbWWqaZFpXrlUVMSbyadSUllmalVaWJqtlmlWVuWmW",
         "ogbajoj_sheet_cells": [ [ 505534664, "C29" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-028": {
+    "card_number": "hBP10-028",
+    "name": { "jp": "姫森ルーナ", "en": "Himemori Luna" },
+    "card_type": "holomem",
+    "colors": [ "green" ],
+    "hp": 120,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "I'll Give You This" },
+        "text": {
+          "en": "If your Oshi holomem is <Himemori Luna>, you may return 1 item with \"PC\" in its card name from your archive to your hand."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "colorless" ],
+        "name": { "jp": null, "en": "It's a Fair Trade nanora~" },
+        "power": "20",
+        "text": { "en": "If you have an item with \"PC\" in its card name in your archive, draw 1 card." }
+      }
+    ],
+    "tags": [ { "en": "#JP" }, { "en": "#Gen 4" }, { "en": "#Baby" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-028",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-028_C.webp", "en": null },
+        "img_hash": "v3|H32=iqW1qI+aPasvWyyyrWNKUoS0am3SUrOscklS07atdFi3olxLVbRKlauyKtBAmqWlTUmpsqotrtqykgWtSluwpGpJtqQ|CYM=0F261C|L=JP",
+        "img_placeholder": "1hYN8riXKDXRHVQ4u4dHiHbkkUajlkjTjdTlepZdZmlaWSVmlrmZhm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C30" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
