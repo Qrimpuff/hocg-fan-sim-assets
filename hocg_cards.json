@@ -58431,7 +58431,7 @@
     "oshi_skills": [
       {
         "kind": "stage",
-        "name": { "jp": "準備は出来てるよね!", "en": "Are You Ready?" },
+        "name": { "jp": "準備は出来てるよね!", "en": "Whether You're Ready or Not!" },
         "text": {
           "jp": "自分の[〈フワワ・アビスガード〉と〈モココ・アビスガード〉]に付いている赤エールすべては、青エールとしても扱う。",
           "en": "All red cheers attached to your [<Fuwawa Abyssgard> and <Mococo Abyssgard>] are also regarded as blue cheers."
@@ -58442,7 +58442,7 @@
         "name": { "jp": "みんなの笑顔はモココが守る!", "en": "Mococo Will Protect Everyone's Smiles!" },
         "text": {
           "jp": "[ターンに1回]自分のステージに赤エールがあるなら、自分のアーカイブの#Adventを持つホロメン1枚を手札に戻す。青エールがあるなら、自分のアーカイブのエール1枚を自分の#Adventを持つホロメンに送る。",
-          "en": "[1/Turn] If you have red cheer on your stage, return 1 holomem with #Advent from your archive to hand. If you have blue cheer on your stage, send 1 cheer from your archive to your holomem with #Advent."
+          "en": "[1/Turn] If your stage has a red cheer, return 1 holomem with #Advent from your archive to your hand. If your stage has a blue cheer, send 1 cheer from your archive to your holomem with #Advent."
         }
       }
     ],
@@ -61761,17 +61761,17 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "けはいあり183cm", "en": "183cm With Aura" },
+        "name": { "jp": "けはいあり183cm", "en": "183 cm with Aura" },
         "text": {
           "jp": "自分のステージのエール1枚をアーカイブできる:自分のデッキから、〈けはい〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
-          "en": "You may archive 1 cheer from your stage: Reveal 1 <Aura> from your deck, and add it to hand. Then, shuffle the deck."
+          "en": "You may archive 1 cheer from your stage: Reveal 1 <Aura> from your deck, and add it to your hand. Shuffle your deck."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "つよい。でかい。大きい。", "en": "Big. Huge. Strong." },
+        "name": { "jp": "つよい。でかい。大きい。", "en": "Strong. Big. Large." },
         "power": "30"
       }
     ],
@@ -62272,7 +62272,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "FUWAMOCOとなら大丈夫", "en": "With FUWAMOCO, Everything Will Be Okay" },
+        "name": { "jp": "FUWAMOCOとなら大丈夫", "en": "You'll Be Alright with FUWAMOCO" },
         "text": {
           "jp": "自分のアーカイブのエール1枚を自分の#Adventを持つホロメンに送る。",
           "en": "Send 1 cheer from your archive to your holomem with #Advent."
@@ -64738,14 +64738,14 @@
         "name": { "jp": "ドリーミングエール", "en": "Dreaming Cheer" },
         "text": {
           "jp": "自分のアーカイブのエール1～2枚を自分のセンターホロメンの[〈不知火フレア〉か#ENを持つホロメン]に送れる。",
-          "en": "You may send 1~2 cheers from your archive to your [<Shiranui Flare> or holomem with #EN] center holomem."
+          "en": "You may send 1~2 cheers from your archive to your center holomem [<Shiranui Flare> or center holomem with #EN]."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless", "colorless" ],
-        "name": { "jp": "夢から醒めたら", "en": "Waking From My Dream" },
+        "name": { "jp": "夢から醒めたら", "en": "Waking up from a Dream" },
         "power": "90",
         "advantage": [ "blue", 50 ]
       }
@@ -65177,12 +65177,12 @@
   },
   "hBP08-095": {
     "card_number": "hBP08-095",
-    "name": { "jp": "破滅の呪文", "en": "Doom" },
+    "name": { "jp": "破滅の呪文", "en": "Destruction Spell" },
     "card_type": { "support": "event" },
     "limited": true,
     "text": {
       "jp": "このカードは、自分のステージのホロメン全員が#ENを持つホロメンで、自分のライフが3以下でなければ使えない。\n\nお互いのセンターホロメンとコラボホロメンに特殊ダメージ50を与える。ただし、この能力でダウンしてもライフは減らない。",
-      "en": "This card can only be used if all holomem on your stage have #EN and you have 3 or less life.\n\nDeal 50 special damage to both players' center holomem and collab holomem. However, a player's life does not reduce even if downed."
+      "en": "This card can only be used if all holomem on your stage are holomem with #EN and your life is 3 or less.\n\nDeal 50 special damage to both players' center holomem and collab holomem. However, life is not reduced even if downed by this ability."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -75034,6 +75034,44 @@
       }
     ]
   },
+  "hBP10-041": {
+    "card_number": "hBP10-041",
+    "name": { "jp": "カエラ・コヴァルスキア", "en": "Kaela Kovalskia" },
+    "card_type": "holomem",
+    "colors": [ "red" ],
+    "hp": 170,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "holoh3ro Assemble!" },
+        "text": {
+          "en": "Look at the top 3 cards of your deck. Reveal 1 holomem with #ID Gen 3 from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order."
+        }
+      }
+    ],
+    "arts": [ { "cheers": [ "colorless" ], "name": { "jp": null, "en": "Kaela is COOL" }, "power": "30" } ],
+    "tags": [ { "en": "#ID" }, { "en": "#ID Gen 3" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-041",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-041_U.webp", "en": null },
+        "img_hash": "v3|H32=7Kprzq4ptI6zVdLWpcqr1GVqrK0aE1JJUmfWClpITjWtzpYtlbRZLqpUaFFVq23L1bIqvGpVqlpNS6S0pVKiSukqtKg|CYM=32391F|L=JP",
+        "img_placeholder": "1dn6CRnzdr8G61p1QbVno4cVxmjpuSSdkaTUDVdq6J2WZa9l5gqeld",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C43" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-042": {
     "card_number": "hBP10-042",
     "name": { "jp": "モココ・アビスガード", "en": "Mococo Abyssgard" },
@@ -75214,6 +75252,44 @@
         "img_hash": "v3|H32=qqpNqoukJTmbJDZNs1qUzizak/JMklu1WjFaFTZJtpCmWVxKLUoqtVKl6bJLlba0lYqiWZKUpapKV1WqtEq0j7astOE|CYM=10273B|L=JP",
         "img_placeholder": "1fH6KscRCL7U9QNupQqouZdLsiqUbtUdcZcmKaZapThquKhl2ZWW9N",
         "ogbajoj_sheet_cells": [ [ 505534664, "C48" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-047": {
+    "card_number": "hBP10-047",
+    "name": { "jp": "儒烏風亭らでん", "en": "Juufuutei Raden" },
+    "card_type": "holomem",
+    "colors": [ "blue" ],
+    "hp": 120,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Well, See You There" },
+        "text": {
+          "en": "Look at your holo Power, reveal 1 support card with #Culture from among them, and add it to your hand. Shuffle your holo Power. If you went second and it is your first turn, draw 1 card."
+        }
+      }
+    ],
+    "arts": [ { "cheers": [ "colorless" ], "name": { "jp": null, "en": "The Explanation Begins" }, "power": "20" } ],
+    "tags": [ { "en": "#DEV_IS" }, { "en": "#ReGLOSS" }, { "en": "#Alcohol" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-047",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-047_U.webp", "en": null },
+        "img_hash": "v3|H32=rKoGaamKJK4JKimW1yraVpJ00JqaVfAcWlVtKXpVSiGu2tQtFlXpaqXqKtqtqVWTVb260vpqKr1aK6LVWqWSVtkqUu0|CYM=161B3A|L=JP",
+        "img_placeholder": "1cHeGkmverIzFCqPk1uHhmWUhcbjMScVTUupTUeKZaKKrZVdpZ7HMl",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C49" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
@@ -76679,6 +76755,36 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      }
+    ]
+  },
+  "hBP10-088": {
+    "card_number": "hBP10-088",
+    "name": {
+      "jp": "お届け先 (ターゲット) は--あなた, ですねっ?",
+      "en": "The Recipient (Target) Is... You, Right?"
+    },
+    "card_type": { "support": "event" },
+    "limited": true,
+    "text": {
+      "en": "This card can only be used if all holomem on your stage are holomem with #ASOBI★MAWARI-TAI!.\n\nDraw 2 cards. If the number of cheers on your stage is less than your opponent's, deal 20 special damage to 1 of your opponent's holomem."
+    },
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-088",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-088_U.webp", "en": null },
+        "img_hash": "v3|H32=JrerutSSoJKTklaSQ5pDy0VKbEsrbbxlrG6sbN1uXGpLbZJF83ksmhg4ZZuOfi2LfnCJLsLDqWiCh6kqCjQkm/6DLtg|CYM=0A2617|L=JP",
+        "img_placeholder": "1hYJ8SlZFsJ2wnNgh5SH1kMTckVykcajkadqqqaqnYtuol5kkzFLNX",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C90" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
