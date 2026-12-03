@@ -58370,10 +58370,10 @@
     "oshi_skills": [
       {
         "kind": "stage",
-        "name": { "jp": "Justiceの古代自動人形", "en": "Justice's Ancient Automaton" },
+        "name": { "jp": "Justiceの古代自動人形", "en": "Ancient Automaton of Justice" },
         "text": {
           "jp": "自分の〈セシリア・イマーグリーン〉全員は、リセットステップでアクティブにならない。",
-          "en": "All of your <Cecilia Immergreen> are not set to active during your reset phase."
+          "en": "All of your <Cecilia Immergreen> do not become active during the reset phase."
         }
       },
       {
@@ -58381,7 +58381,7 @@
         "name": { "jp": "SPIN TO WIN!", "en": "SPIN TO WIN!" },
         "text": {
           "jp": "[ターンに1回]自分のエールデッキの上から2枚を自分のお休みしている〈セシリア・イマーグリーン〉に割り振って送る。その後、この能力でエールを送られたホロメン全員をアクティブにする。",
-          "en": "[1/Turn] Send the top 2 cards of your cheer deck divided as you choose to your resting <Cecilia Immergreen>. Then, set all holomem who received cheers from this ability to active."
+          "en": "[1/Turn] Send the top 2 cards of your cheer deck divided as you choose to your resting <Cecilia Immergreen>. Set all holomem sent cheers this way to active."
         }
       }
     ],
@@ -59199,22 +59199,22 @@
     "keywords": [
       {
         "type": "gift",
-        "name": { "jp": "勝利のティータイム", "en": "Victory Tea Time" },
+        "name": { "jp": "勝利のティータイム", "en": "Tea Time After Victory" },
         "text": {
           "jp": "このホロメンが相手のホロメンをダウンさせた時、自分のデッキの上から1枚をホロパワーにする。",
-          "en": "When this holomem downs your opponent's holomem, put the top card of your deck as holo power."
+          "en": "If this holomem downed your opponent's holomem, put the top card of your deck as holo Power."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "white", "colorless" ],
-        "name": { "jp": "萌え萌えキュンしちゃった？", "en": "Did it Make Your Heart Flutter?" },
+        "name": { "jp": "萌え萌えキュンしちゃった？", "en": "Can You Feel the Moe Moe Kyun?" },
         "power": "70+",
         "advantage": [ "purple", 50 ],
         "text": {
           "jp": "このホロメンに紫エールが付いているなら、このアーツ+50。",
-          "en": "If this holomem has purple cheer attached, this Arts gets +50."
+          "en": "If a purple cheer is attached to this holomem, this Arts gets +50."
         }
       }
     ],
@@ -60746,10 +60746,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "FUWAMOCOを信じて！", "en": "Trust in FUWAMOCO!" },
+        "name": { "jp": "FUWAMOCOを信じて！", "en": "Believe in FUWAMOCO!" },
         "text": {
           "jp": "自分が後攻で最初のターンなら、自分のデッキから、Debutホロメンの[〈フワワ・アビスガード〉と〈モココ・アビスガード〉]1枚ずつをステージに出す。そしてデッキをシャッフルする。",
-          "en": "If you went second and it is your first turn, place 1 debut holomem [<Fuwawa Abyssgard> and/or <Mococo Abyssgard>] each from your deck on stage. Then, shuffle the deck."
+          "en": "If you went second and it is your first turn, search 1 Debut holomem <Fuwawa Abyssgard> and 1 Debut holomem <Mococo Abyssgard> from your deck, and place them on your stage. Shuffle your deck."
         }
       }
     ],
@@ -65510,7 +65510,7 @@
     "card_type": { "support": "tool" },
     "text": {
       "jp": "このツールが付いているホロメンのアーツ+10。\n\n◆Buzzホロメンに付いていたら能力追加\n[ターンに1回]このホロメンが相手のホロメンをダウンさせた時、自分のデッキを2枚引く。\n\nツールは、自分のホロメン1人につき1枚だけ付けられる。",
-      "en": "The holomem this tool is attached to gets Arts+10.\n\n◆Additional ability if attached to a Buzz holomem\n[1/Turn]When this holomem downs your opponent's holomem, draw 2 cards.\n\nOnly 1 tool can be attached to each of your holomem."
+      "en": "The holomem this tool is attached to gets Arts+10.\n\n◆Additional ability if attached to Buzz holomem\n[1/Turn] If this holomem downed your opponent's holomem, draw 2 cards.\n\nOnly 1 tool can be attached to each of your holomem."
     },
     "tags": [ { "jp": "#Buzzグッズ", "en": "#Buzz Merch" } ],
     "max_amount": { "jp": 4 },
@@ -73964,6 +73964,51 @@
       }
     ]
   },
+  "hBP10-011": {
+    "card_number": "hBP10-011",
+    "name": { "jp": "獅白ぼたん", "en": "Shishiro Botan" },
+    "card_type": "holomem",
+    "colors": [ "white" ],
+    "hp": 170,
+    "bloom_level": "first",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Fight..." },
+        "text": {
+          "en": "Search 1 <Shishiro Botan's Arcade Controller> from your deck, and attach it to your <Shishiro Botan>. Shuffle your deck."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "white" ],
+        "name": { "jp": null, "en": "Mash!" },
+        "power": "10",
+        "text": { "en": "[1/Turn] After using this Arts, you may use this Arts once more." }
+      }
+    ],
+    "tags": [ { "en": "#JP" }, { "en": "#Gen 5" }, { "en": "#Kemomimi" }, { "en": "#Shooter" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-011",
+        "manage_id": { },
+        "rarity": "R",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-011_R.webp", "en": null },
+        "img_hash": "v3|H32=pKIIpTYiSlxSW9Ra8N61prSYpaYtpbZ6SmVvS0p5c6urVLRqLVqrL1LXVavZImrRKh/StPWqSlVkqTSLtrRSpVKlYGk|CYM=382609|L=JP",
+        "img_placeholder": "1e3p6dm1N7JYvGt7KJmXZ5rX0jdUVsscbldmYRTiXamZqZlpmidmyq",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C13" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-012": {
     "card_number": "hBP10-012",
     "name": { "jp": "獅白ぼたん", "en": "Shishiro Botan" },
@@ -75118,6 +75163,42 @@
       }
     ]
   },
+  "hBP10-043": {
+    "card_number": "hBP10-043",
+    "name": { "jp": "百灯キョーコ", "en": "Hyakuto Kyoko" },
+    "card_type": "holomem",
+    "colors": [ "red" ],
+    "hp": 110,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "No Time for Thinking!" },
+        "text": { "en": "If you have 2 or more cheers on your stage, draw 1 card." }
+      }
+    ],
+    "arts": [ { "cheers": [ "red" ], "name": { "jp": null, "en": "Police On the Case!" }, "power": "30" } ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-043",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-043_C.webp", "en": null },
+        "img_hash": "v3|H32=2qZJSpmsvaakiTmnpGkro05CMsxaUzKdEvfeMfY83CHuPKxKWVFYUa2VpNJSS1ql1KKStKpdqlrWKqSlpZVWubVqUqs|CYM=10444F|L=JP",
+        "img_placeholder": "1fY2KmeXSM9OlWZotHk6Z7UpaS_yGRylckkU5kVkoS7b1ap7pYVZ07",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C45" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-044": {
     "card_number": "hBP10-044",
     "name": { "jp": "百灯キョーコ", "en": "Hyakuto Kyoko" },
@@ -75872,8 +75953,31 @@
   "hBP10-065": {
     "card_number": "hBP10-065",
     "name": { "jp": "一条莉々華", "en": "Ichijou Ririka" },
-    "card_type": "other",
+    "card_type": "holomem",
+    "colors": [ "purple" ],
     "hp": 210,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "bloom",
+        "name": { "jp": null, "en": "Drunken Wakame" },
+        "text": {
+          "en": "[Center Position Only] If your life has been reduced from your initial life by 4 or more, return 1 cheer from your opponent's center holomem to the bottom of the cheer deck. If returned, send the top card of your cheer deck to this holomem."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "purple", "purple", "colorless" ],
+        "name": { "jp": null, "en": "I'm Weally Shorry." },
+        "power": "120+",
+        "advantage": [ "yellow", 50 ],
+        "text": {
+          "en": "If your life has been reduced from your initial life by 4 or more, this Arts gets +60. If your life has been reduced from your initial life by 6 or more, this Arts gets +100 instead."
+        }
+      }
+    ],
+    "tags": [ { "en": "#DEV_IS" }, { "en": "#ReGLOSS" }, { "en": "#Cooking" }, { "en": "#Language" } ],
     "baton_pass": [ "colorless", "colorless" ],
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -76224,6 +76328,44 @@
         "img_hash": "v3|H32=qqnciqnpWbTToynX1rmr0izZ0iUsUiJl0lZq8VYO0OpusKQsUllKVau00pKtqdSytbYla6rUalpKCekt1aqsldJK0lI|CYM=043D59|L=JP",
         "img_placeholder": "1g4WQtYZSUYpLlGnllhqZmTkcjgfyzwTniULUhhbXqRR_eiWteFEqr",
         "ogbajoj_sheet_cells": [ [ 505534664, "C75" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-074": {
+    "card_number": "hBP10-074",
+    "name": { "jp": "鈴鳴つづり", "en": "Suzuna Tsuzuri" },
+    "card_type": "holomem",
+    "colors": [ "yellow" ],
+    "hp": 170,
+    "bloom_level": "first",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Where Was That Letter I Was Supposed to Deliver?" },
+        "text": {
+          "en": "Draw 1 card. If the number of cheers on your stage is less than your opponent's, draw 2 cards instead, and return 1 card from your hand to the bottom of your deck."
+        }
+      }
+    ],
+    "arts": [ { "cheers": [ "yellow" ], "name": { "jp": null, "en": "I Ate It Without Reading It!" }, "power": "30" } ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-074",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-074_C.webp", "en": null },
+        "img_hash": "v3|H32=KquNrpq6I6mWFlN5pJdRmmyltJpvZbBVUllKbVNbViU5jqpFlbVWrqtGoNJJPWTRUipraZZKKqmt1nSRaqViSVIqVqU|CYM=04505D|L=JP",
+        "img_placeholder": "1epGMgXreEcq6zaCznt2V1b0bbz2clYcXibFRkGSTVWyeG1O2VaQag",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C76" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
