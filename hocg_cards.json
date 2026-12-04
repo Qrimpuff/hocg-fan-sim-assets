@@ -55605,7 +55605,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "共に歩んできた軌跡", "en": "The Frontier Sprirt Along Our Path" },
+        "name": { "jp": "共に歩んできた軌跡", "en": "The Frontier Spirit Along Our Path" },
         "text": {
           "jp": "このターンの間、自分のステージの異なるカード名の#0期生を持つホロメン1人につき、このホロメンのアーツ+20。",
           "en": "During this turn, this holomem gets Arts+20 for each differently named holomem with #Gen 0 on your stage."
@@ -55634,7 +55634,7 @@
         "illustrator": "のずみ",
         "products": { "jp": [ "hBP07" ], "en": [ "hBP07" ] },
         "img_path": { "jp": "hBP07/hBP07-068_U.webp", "en": "hBP07/EN_hBP07-068_U.webp" },
-        "img_last_modified": { "jp": "Thu, 05 Mar 2026 09:01:11 GMT", "en": "Fri, 13 Nov 2026 07:01:24 GMT" },
+        "img_last_modified": { "jp": "Thu, 05 Mar 2026 09:01:11 GMT", "en": "Fri, 04 Dec 2026 07:02:41 GMT" },
         "img_hash": "v3|H32=io50opeqpapt64vLzuRrTdS7WlWmk1qUejfKlCYl1CQsTahknVZaBXWybpFaVVSqba2qdKurhYqlSxraUlOlKkurilY|CYM=023427|L=JP",
         "img_placeholder": "1f4WApXROjZY9Kt71Fp4h4TqTZrUjtZcjTSXlovlImaWUGWUIpIaVY",
         "ogbajoj_sheet_cells": [ [ 337784829, "C69" ] ],
@@ -55650,7 +55650,7 @@
         "illustrator": "のずみ",
         "products": { "jp": [ "hBP07" ], "en": [ "hBP07" ] },
         "img_path": { "jp": "hBP07/hBP07-068_S.webp", "en": "hBP07/EN_hBP07-068_S.webp" },
-        "img_last_modified": { "jp": "Thu, 12 Mar 2026 08:07:10 GMT", "en": "Fri, 13 Nov 2026 07:01:24 GMT" },
+        "img_last_modified": { "jp": "Thu, 12 Mar 2026 08:07:10 GMT", "en": "Fri, 04 Dec 2026 07:02:39 GMT" },
         "img_hash": "v3|H32=io50opeqpapt66vLzuRrTfS7WlWmk1qUejfKlCYl1AQsTahknVZaBVWybpFaXVaqba2q1KurhYqkSxLaUlOlKkurilY|CYM=023426|L=JP",
         "img_placeholder": "1f4WApXROjZW9Kt71Fp4h4TqTZrUjtZccTSXlovlImaWUGWUIpIaVY",
         "ogbajoj_sheet_cells": null,
@@ -58845,7 +58845,7 @@
         "name": { "jp": "Promise of Spring", "en": "Promise of Spring" },
         "text": {
           "jp": "自分が後攻で最初のターンなら、自分のステージの#Promiseを持つホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+30。さらに、自分のステージに紫エールがあるなら、自分のデッキを1枚引く。",
-          "en": "If you went second and it is your first turn, choose 1 holomem on your stage with #Promise. During this turn, the chosen holomem gets Arts+30. Then, if there is purple cheer on your stage, draw 1 card."
+          "en": "If you went second and it is your first turn, choose 1 holomem with #Promise on your stage. During this turn, the chosen holomem gets Arts+30. Additionally, if your stage has a purple cheer, draw 1 card."
         }
       }
     ],
@@ -60082,7 +60082,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "喫茶の時間", "en": "Café Time" },
+        "name": { "jp": "喫茶の時間", "en": "Time for Tea" },
         "text": {
           "jp": "自分のお休みしている#Justiceを持つホロメンが2人以上いるなら、このターンの間、自分のステージのホロメン全員のアーツ+20。",
           "en": "If you have 2 or more resting holomem with #Justice, during this turn, all holomem on your stage get Arts+20."
@@ -60092,7 +60092,7 @@
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "休憩も大事でしょ？", "en": "Isn't It Important to Take Breaks?" },
+        "name": { "jp": "休憩も大事でしょ？", "en": "It's Important to Take Breaks, Right?" },
         "power": "30"
       }
     ],
@@ -63001,7 +63001,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "荒事上等", "en": "Large Problems" },
+        "name": { "jp": "荒事上等", "en": "Bring It On" },
         "text": {
           "jp": "自分の手札1枚をアーカイブできる:相手のセンターホロメンかコラボホロメンに特殊ダメージ30を与える。",
           "en": "You may archive 1 card from your hand: Deal 30 special damage to your opponent's center holomem or collab holomem."
@@ -63011,11 +63011,11 @@
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "眠らない街の仕事屋", "en": "Odd Jobs in the Sleepless City" },
+        "name": { "jp": "眠らない街の仕事屋", "en": "Professional in a City That Never Sleeps" },
         "power": "20",
         "text": {
           "jp": "自分のデッキから、〈ルイ友〉1枚を自分のホロメンに付ける。そしてデッキをシャッフルする。",
-          "en": "Attach 1 <Lui-tomo> from your deck to 1 of your holomem. Then, shuffle the deck."
+          "en": "Search 1 <Lui-Tomo> from your deck, and attach it to your holomem. Shuffle your deck."
         }
       }
     ],
@@ -65815,7 +65815,7 @@
   },
   "hBP08-109": {
     "card_number": "hBP08-109",
-    "name": { "jp": "ルイ友", "en": "Lui-tomo" },
+    "name": { "jp": "ルイ友", "en": "Lui-Tomo" },
     "card_type": { "support": "fan" },
     "text": {
       "jp": "このファンが付いているホロメンのアーツ+10。\n\n相手のターンで、このファンが付いているホロメンがダウンした時、このファンが付いているホロメンの[赤エールか紫エール]1枚を自分の他のホロメンに付け替える。\n\nこのファンは、自分の〈鷹嶺ルイ〉だけに付けられ、1人につき何枚でも付けられる。",
@@ -74280,6 +74280,51 @@
         "img_hash": "v3|H32=UvSXKHDKhHFoSqxSrUgdR6WMX2WtrMu6KG3LtUtrQh2LR5Zqm06qNbRmNZV0sWmqaiWlliVdVLVg2emq0tLUVHat8so|CYM=041833|L=JP",
         "img_placeholder": "1cX2Hcg5mcG4xze2Y4h4aXlMc0birrTkjrbtamWqqqimbZWiia2VF2",
         "ogbajoj_sheet_cells": [ [ 505534664, "C21" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-020": {
+    "card_number": "hBP10-020",
+    "name": { "jp": "アユンダ・リス", "en": "Ayunda Risu" },
+    "card_type": "holomem",
+    "colors": [ "green" ],
+    "hp": 120,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Wide Vocal Range" },
+        "text": {
+          "en": "If your stage has green, blue, and yellow cheers, search 1 Debut holomem <Ayunda Risu> from your deck, and place it on your stage. Shuffle your deck."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "colorless" ],
+        "name": { "jp": null, "en": "Listen to Risu's Song!" },
+        "power": "20",
+        "text": { "en": "If a green cheer is attached to this holomem, draw 1 card." }
+      }
+    ],
+    "tags": [ { "en": "#ID" }, { "en": "#ID Gen 1" }, { "en": "#Kemomimi" }, { "en": "#Singing" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-020",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-020_C.webp", "en": null },
+        "img_hash": "v3|H32=4qqTTLXppaqrS2yrjZpJeEqXUrUa1zJFMi04RVI01GGvMNJMVYHIpqbsLtrpVUaXWrVo20pTKlqpkgIPtao0qWmttCg|CYM=1D222A|L=JP",
+        "img_placeholder": "1eH2DrXbGEYxB3d4u2ZlZWTscbkZcjiddVl2IjWW5mrpmmVapWVZl5",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C22" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
