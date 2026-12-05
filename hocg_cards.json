@@ -58777,19 +58777,19 @@
     "oshi_skills": [
       {
         "holo_power": 2,
-        "name": { "jp": "奏でるメロディー", "en": "Kanade Melody" },
+        "name": { "jp": "奏でるメロディー", "en": "Playing That Melody" },
         "text": {
           "jp": "[ターンに1回]自分のターンが終了する時、このターンに自分の〈音乃瀬奏〉がセンターポジションでアーツを使っていたなら使える:自分のセンターホロメンと自分の#ReGLOSSを持つバックホロメン1人を交代させる。",
-          "en": "[1/Turn] Usable at the end of your turn if your center holomem <Otonose Kanade> used Arts during this turn: Swap your center holomem with 1 of your back holomem with #ReGLOSS."
+          "en": "[1/Turn] Usable at the end of your turn, if your <Otonose Kanade> used Arts in the center position this turn: Swap your center holomem with 1 of your back holomem with #ReGLOSS."
         }
       },
       {
         "kind": "special",
         "holo_power": 1,
-        "name": { "jp": "ぱちぱちありがとう！", "en": "Thank You for the Applause!" },
+        "name": { "jp": "ぱちぱちありがとう！", "en": "Thanks for the Applause!" },
         "text": {
           "jp": "[ゲームに1回]自分のエールデッキの上から3枚を自分のセンターホロメンの〈音乃瀬奏〉に送る。このターンが終了する時、自分のステージのエール3枚をアーカイブする。",
-          "en": "[1/Game] Send the top 3 cards of your cheer deck to your center holomem <Otonose Kanade>. At the end of this turn, archive 3 cheers on your stage."
+          "en": "[1/Game] Send the top 3 cards of your cheer deck to your center holomem <Otonose Kanade>. At the end of this turn, archive 3 cheers from your stage."
         }
       }
     ],
@@ -58864,7 +58864,9 @@
         }
       }
     ],
-    "arts": [ { "cheers": [ "colorless" ], "name": { "jp": "芽吹く春", "en": "Budding Spring" }, "power": "30" } ],
+    "arts": [
+      { "cheers": [ "colorless" ], "name": { "jp": "芽吹く春", "en": "Blooming in Spring" }, "power": "30" }
+    ],
     "tags": [
       { "jp": "#EN", "en": "#EN" },
       { "jp": "#Promise", "en": "#Promise" },
@@ -60030,7 +60032,7 @@
     "keywords": [
       {
         "type": "gift",
-        "name": { "jp": "グーテ・ライゼ -良き旅を-", "en": "Gute Reise -Have a Nice Trip-" },
+        "name": { "jp": "グーテ・ライゼ -良き旅を-", "en": "Gute Reise -Have a Good Trip-" },
         "text": {
           "jp": "[センターポジション・コラボポジション限定]相手のメインステップの間、自分のお休みしている〈セシリア・イマーグリーン〉全員のHPは相手の能力で減らず、変動しない。",
           "en": "[Center Position・Collab Position Only] During your opponent's main phase, the HP of all of your resting <Cecilia Immergreen> cannot be reduced or changed by your opponent's abilities."
@@ -60040,9 +60042,9 @@
     "arts": [
       {
         "cheers": [ "green" ],
-        "name": { "jp": "風の赴くままに", "en": "Wherever the Wind Takes You" },
+        "name": { "jp": "風の赴くままに", "en": "As the Wind Blows" },
         "power": "60",
-        "text": { "jp": "このホロメンをお休みさせる。", "en": "Rest this holomem." }
+        "text": { "jp": "このホロメンをお休みさせる。", "en": "Set this holomem to resting." }
       }
     ],
     "tags": [
@@ -61917,10 +61919,10 @@
     "keywords": [
       {
         "type": "gift",
-        "name": { "jp": "君に任せちゃおうかな？", "en": "Should I Leave It to You?" },
+        "name": { "jp": "君に任せちゃおうかな？", "en": "Maybe I Should Just Leave It to You?" },
         "text": {
           "jp": "相手のターンで、このホロメンがダウンした時、自分のエールデッキの上から1枚を自分のバックホロメンに送る。",
-          "en": "During your opponent's turn, when this holomem is downed, send the top card of your cheer deck to your back holomem."
+          "en": "During your opponent's turn, if this holomem is downed, send the top card of your cheer deck to 1 of your back holomem."
         }
       }
     ],
@@ -63408,10 +63410,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "夏の訪れ", "en": "Arrival of Summer" },
+        "name": { "jp": "夏の訪れ", "en": "Summer Has Arrived" },
         "text": {
           "jp": "自分のステージに#絵を持つホロメンが3人以上いるなら、自分のデッキを1枚引く。",
-          "en": "If there are 3 or more holomem with #Painting on your stage, draw 1 card."
+          "en": "If your stage has 3 or more holomem with #Painting, draw 1 card."
         }
       }
     ],
@@ -63420,7 +63422,7 @@
         "cheers": [ "colorless" ],
         "name": {
           "jp": "うまくいったでしょ、もっといけるよ",
-          "en": "That Went Well, But We Can Do Better"
+          "en": "This Can Work, so Let's Do More"
         },
         "power": "30"
       }
@@ -75616,6 +75618,54 @@
       }
     ]
   },
+  "hBP10-052": {
+    "card_number": "hBP10-052",
+    "name": { "jp": "儒烏風亭らでん", "en": "Juufuutei Raden" },
+    "card_type": "holomem",
+    "colors": [ "blue" ],
+    "hp": 220,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "gift",
+        "name": { "jp": null, "en": "Drawn in By Your Charm" },
+        "text": {
+          "en": "During your turn, when this holomem is placed in your archive from your holo Power, add this holomem to your hand."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "blue", "blue", "colorless", "colorless" ],
+        "name": { "jp": null, "en": "So Elegant!" },
+        "power": "120",
+        "advantage": [ "red", 50 ],
+        "text": {
+          "en": "If your Oshi holomem is <Juufuutei Raden>, you may archive 3 of your holo Power: If you have 5 or more support cards with #Culture in your archive, deal 100 special damage to 2 of your opponent's holomem other than Debut."
+        }
+      }
+    ],
+    "tags": [ { "en": "#DEV_IS" }, { "en": "#ReGLOSS" }, { "en": "#Alcohol" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-052",
+        "manage_id": { },
+        "rarity": "RR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-052_RR.webp", "en": null },
+        "img_hash": "v3|H32=mKo2q5nqMhSpWiYWK31sqpqlSelSlYtNVhXrkVIvbKP2IlQqalWmplWqS1WWtLWUJWkq1aDVSlrVkmK1FapwuKqlalk|CYM=1C2D22|L=JP",
+        "img_placeholder": "1dX19fljP6I5SId4VYyWq4lz10UfjcVsrULnuLlWlWq4QURWmaKlJ5",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C54" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-053": {
     "card_number": "hBP10-053",
     "name": { "jp": "常闇トワ", "en": "Tokoyami Towa" },
@@ -76207,6 +76257,42 @@
         "img_hash": "v3|H32=qi5aV7VqLavyU62qSpO7TEqX0lY3rVJTtNlGoemaZpGNrqxtVqypVZLS1pphkVKrqVFKrS9LrSbp1Vab6WnWmkKF0ko|CYM=063933|L=JP",
         "img_placeholder": "1foiApidOMHwxaip2XmKhHkbkUjibatjrjtaZpW1aZOg7ebqnZUWTX",
         "ogbajoj_sheet_cells": [ [ 505534664, "C70" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
+  "hBP10-069": {
+    "card_number": "hBP10-069",
+    "name": { "jp": "熱千めら", "en": "Achichi Mela" },
+    "card_type": "holomem",
+    "colors": [ "purple" ],
+    "hp": 130,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "gift",
+        "name": { "jp": null, "en": "\"Asobi\" Heart" },
+        "text": { "en": "[1/Turn] When this holomem takes Arts damage, draw 1 card." }
+      }
+    ],
+    "arts": [ { "cheers": [ "purple" ], "name": { "jp": null, "en": "Girl with a Mask" }, "power": "30" } ],
+    "tags": [ { "en": "#ASOBI★MAWARI-TAI!" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-069",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-069_C.webp", "en": null },
+        "img_hash": "v3|H32=iKoy0UzqjbJmTM2KpjRZSZaSKmV2iWrXaglMpVtWlKZKRapVVlWspK1KVoVSaulpS5u2WiTJknKyVFrrpaSmVSq1spY|CYM=3B2909|L=JP",
+        "img_placeholder": "1g3VzhdTB73zJvl3VJuZmKjTjraVKeTbzaUpaYl2lqWVem0tVZleiW",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C71" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
