@@ -60457,17 +60457,17 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "一歩ずつ", "en": "Step By Step" },
+        "name": { "jp": "一歩ずつ", "en": "Every Step They Take" },
         "text": {
           "jp": "自分の手札の#ID2期生を持つホロメン1枚をアーカイブできる:自分のエールデッキの上から1枚を自分のバックホロメンに送る。",
-          "en": "You may archive 1 holomem with #ID Gen 2 from your hand: Send the top card of your cheer deck to your back holomem."
+          "en": "You may archive 1 holomem with #ID Gen 2 from your hand: Send the top card of your cheer deck to 1 of your back holomem."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "以後　お見知りおきを…", "en": "Please Keep This in Mind..." },
+        "name": { "jp": "以後　お見知りおきを…", "en": "Please to Meet You Acquaintance..." },
         "power": "10"
       }
     ],
@@ -60528,7 +60528,7 @@
         "name": { "jp": "SPY-C1000", "en": "SPY-C1000" },
         "text": {
           "jp": "[センターポジション・コラボポジション限定][ターンに1回]自分のターンで、自分のエールがアーカイブに置かれた時、自分のデッキを1枚引く。",
-          "en": "[Center Position・Collab Position Only][1/Turn] During your turn, when your cheer is moved to archive, draw 1 card."
+          "en": "[Center Position・Collab Position Only] [1/Turn] During your turn, when your cheer is put into your archive, draw 1 card."
         }
       }
     ],
@@ -60539,7 +60539,7 @@
         "power": "60",
         "text": {
           "jp": "自分のエールデッキの上から1枚をアーカイブする。その後、自分のステージのエール1色につき、自分のホロメン1人のHP10回復。",
-          "en": "Archive the top card of your cheer deck. For every cheer color on your stage, restore 10 HP to 1 of your holomem."
+          "en": "Archive the top card of your cheer deck. Restore 10 HP to 1 of your holomem for each different color among cheers on your stage."
         }
       }
     ],
@@ -60601,7 +60601,7 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "新しい旅へ", "en": "On a New Journey" },
+        "name": { "jp": "新しい旅へ", "en": "A New Journey" },
         "text": {
           "jp": "自分のステージの2ndホロメンの[〈クレイジー・オリー〉か〈アーニャ・メルフィッサ〉]1人を選ぶ。このターンの間、選んだホロメンのアーツ+70。",
           "en": "Choose 1 2nd holomem [<Kureiji Ollie> or <Anya Melfissa>] on your stage. During this turn, the chosen holomem gets Arts+70."
@@ -60616,7 +60616,7 @@
         "advantage": [ "blue", 50 ],
         "text": {
           "jp": "自分の〈パヴォリア・レイネ〉以外の#ID2期生を持つホロメンに紫エールか黄エールが付いているなら、このアーツ+70。",
-          "en": "If you have a holomem with #ID Gen 2 other than <Pavolia Reine> with purple cheer or yellow cheer attached, this Arts gets +70."
+          "en": "If a purple cheer or yellow cheer is attached to your holomem with #ID Gen 2 other than <Pavolia Reine>, this Arts gets +70."
         }
       }
     ],
@@ -60673,10 +60673,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "監視者の眼差し", "en": "Watcher's Gaze" },
+        "name": { "jp": "監視者の眼差し", "en": "The Overseer's Gaze" },
         "text": {
           "jp": "自分のエールデッキから、エール1枚を自分の#IDを持つホロメンに送る。そしてエールデッキをシャッフルする。",
-          "en": "Send 1 cheer from your cheer deck to your holomem with #ID. Then, shuffle the cheer deck."
+          "en": "Search 1 cheer from your cheer deck and send it to your holomem with #ID. Shuffle your cheer deck."
         }
       }
     ],
@@ -74162,6 +74162,55 @@
       }
     ]
   },
+  "hBP10-016": {
+    "card_number": "hBP10-016",
+    "name": { "jp": "兎田ぺこら", "en": "Usada Pekora" },
+    "card_type": "holomem",
+    "colors": [ "white" ],
+    "hp": 240,
+    "bloom_level": "first",
+    "buzz": true,
+    "keywords": [
+      {
+        "type": "gift",
+        "name": { "jp": null, "en": "Ping!" },
+        "text": {
+          "en": "[Center Position Only] All of your <Usada Pekora> other than this holomem take -20 Arts damage."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "white", "colorless" ],
+        "name": { "jp": null, "en": "If You Have That, I'll Take It" },
+        "power": "50",
+        "text": {
+          "en": "Look at the top 4 cards of your deck. Reveal 1 <Usada Pekora> from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order."
+        }
+      }
+    ],
+    "extra": { "en": "If this holomem is downed, you get life-2" },
+    "tags": [ { "en": "#JP" }, { "en": "#Gen 3" }, { "en": "#Kemomimi" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-016",
+        "manage_id": { },
+        "rarity": "R",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-016_R.webp", "en": null },
+        "img_hash": "v3|H32=pKxpllM1jarTEtijpWq7WWTTl2hWUtao0qq3VLOnZG2vIZRKlGpLF6JXlbZLpWC9qUou2VqVX6pZunWtadpqrWpRliY|CYM=0A151E|L=JP",
+        "img_placeholder": "1h3uBkni2L3y2YiISEeXlGjkydihdk0rkllWGWWlWa1itVmzmlZZpV",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C18" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-017": {
     "card_number": "hBP10-017",
     "name": { "jp": "兎田ぺこら", "en": "Usada Pekora" },
@@ -74517,6 +74566,50 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      }
+    ]
+  },
+  "hBP10-025": {
+    "card_number": "hBP10-025",
+    "name": { "jp": "アユンダ・リス", "en": "Ayunda Risu" },
+    "card_type": "holomem",
+    "colors": [ "green" ],
+    "hp": 200,
+    "bloom_level": "second",
+    "keywords": [
+      {
+        "type": "bloom",
+        "name": { "jp": null, "en": "Look Look, a Snowman!" },
+        "text": { "en": "You may choose 1~3 cheers from your stage, and reattach them to your holomem as you choose." }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "green", "colorless", "colorless" ],
+        "name": { "jp": null, "en": "A Winter Miracle" },
+        "power": "140",
+        "advantage": [ "yellow", 50 ],
+        "text": { "en": "If this holomem has green, blue, and yellow cheers attached, draw 2 cards." }
+      }
+    ],
+    "tags": [ { "en": "#ID" }, { "en": "#ID Gen 1" }, { "en": "#Kemomimi" }, { "en": "#Singing" } ],
+    "baton_pass": [ "colorless", "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-025",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-025_U.webp", "en": null },
+        "img_hash": "v3|H32=oig8n7Wqo1dtqo0mK+VJ6opUUuHaXJJEUrucTLKyNKmsEnxLT1W2pJY2rdrN2i1eaanasqJpaq2UtEpX0ZJaanKVai0|CYM=122930|L=JP",
+        "img_placeholder": "1f4GChkm9rpXTUdbuoa3bkkUVdbrkmpaMrTpXLXbpIaJ6fZgZm66BZ",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C27" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
