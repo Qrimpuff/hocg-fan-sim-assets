@@ -36326,6 +36326,21 @@
         "yuyutei_sell_paths": [ "/hocg/card/hbp04/10185" ],
         "tcgplayer_product_ids": [ 679447 ],
         "delta_art_index": 1
+      },
+      {
+        "card_number": "hBP04-091",
+        "manage_id": { },
+        "rarity": "S",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP04-091_S.webp", "en": null },
+        "img_hash": "v3|H32=0pGju3RZbEptallO22bTJpM21LOsOTyZrZyclZuUnLSMtFbVF8h4OODwLYt/HI2LD8ctquBH6ah8eA3qgYfpw4/D4Uc|CYM=03262B|L=JP",
+        "img_placeholder": "1iIWBUZS512RMXuGmMZHh3KlatNZcUjbrjUqblyFDpRgZW9tGaESZm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K117" ] ],
+        "similarity_index": 3,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -58920,13 +58935,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": {
-          "jp": "分かり合える日が来るかもね",
-          "en": "Maybe the Day Will Come When We Can Understand Each Other"
-        },
+        "name": { "jp": "分かり合える日が来るかもね", "en": "Maybe We'll Understand Each Other Someday" },
         "text": {
           "jp": "自分のホロパワーを見る。その中からサポートカード1枚を公開し、手札に加える。そしてホロパワーをシャッフルする。手札に加えたなら、自分のデッキの上から1枚をホロパワーにする。",
-          "en": "Look at your holo Power. Reveal 1 support card from among them, and add it to hand. Then, shuffle your holo Power. If you added a card to hand, put the top card of your deck to holo Power."
+          "en": "Look at your holo Power. Reveal 1 support card from among them, and add it to your hand. Shuffle your holo Power. If you added a card to your hand this way, put the top card of your deck as holo Power."
         }
       }
     ],
@@ -58935,7 +58947,7 @@
         "cheers": [ "colorless" ],
         "name": {
           "jp": "あたしはもっと深いところを見てるの",
-          "en": "I'm Looking for Something Much Deeper"
+          "en": "I'm Looking at It on a Different Level"
         },
         "power": "20"
       }
@@ -60322,21 +60334,21 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "ホロナツ大盛りパフェ", "en": "holonatsu Extra Large Parfait" },
+        "name": { "jp": "ホロナツ大盛りパフェ", "en": "holonatsu's Giant Parfait" },
         "text": {
           "jp": "自分のツールが付いている〈アキ・ローゼンタール〉1人を選ぶ。このターンの間、選んだホロメンのアーツ+20。選んだホロメンがBuzzホロメンか2ndホロメンなら、かわりに、そのホロメンのアーツ+50。",
-          "en": "Choose 1 of your <Aki Rosenthal> with tool attached. During this turn, the chosen holomem gets Arts+20. If the chosen holomem is a Buzz holomem or 2nd holomem, that holomem gets Arts+50 instead."
+          "en": "Choose 1 of your <Aki Rosenthal> that has a tool attached. During this turn, the chosen holomem gets Arts+20. If the chosen holomem is a Buzz holomem or 2nd holomem, it gets Arts+50 instead."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "green", "colorless" ],
-        "name": { "jp": "一口食べる？", "en": "Would You Like a Bite?" },
+        "name": { "jp": "一口食べる？", "en": "Would You like a Bite?" },
         "power": "50",
         "text": {
           "jp": "自分のツールが付いているホロメン1人のHP30回復。",
-          "en": "Restore 30 HP to 1 of your holomem with tool attached."
+          "en": "Restore 30 HP to 1 of your holomem that has a tool attached."
         }
       }
     ],
@@ -63648,7 +63660,7 @@
         "name": { "jp": "Natsu Ina!!", "en": "Natsu Ina!!" },
         "text": {
           "jp": "自分のアーカイブに#Mythを持つホロメンが8枚以上あるなら、自分のアーカイブの#Mythを持つホロメン1枚を手札に戻す。自分のブルームエフェクト「Natsu Ina!!」はターンに1回しか使えない。",
-          "en": "If you have 8 or more holomem with #Myth in your archive, return 1 holomem with #Myth from your archive to hand. You may only use Bloom Effect \"Natsu Ina!!\" once per turn."
+          "en": "If you have 8 or more holomem with #Myth in your archive, return 1 holomem with #Myth from your archive to your hand. You may only use Bloom Effect \"Natsu Ina!!\" once per turn."
         }
       }
     ],
@@ -63659,7 +63671,7 @@
         "power": "30+",
         "text": {
           "jp": "相手の推しホロメンと異なる色を持つ相手のステージのホロメン1人につき、このアーツ+10。",
-          "en": "The Arts gets +10 for each holomem on your opponent's stage with a different color to their Oshi holomem."
+          "en": "The Arts gets +10 for each holomem on your opponent's stage with a different color from your opponent's Oshi holomem."
         }
       }
     ],
@@ -73934,6 +73946,49 @@
       }
     ]
   },
+  "hBP10-009": {
+    "card_number": "hBP10-009",
+    "name": { "jp": "獅白ぼたん", "en": "Shishiro Botan" },
+    "card_type": "holomem",
+    "colors": [ "white" ],
+    "hp": 160,
+    "bloom_level": "first",
+    "keywords": [
+      {
+        "type": "bloom",
+        "name": { "jp": null, "en": "I Like It!" },
+        "text": { "en": "[Center Position Only] Deal 30 special damage to your opponent's center holomem." }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "white" ],
+        "name": { "jp": null, "en": "Guard Crush!" },
+        "power": "40+",
+        "text": { "en": "If this is the third Arts you have used this turn, this Arts gets +30." }
+      }
+    ],
+    "tags": [ { "en": "#JP" }, { "en": "#Gen 5" }, { "en": "#Kemomimi" }, { "en": "#Shooter" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-009",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-009_C.webp", "en": null },
+        "img_hash": "v3|H32=GOlGdj3ZlaqqQqWJmyIn2lIVuWpG1asxW+5LtaNJSCUni4ByknSpNlWqadOm2Vq1acstpZqWJqUvWlapW7K1ZWptUss|CYM=0F180A|L=JP",
+        "img_placeholder": "1g3t9pay2jnNxKSAtYpYlKSqbsTkTkciUVbqYlbJqnVhlmaVEVq2ml",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C11" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-010": {
     "card_number": "hBP10-010",
     "name": { "jp": "獅白ぼたん", "en": "Shishiro Botan" },
@@ -75806,6 +75861,51 @@
       }
     ]
   },
+  "hBP10-054": {
+    "card_number": "hBP10-054",
+    "name": { "jp": "シオリ・ノヴェラ", "en": "Shiori Novella" },
+    "card_type": "holomem",
+    "colors": [ "blue" ],
+    "hp": 170,
+    "bloom_level": "first",
+    "keywords": [
+      {
+        "type": "bloom",
+        "name": { "jp": null, "en": "Fascinating Collectibles" },
+        "text": {
+          "en": "You may archive 2 support cards from your hand: Reveal 1 <Shiori Novella> from your deck, and add it to your hand. Shuffle your deck."
+        }
+      }
+    ],
+    "arts": [
+      {
+        "cheers": [ "blue", "blue" ],
+        "name": { "jp": null, "en": "Collection's Price" },
+        "power": "40+",
+        "text": { "en": "If you have 4 or more support cards in your archive, this Arts gets +40." }
+      }
+    ],
+    "tags": [ { "en": "#EN" }, { "en": "#Advent" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-054",
+        "manage_id": { },
+        "rarity": "R",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-054_R.webp", "en": null },
+        "img_hash": "v3|H32=iqq5rq2qLa6vqi2vz2JhykqXUnZSWdI1Ul1aBfJUVGe7CtRtVaXstCpqqtqk202rX9spuaqaqtqlVlbb0baCNqIp0lY|CYM=0F2325|L=JP",
+        "img_placeholder": "1cH1_meT1zmM5CZ6dlqWd4ecjlbibcbdtUkllYblZWWpNzGRW2qldm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C56" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-055": {
     "card_number": "hBP10-055",
     "name": { "jp": "フワワ・アビスガード", "en": "Fuwawa Abyssgard" },
@@ -77383,6 +77483,50 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      }
+    ]
+  },
+  "hBP10-097": {
+    "card_number": "hBP10-097",
+    "name": {
+      "jp": "莉々華が作ったご飯食べられるよね?",
+      "en": "You'll Eat What Ririka Cooked, Right?"
+    },
+    "card_type": { "support": "event" },
+    "text": {
+      "en": "Choose 1 <Ichijou Ririka> on your stage. During this turn, the chosen holomem gets Arts+10. If you have 3 or more <Struggle Meal> in your archive, send 1 cheer from your archive to your <Ichijou Ririka>.\nYou may only use <You'll Eat What Ririka Cooked, Right?> once per turn."
+    },
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-097",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-097_U.webp", "en": null },
+        "img_hash": "v3|H32=lquxqpGpqK2rXeJVoly2VrdWGNYrVklVaVRolGecVqxepRZdsw0tKmx4rYPg4e2i3w8tOg+fqerf8iF6PxxheA+H4Mc|CYM=0C282E|L=JP",
+        "img_placeholder": "1hIKETeemVZuZIFj55mpRncdjssghttTcZmpiYeRWeSkKs9to7paZX",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C99" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-097",
+        "manage_id": { },
+        "rarity": "S",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-097_S.webp", "en": null },
+        "img_hash": "v3|H32=Wk1rKVk9mDWbOpRQjFpEWmXKZO6tprS3vaY0xmPGZsZlxlZVk48sOn7wraoPD62r8Hgt6gb7LTqGD+k4DxwPxy5U6Vc|CYM=031E1E|L=JP",
+        "img_placeholder": "1iYGBWhZRl3VVVuJWKlcVkbskc1jjjlibbejBZhWVJFmhZlWNZRo5W",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K99" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
