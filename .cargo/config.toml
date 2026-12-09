@@ -1,0 +1,5 @@
+[env]
+# libdeflate-sys 1.27 bundles libdeflate C code that includes <stdatomic.h>
+# unless C11 mode reports __STDC_NO_ATOMICS__, but its build script never asks
+# MSVC for C11. Only affects Windows MSVC builds; GCC/Clang already default to C11+.
+CFLAGS_x86_64_pc_windows_msvc = "/std:c11"
