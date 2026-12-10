@@ -64992,7 +64992,7 @@
     "limited": true,
     "text": {
       "jp": "自分のアーカイブの[マスコットとファン]合計1～3枚をデッキに戻してシャッフルする。その後、自分のデッキを2枚引く。",
-      "en": "Return 1~3 [mascots and fans] from your archive to the deck and shuffle it. Draw 2 cards."
+      "en": "Return 1~3 [mascots and/or fans] in total from your archive to your deck and shuffle it. Draw 2 cards."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -65353,7 +65353,7 @@
     "limited": true,
     "text": {
       "jp": "このカードは、自分のステージのホロメン全員が#Mythを持つホロメンでなければ使えない。\n\n自分のデッキの上から4枚を公開する。その中から2枚を手札に加える。そして残ったカードをアーカイブする。",
-      "en": "This card can only be used if all holomem on your stage have #Myth.\n\nReveal the top 4 cards of your deck. Add 2 of them to hand. Then, archive the remaining cards."
+      "en": "This card can only be used if all holomem on your stage are holomem with #Myth.\n\nReveal the top 4 cards of your deck. Add 2 cards from among them to your hand. Archive the remaining cards."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -77302,6 +77302,32 @@
       }
     ]
   },
+  "hBP10-086": {
+    "card_number": "hBP10-086",
+    "name": { "jp": "アユンダモード", "en": "Ayunda Mode" },
+    "card_type": { "support": "event" },
+    "text": {
+      "en": "This card can only be used if your Oshi holomem is <Ayunda Risu>.\n\nChoose 1 of the following abilities to use.\n■Choose 1 card other than cheer from your opponent's archive. Return the chosen card to the bottom of your opponent's deck.\n■Your opponent archives 1 tool from their stage.\n\nYou may only use <Ayunda Mode> once per turn."
+    },
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-086",
+        "manage_id": { },
+        "rarity": "U",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-086_U.webp", "en": null },
+        "img_hash": "v3|H32=bNap4pvWolejUpRLo0o0KjWqFK2rtRy1qpQ+lHeoVqpWKlbVWPAv6h/4rQvqcukq8HipKoIPKbjAi3n4qi/54A/a4Is|CYM=022E2D|L=JP",
+        "img_placeholder": "1gYWBPsfSU7wpCiEmItnmGdrUlbMUjsbaSaWbZGUaZKWplq5Fqhlca",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C88" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-087": {
     "card_number": "hBP10-087",
     "name": { "jp": "言えぬ", "en": "I Couldn't Say" },
@@ -77743,8 +77769,8 @@
         "illustrator": null,
         "products": { "jp": [ "hBP10" ] },
         "img_path": { "jp": "unreleased/hBP10-102_C.webp", "en": null },
-        "img_hash": "v3|H32=ms27jrSqZLolumW6paqzqbfJnFmtasx2zCbcZNss3p0+mRJdBwsMqg+OrYvweengJfnpKvF4DYLxHOE44fEti+GB6OA|CYM=0F2A20|L=JP",
-        "img_placeholder": "1g4J_Uac00GvNHdmqNl3gnlbLWjaacklkckVWqmXWcWuZl5pZHCUWb",
+        "img_hash": "v3|H32=ks27qlSqZLohumWzoaqzqbPJnM2Nasx2zCbeZNtM2t0+mRbdB40sOg+GrYvwcOnoqvqpKvBwrYrwHuk46uAti+qD4OA|CYM=102920|L=JP",
+        "img_placeholder": "1hoJ_Udc40HPNHdlqMl3kodbLXkaacklkcklWpXnWcW-Zl9odGCUWb",
         "ogbajoj_sheet_cells": [ [ 505534664, "C104" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
