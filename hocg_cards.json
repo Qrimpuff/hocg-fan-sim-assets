@@ -58539,7 +58539,7 @@
     "oshi_skills": [
       {
         "holo_power": 1,
-        "name": { "jp": "すうだけ見てたらいいのにね", "en": "It Would Be Great If You Just Watched Su" },
+        "name": { "jp": "すうだけ見てたらいいのにね", "en": "You Only Need to Keep Your Eyes on Me" },
         "text": {
           "jp": "[ターンに1回]相手のセンターホロメンを選ぶ。次の相手のターンが終了するまで、選んだホロメンのバトンタッチに必要な無色+3。",
           "en": "[1/Turn] Choose your opponent's center holomem. Until the end of your opponent's next turn, the chosen holomem requires +3 colorless for its baton pass."
@@ -58548,10 +58548,10 @@
       {
         "kind": "special",
         "holo_power": 2,
-        "name": { "jp": "いけいけどんどん！", "en": "Ike Ike Don Don!" },
+        "name": { "jp": "いけいけどんどん！", "en": "Go, Go, Let's Go!" },
         "text": {
           "jp": "[ゲームに1回]相手のバックホロメン1人に、相手のセンターホロメンが受けているダメージと同じ数値の特殊ダメージを与える。",
-          "en": "[1/Game] Deal special damage to 1 of your opponent's back holomem equal to the amount of damage your opponent's center holomem has taken."
+          "en": "[1/Game] Deal special damage to 1 of your opponent's back holomem equal to the damage your opponent's center holomem has taken."
         }
       }
     ],
@@ -60973,18 +60973,18 @@
         "name": { "jp": "トゥインクル・アイドル", "en": "Twinkle Idol" },
         "text": {
           "jp": "自分のステージに〈フワワ・アビスガード〉がいるなら、相手のセンターホロメンかコラボホロメンに特殊ダメージ20を与える。",
-          "en": "If you have <Fuwawa Abyssgard> on your stage, deal 20 special damage to your opponent's center holomem or collab holomem."
+          "en": "If your stage has <Fuwawa Abyssgard>, deal 20 special damage to your opponent's center holomem or collab holomem."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "red", "red" ],
-        "name": { "jp": "がんBAUるねー！", "en": "GanBAUrune!" },
+        "name": { "jp": "がんBAUるねー！", "en": "We'll Do Our BAU-st Today!" },
         "power": "30",
         "text": {
           "jp": "このホロメンに青エールが2枚以上付いているなら、自分のエールデッキの上から1枚を自分の〈フワワ・アビスガード〉に送る。",
-          "en": "If 2 blue cheers are attached to this holomem, send the top card of your cheer deck to your <Fuwawa Abyssgard>."
+          "en": "If 2 or more blue cheers are attached to this holomem, send the top card of your cheer deck to 1 of your <Fuwawa Abyssgard>."
         }
       }
     ],
@@ -62067,17 +62067,17 @@
     "arts": [
       {
         "cheers": [ "blue" ],
-        "name": { "jp": "元気の出るグミ", "en": "Energy Restoration Gummi" },
+        "name": { "jp": "元気の出るグミ", "en": "Mood-Boosting Gummy" },
         "power": "70",
         "advantage": [ "red", 50 ],
         "text": {
           "jp": "相手のセンターホロメンのバトンタッチに必要な無色が5つ以上なら、自分のエールデッキの上から1枚を自分の〈水宮枢〉に送る。",
-          "en": "If your opponent's center holomem requires 5 or more colorless cheers for its baton pass, send the top card of your cheer deck to your <Mizumiya Su>."
+          "en": "If your opponent's center holomem requires 5 or more colorless cheers for its baton pass, send the top card of your cheer deck to 1 of your <Mizumiya Su>."
         }
       },
       {
         "cheers": [ "blue", "colorless", "colorless", "colorless" ],
-        "name": { "jp": "グミうまい", "en": "Gummis Are Yummy" },
+        "name": { "jp": "グミうまい", "en": "Yummy Gummy" },
         "power": "180",
         "advantage": [ "red", 50 ]
       }
@@ -63176,7 +63176,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "そんなに顔赤い？", "en": "Is My Face That Red?" },
+        "name": { "jp": "そんなに顔赤い？", "en": "Am I Really Blushing?" },
         "text": {
           "jp": "自分のアーカイブのサポートカード1枚をデッキの上に戻せる。",
           "en": "You may return 1 support card from your archive to the top of your deck."
@@ -63186,12 +63186,12 @@
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "酔い、覚ましていこ？", "en": "Let's Sober Up, Shall We?" },
+        "name": { "jp": "酔い、覚ましていこ？", "en": "Shall We Try to Get Sober?" },
         "power": "60+",
         "advantage": [ "yellow", 50 ],
         "text": {
           "jp": "自分の手札1～2枚をアーカイブできる:アーカイブしたカード1枚につき、このアーツ+20。",
-          "en": "You may archive 1~2 cards from your hand: This Arts gets +20 for each card archived."
+          "en": "You may archive 1~2 cards from your hand: This Arts gets +20 for each card archived this way."
         }
       }
     ],
@@ -74224,6 +74224,42 @@
       }
     ]
   },
+  "hBP10-015": {
+    "card_number": "hBP10-015",
+    "name": { "jp": "兎田ぺこら", "en": "Usada Pekora" },
+    "card_type": "holomem",
+    "colors": [ "white" ],
+    "hp": 130,
+    "bloom_level": "debut",
+    "keywords": [
+      {
+        "type": "collab",
+        "name": { "jp": null, "en": "Let's Go, You Guys! Peko!" },
+        "text": { "en": "Reveal 1 <Wild Rabbit Alliance> from your deck, and add it to your hand. Shuffle your deck." }
+      }
+    ],
+    "arts": [ { "cheers": [ "colorless" ], "name": { "jp": null, "en": "Peko Live Time" }, "power": "20" } ],
+    "tags": [ { "en": "#JP" }, { "en": "#Gen 3" }, { "en": "#Kemomimi" } ],
+    "baton_pass": [ "colorless" ],
+    "max_amount": { "jp": 4 },
+    "illustrations": [
+      {
+        "card_number": "hBP10-015",
+        "manage_id": { },
+        "rarity": "C",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-015_C.webp", "en": null },
+        "img_hash": "v3|H32=kuJIVdSitlppHrYpLE6lsVKtrdRCk5nsWtpJiZNsaZuGZahKqUWUKla6aVnVpy6lq0pSpVLSUlqitKe0pUta03Slcq0|CYM=042F3F|L=JP",
+        "img_placeholder": "1iYeImac1rVY21iphjmXiJrVVLb1kdajUqaRqpqWlBVaofkFV6mloZ",
+        "ogbajoj_sheet_cells": [ [ 505534664, "C17" ] ],
+        "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      }
+    ]
+  },
   "hBP10-016": {
     "card_number": "hBP10-016",
     "name": { "jp": "兎田ぺこら", "en": "Usada Pekora" },
@@ -76932,8 +76968,8 @@
         "illustrator": null,
         "products": { "jp": [ "hBP10" ] },
         "img_path": { "jp": "unreleased/hBP10-077_U.webp", "en": null },
-        "img_hash": "v3|H32=6qKppIyxG6ocWVm1sSok1Wu1tEtO1VvHVk9WtvJmtFS2tEpLvWS0tqmr2dIPyy3Zn5qiVOr0tqXStjatWpsylmotUsk|CYM=093E49|L=JP",
-        "img_placeholder": "1e4aHhWhJ0ZW3oqUislqGWIubk6rWlKpNekVbylWFk0_ZW-mOoDiY5",
+        "img_hash": "v3|H32=6qKltcyxG6ocWVm9sWos1Wu1pEtOlVvHVkrWtvJmtFC2pEpLFWS0pumrydIPyy3ZlpqiVKr0tqXStjatWpsSkmppUkk|CYM=093B48|L=JP",
+        "img_placeholder": "1f4aHhZjJ0pW3pqDishqKWJmjk6qWlSpNecWbilWGkw_pW-mOoHiY5",
         "ogbajoj_sheet_cells": [ [ 505534664, "C79" ] ],
         "similarity_index": 1,
         "yuyutei_sell_paths": null,
