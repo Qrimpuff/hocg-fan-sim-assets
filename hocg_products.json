@@ -103,7 +103,14 @@
     "short_name": { "jp": "ボリュームヴォルテックス" },
     "unofficial_name": { "en": "Volume Vortex" }
   },
-  "hBP10": { "category": "boosters", "unofficial_name": { "en": "Glory Echo" } },
+  "hBP10": {
+    "name": { "jp": "ブースターパック グローリー・エコー" },
+    "release_date": { "jp": "2026-12-18" },
+    "category": "boosters",
+    "url": { "jp": "https://hololive-official-cardgame.com/products_detail/glory-echo/" },
+    "short_name": { "jp": "グローリー・エコー" },
+    "unofficial_name": { "en": "Glory Echo" }
+  },
   "hCO01": {
     "name": { "jp": "オフィシャルホロカコレクション-2025ライブセット-" },
     "release_date": { "jp": "2026-05-02" },
