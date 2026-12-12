@@ -412,7 +412,7 @@ fn main() {
         );
     }
 
-    // previews of the images, once they are all saved
+    // previews and artwork hashes of the images, once they are all saved
     update_placeholders(&mut all_cards, &image_grids);
 
     // save file
@@ -848,24 +848,27 @@ fn rebuild_image_hashes(all_cards: &mut CardsDatabase, grids: &ImageGrids) -> Re
     Ok(())
 }
 
-/// Sets the placeholder of every illustration from its saved image (see
-/// [`ImageGrids::image_of`]), or clears it when there is none. It is made again on every run,
-/// so it follows the images whichever step changed them; images already decoded during the
-/// run are not decoded again.
+/// Sets the placeholder and the artwork hash of every illustration from its saved image (see
+/// [`ImageGrids::image_of`]), or clears them when there is none. They are made again on every
+/// run, so they follow the images whichever step changed them; images already decoded during
+/// the run are not decoded again.
 fn update_placeholders(all_cards: &mut CardsDatabase, grids: &ImageGrids) {
     all_cards
         .values_mut()
         .flat_map(|card| card.illustrations.iter_mut())
         .collect_vec()
         .into_par_iter()
-        .for_each(|illust| illust.img_placeholder = grids.placeholder(illust).unwrap_or_default());
+        .for_each(|illust| {
+            illust.img_placeholder = grids.placeholder(illust).unwrap_or_default();
+            illust.art_hash = grids.art_hash(illust).unwrap_or_default();
+        });
 }
 
 #[cfg(test)]
 mod image_similarity_tests {
     use super::*;
     use hocg::{Card, CardIllustration, CardRarity, Localized};
-    use hocg_fan_sim_assets_cli::img_hash::to_placeholder;
+    use hocg_fan_sim_assets_cli::img_hash::{to_art_hash, to_placeholder};
 
     fn card_with_images() -> CardsDatabase {
         let illustrations = [
@@ -924,14 +927,17 @@ mod image_similarity_tests {
             .img_path
             .japanese = Some("missing-image.webp".to_owned());
         cards.get_mut("hBP09-105").unwrap().illustrations[1].img_placeholder = "stale".to_owned();
+        cards.get_mut("hBP09-105").unwrap().illustrations[1].art_hash = "stale".to_owned();
         update_placeholders(&mut cards, &grids);
         let illustrations = &cards["hBP09-105"].illustrations;
         let image = image::open(images.join("hBP09-105_U.webp"))
             .unwrap()
             .into_rgb8();
         assert_eq!(illustrations[0].img_placeholder, to_placeholder(&image));
+        assert_eq!(illustrations[0].art_hash, to_art_hash(&image));
         // no saved image, no preview
         assert_eq!(illustrations[1].img_placeholder, "");
+        assert_eq!(illustrations[1].art_hash, "");
     }
 
     #[test]
