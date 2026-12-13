@@ -1,6 +1,6 @@
 use std::sync::{Arc, LazyLock, OnceLock};
 
-use hocg_fan_sim_assets_model::{Language, Qna, QnaDatabase};
+use hocg_fan_sim_assets_model::{CardsDatabase, Language, Qna, QnaDatabase};
 use itertools::Itertools;
 use parking_lot::{Mutex, RwLock};
 use rayon::iter::{ParallelBridge, ParallelIterator};
@@ -14,7 +14,8 @@ use crate::http_client;
 ///
 /// The japanese site is the reference: it creates the Q&As, and sets their related cards. The
 /// english site only adds its translation to the Q&As that already exist, cleaned up by
-/// [`fix_english_text`].
+/// [`fix_english_text`]. The errors that only a person can fix are corrected by [`correct_qnas`],
+/// once every source is imported.
 pub fn generate_qna(all_qnas: &mut QnaDatabase, language: Language) {
     println!("Retrieve all Q&As from Hololive official site for language: {language:?}");
 
@@ -143,7 +144,7 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
             .map(|c| c.text().collect::<String>())
             .map(|s| s.strip_prefix(label).map(String::from).unwrap_or(s))
             .map(|s| match language {
-                Language::Japanese => s,
+                Language::Japanese => fix_japanese_text(&s),
                 Language::English => fix_english_text(&s),
             })
     };
@@ -157,10 +158,6 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
     static ANSWER: OnceLock<Selector> = OnceLock::new();
     let answer = ANSWER.get_or_init(|| Selector::parse(".qa-List_Txt-A").unwrap());
     *qna.answer.value_mut(language) = text(answer, 'A');
-
-    if language == Language::English {
-        apply_english_corrections(qna);
-    }
 
     // Relation, from the japanese site: the english one leaves out the cards that are not
     // released in english
@@ -185,7 +182,23 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
                 .collect_vec()
         })
         .collect_vec();
+    // wrong or missing related cards
+    for (number, wrong, missing) in RELATED_CARDS_CORRECTIONS {
+        if *number != qna.qna_number {
+            continue;
+        }
+        if !wrong.iter().any(|card| relations.iter().any(|r| r == card))
+            && missing
+                .iter()
+                .all(|card| relations.iter().any(|r| r == card))
+        {
+            eprintln!("Warning: {number}: related cards correction no longer applies");
+        }
+        relations.retain(|r| !wrong.contains(&r.as_str()));
+        relations.extend(missing.iter().map(|card| card.to_string()));
+    }
     relations.sort();
+    relations.dedup();
     qna.referenced_cards = relations;
 }
 
@@ -218,6 +231,14 @@ fn parse_date(date: &str) -> Option<String> {
     let day: u32 = day.parse().ok()?;
     let year: u32 = year.parse().ok()?;
     Some(format!("{year}-{month:02}-{day:02}"))
+}
+
+/// Fixes the japanese text of a Q&A: card names in 〈〉 right after their card number, e.g.
+/// hBP07-092（アーカイブパソコン〉 or hBP01-023 〈ときのそら〉 -> hBP07-092〈アーカイブパソコン〉
+fn fix_japanese_text(text: &str) -> String {
+    static CARD_NAME: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(h[A-Z]{1,4}\d*-\d+) ?[（〈]([^〈〉（）\n]+)〉").unwrap());
+    CARD_NAME.replace_all(text, "$1〈$2〉").into_owned()
 }
 
 /// Fixes the english page before it is parsed: some card names are written as html tags (e.g.
@@ -256,7 +277,9 @@ fn fix_english_text(text: &str) -> String {
         LazyLock::new(|| Regex::new(r"\b(buzz|debut|baton pass)\b").unwrap());
     static SPACES: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"[ \t]{2,}").unwrap());
 
-    let text = MISMATCHED_BRACKET.replace_all(text.trim(), "〈$1〉");
+    // straight quotes, like most english Q&As and cards: ‘Shining Comet’ -> 'Shining Comet'
+    let text = text.trim().replace(['‘', '’'], "'");
+    let text = MISMATCHED_BRACKET.replace_all(&text, "〈$1〉");
     let text = CARD_NAME.replace_all(&text, |c: &Captures| {
         let name = c.get(2).or(c.get(3)).unwrap().as_str();
         let next = c
@@ -285,28 +308,127 @@ fn fix_english_text(text: &str) -> String {
     SPACES.replace_all(&text, " ").into_owned()
 }
 
-/// Fixes the errors of [`ENGLISH_CORRECTIONS`] in the english question and answer.
-fn apply_english_corrections(qna: &mut Qna) {
-    for (number, from, to) in ENGLISH_CORRECTIONS {
-        if *number != qna.qna_number {
-            continue;
-        }
-        let mut applied = false;
-        for text in [&mut qna.question.english, &mut qna.answer.english]
-            .into_iter()
-            .flatten()
-        {
-            if text.contains(from) {
-                *text = text.replace(from, to);
-                applied = true;
-            } else if text.contains(to) {
-                applied = true;
-            }
-        }
-        if !applied {
-            eprintln!("Warning: {number}: english correction no longer applies: {from:?}");
+/// Fixes the errors of [`JAPANESE_CORRECTIONS`] and [`ENGLISH_CORRECTIONS`], whatever the source
+/// of the text (official site or @ogbajoj's sheet).
+pub fn correct_qnas(all_qnas: &mut QnaDatabase) {
+    for (language, corrections) in [
+        (Language::Japanese, JAPANESE_CORRECTIONS),
+        (Language::English, ENGLISH_CORRECTIONS),
+    ] {
+        for (number, from, to) in corrections {
+            let Some(qna) = all_qnas.get_mut(&number.to_string().into()) else {
+                eprintln!("Warning: {number}: no Q&A to correct");
+                continue;
+            };
+            correct_qna(qna, language, from, to);
         }
     }
+}
+
+/// Replaces `from` by `to` in the question and answer of the language.
+fn correct_qna(qna: &mut Qna, language: Language, from: &str, to: &str) {
+    let mut applied = false;
+    for text in [
+        qna.question.value_mut(language),
+        qna.answer.value_mut(language),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        if text.contains(from) {
+            *text = text.replace(from, to);
+            applied = true;
+        } else if text.contains(to) {
+            applied = true;
+        }
+    }
+    if !applied {
+        let number = &qna.qna_number;
+        eprintln!("Warning: {number}: {language:?} correction no longer applies: {from:?}");
+    }
+}
+
+/// Warns about the card numbers of the Q&As that are not in the card database, or whose name is
+/// not the name of the card, e.g. hBP03-0012 or hBP01-021[First Gravity] (hBP01-021 is Tokino
+/// Sora). They are fixed in [`JAPANESE_CORRECTIONS`] or [`ENGLISH_CORRECTIONS`].
+pub fn check_qna_cards(all_qnas: &QnaDatabase, all_cards: &CardsDatabase) {
+    for (number, language, card_number, name) in wrong_qna_cards(all_qnas, all_cards) {
+        match name {
+            Some(name) => eprintln!(
+                "Warning: {number}: {language:?} text names {card_number} {name:?}, but it is {:?}",
+                all_cards[&card_number].name.value(language)
+            ),
+            None => eprintln!("Warning: {number}: {card_number} is not a card"),
+        }
+    }
+}
+
+/// The cards of the Q&As that are not in the card database (without name), or whose name is not
+/// the name of the card: (Q&A number, language, card number, name).
+fn wrong_qna_cards(
+    all_qnas: &QnaDatabase,
+    all_cards: &CardsDatabase,
+) -> Vec<(String, Language, String, Option<String>)> {
+    // e.g. hBP01-001, hBP01-001〈天音かなた〉, hBP01-001[Amane Kanata] or BP04-102 (missing "h")
+    static CARD: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?:^|[^A-Za-z0-9])(h?[A-Z]{2,4}\d*-\d+)(?:〈([^〈〉\n]+)〉|\[([^\[\]\n]+)\])?")
+            .unwrap()
+    });
+    // the same name, whatever its spaces, quotes or digits
+    let normalize = |name: &str| {
+        name.chars()
+            .filter(|c| !c.is_whitespace())
+            .map(|c| match c {
+                '’' => '\'',
+                '０'..='９' => char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap(),
+                _ => c,
+            })
+            .flat_map(char::to_lowercase)
+            .collect::<String>()
+    };
+
+    let mut wrong = vec![];
+    for qna in all_qnas.values() {
+        for card_number in &qna.referenced_cards {
+            if !all_cards.contains_key(card_number) {
+                wrong.push((
+                    qna.qna_number.clone(),
+                    Language::Japanese,
+                    card_number.clone(),
+                    None,
+                ));
+            }
+        }
+        for language in [Language::Japanese, Language::English] {
+            for text in [qna.question.value(language), qna.answer.value(language)]
+                .into_iter()
+                .flatten()
+            {
+                for c in CARD.captures_iter(text) {
+                    let card_number = c[1].to_string();
+                    let name = c.get(2).or(c.get(3)).map(|n| n.as_str().to_string());
+                    let wrong_card = match all_cards.get(&card_number) {
+                        None => Some(None),
+                        Some(card) => name
+                            .filter(|name| {
+                                card.name
+                                    .value(language)
+                                    .as_ref()
+                                    .is_some_and(|n| normalize(n) != normalize(name))
+                            })
+                            .map(Some),
+                    };
+                    if let Some(name) = wrong_card {
+                        let item = (qna.qna_number.clone(), language, card_number, name);
+                        if !wrong.contains(&item) {
+                            wrong.push(item);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    wrong
 }
 
 /// Uses double quotes for names and quoted texts, e.g. 'Squish Squish' -> "Squish Squish", like
@@ -344,10 +466,51 @@ fn double_quotes(text: &str) -> String {
     fixed.into_iter().collect()
 }
 
+/// Errors in the japanese Q&As: (Q&A number, wrong text, correct text). A warning is shown when
+/// the official site changes the text, so the correction can be removed.
+const JAPANESE_CORRECTIONS: &[(&str, &str, &str)] = &[
+    // hBP03-012 is Himemori Luna
+    ("Q307", "hBP03-0012〈", "hBP03-012〈"),
+    // the card number is missing its "h"
+    ("Q565", "のBP04-102〈", "のhBP04-102〈"),
+    ("Q565", "、BP04-102〈", "、hBP04-102〈"),
+    ("Q587", "hBP07-40〈", "hBP07-040〈"),
+    // the bloom effect 「友達がいっぱい増えたよ」 is the one of hBP05-062
+    ("Q458", "hBP05-055〈常闇トワ〉", "hBP05-062〈常闇トワ〉"),
+    ("Q361", "〈kotori〉", "〈Kotori〉"),
+];
+
+/// Related cards of the official site to correct: (Q&A number, wrong cards, missing cards). A
+/// warning is shown when the official site corrects them, so the correction can be removed.
+const RELATED_CARDS_CORRECTIONS: &[(&str, &[&str], &[&str])] = &[
+    // its card number has a typo (hBP03-0012)
+    ("Q307", &[], &["hBP03-012"]),
+    // the bloom effect 「友達がいっぱい増えたよ」 is the one of hBP05-062
+    ("Q458", &["hBP05-055"], &["hBP05-062"]),
+];
+
 /// Errors in the english Q&As: (Q&A number, wrong text, correct text), in the question or the
-/// answer after the fixes of [`fix_english_text`]. A warning is shown when the official site
-/// changes the text, so the correction can be removed.
+/// answer after the fixes of [`fix_english_text`], or in the translation of @ogbajoj's sheet. A
+/// warning is shown when the text changes, so the correction can be removed.
 const ENGLISH_CORRECTIONS: &[(&str, &str, &str)] = &[
+    // copied from the japanese site, hBP03-012 is Himemori Luna
+    ("Q307", "hBP03-0012[", "hBP03-012["),
+    ("Q308", "hBP03-0012[", "hBP03-012["),
+    // wrong card numbers
+    (
+        "Q16",
+        "hBP01-021[First Gravity]",
+        "hSD01-021[First Gravity]",
+    ),
+    ("Q616", "hBP01-013[SorAZ]", "hSD01-013[SorAZ]"),
+    ("Q474", "hBP03-107[Mikodanye]", "hBP05-085[Mikodanye]"),
+    ("Q478", "hBP03-085[Mikodanye]", "hBP05-085[Mikodanye]"),
+    // the name of the card in brackets, not quotes
+    (
+        "Q246",
+        "hBP02-100 \"Knight's Order of Shirogane\"",
+        "hBP02-100[Knight's Order of Shirogane]",
+    ),
     // the name of the card
     (
         "Q103",
@@ -394,6 +557,14 @@ const ENGLISH_CORRECTIONS: &[(&str, &str, &str)] = &[
         "my opponent's hBP01-081[Hoshimachi Suisei] (stacked on a Debut and a 1st holomem) uses the Arts \"Shining Comet\" to deal 180 damage.",
     ),
     ("Q391", "[La+ Darkness]", "[La+ Darknesss]"),
+    // the names of the cards, in @ogbajoj's sheet
+    ("Q433", "Aurani Iofifteen", "Airani Iofifteen"),
+    ("Q716", "Kirara Vivi", "Kikirara Vivi"),
+    (
+        "Q803",
+        "hBP10-087 Don't You Speak?",
+        "hBP10-087 I Couldn't Say?",
+    ),
 ];
 
 #[cfg(test)]
@@ -458,6 +629,67 @@ mod tests {
         assert_eq!(
             fix_english_text("declare baton pass with [Sakura Miko]when"),
             "declare Baton Pass with [Sakura Miko] when"
+        );
+    }
+
+    #[test]
+    fn uses_straight_quotes() {
+        assert_eq!(
+            fix_english_text("Arts ‘Shining Comet’ of Murasaki Shion’s Magic Wand"),
+            r#"Arts "Shining Comet" of Murasaki Shion's Magic Wand"#
+        );
+    }
+
+    #[test]
+    fn fixes_japanese_card_names() {
+        assert_eq!(
+            fix_japanese_text("hBP07-092（アーカイブパソコン〉とhBP01-023 〈ときのそら〉"),
+            "hBP07-092〈アーカイブパソコン〉とhBP01-023〈ときのそら〉"
+        );
+    }
+
+    #[test]
+    fn finds_wrong_cards() {
+        use hocg_fan_sim_assets_model::{Card, Localized};
+
+        let card = |number: &str, jp: &str, en: &str| {
+            let card = Card {
+                card_number: number.into(),
+                name: Localized::both(jp.into(), en.into()),
+                ..Default::default()
+            };
+            (number.to_string(), card)
+        };
+        let all_cards: CardsDatabase = [
+            card("hBP01-021", "ときのそら", "Tokino Sora"),
+            card("hBP03-033", "赤井はあと", "Akai\u{a0}Haato"),
+            card("hSD01-021", "First Gravity", "First Gravity"),
+        ]
+        .into_iter()
+        .collect();
+        let qna = Qna {
+            qna_number: "Q1".into(),
+            question: Localized::both(
+                "hSD01-021〈First Gravity〉とhBP03-0012〈姫森ルーナ〉".into(),
+                "hBP01-021[First Gravity] and hBP03-033[Akai Haato]".into(),
+            ),
+            referenced_cards: vec!["hSD01-021".into(), "hBP05-055".into()],
+            ..Default::default()
+        };
+        let all_qnas: QnaDatabase = [("Q1".to_string().into(), qna)].into_iter().collect();
+
+        assert_eq!(
+            wrong_qna_cards(&all_qnas, &all_cards),
+            vec![
+                ("Q1".into(), Language::Japanese, "hBP05-055".into(), None),
+                ("Q1".into(), Language::Japanese, "hBP03-0012".into(), None),
+                (
+                    "Q1".into(),
+                    Language::English,
+                    "hBP01-021".into(),
+                    Some("First Gravity".into())
+                ),
+            ]
         );
     }
 }
