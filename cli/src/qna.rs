@@ -1,6 +1,6 @@
 use std::sync::{Arc, LazyLock, OnceLock};
 
-use hocg_fan_sim_assets_model::{CardsDatabase, Language, Qna, QnaDatabase};
+use hocg_fan_sim_assets_model::{CardsDatabase, Language, Qna, QnaDatabase, QnaNumber};
 use itertools::Itertools;
 use parking_lot::{Mutex, RwLock};
 use rayon::iter::{ParallelBridge, ParallelIterator};
@@ -335,7 +335,10 @@ fn correct_qna(qna: &mut Qna, language: Language, from: &str, to: &str) {
     .into_iter()
     .flatten()
     {
-        if text.contains(from) {
+        // a correction that adds to the wrong text is not added again to the corrected text
+        if to.contains(from) && text.contains(to) {
+            applied = true;
+        } else if text.contains(from) {
             *text = text.replace(from, to);
             applied = true;
         } else if text.contains(to) {
@@ -346,6 +349,39 @@ fn correct_qna(qna: &mut Qna, language: Language, from: &str, to: &str) {
         let number = &qna.qna_number;
         eprintln!("Warning: {number}: {language:?} correction no longer applies: {from:?}");
     }
+}
+
+/// Warns about the Q&As whose japanese text changed (a new ruling, or a correction) while their
+/// english text stayed the same, so the english translation may be outdated. `old_qnas` is the
+/// database before the import.
+pub fn check_outdated_english(old_qnas: &QnaDatabase, all_qnas: &QnaDatabase) {
+    for number in outdated_english(old_qnas, all_qnas) {
+        let number: &str = &number;
+        eprintln!("Warning: {number}: the japanese text changed, the english one may be outdated");
+    }
+}
+
+fn outdated_english(old_qnas: &QnaDatabase, all_qnas: &QnaDatabase) -> Vec<QnaNumber> {
+    let texts = |qna: &Qna, language| {
+        (
+            qna.question.value(language).clone(),
+            qna.answer.value(language).clone(),
+        )
+    };
+    all_qnas
+        .iter()
+        .filter(|(number, qna)| {
+            // new Q&As have nothing to compare
+            let Some(old_qna) = old_qnas.get(*number) else {
+                return false;
+            };
+            let english = texts(qna, Language::English);
+            english != (None, None)
+                && english == texts(old_qna, Language::English)
+                && texts(qna, Language::Japanese) != texts(old_qna, Language::Japanese)
+        })
+        .map(|(number, _)| number.clone())
+        .collect()
 }
 
 /// Warns about the card numbers of the Q&As that are not in the card database, or whose name is
@@ -668,6 +704,75 @@ const ENGLISH_CORRECTIONS: &[(&str, &str, &str)] = &[
         "my opponent's hBP01-081[Hoshimachi Suisei] (stacked on a Debut and a 1st holomem) uses the Arts \"Shining Comet\" to deal 180 damage.",
     ),
     ("Q391", "[La+ Darkness]", "[La+ Darknesss]"),
+    // the japanese rulings that changed after the translation
+    // [12/11] the deck can have only 1 card left, it is archived and the effect continues
+    ("Q515", "1 or less cards", "1 card"),
+    (
+        "Q515",
+        "No, you cannot.",
+        "Yes, you can. Archive the top card of your deck, then resolve the effect from \"If you archive\".",
+    ),
+    (
+        "Q529",
+        "even if I have 1 or less cards in my deck.",
+        "if I have 1 card in my deck?",
+    ),
+    (
+        "Q529",
+        "Yes, you can.",
+        "Yes, you can. Archive the top card of your deck, then resolve the effect from \"If archived\".",
+    ),
+    // [12/11] a new question about the meaning of [1/Turn]
+    (
+        "Q222",
+        "If a card other than your Oshi holomem has \"once per turn\" ability written and there are multiple cards with same number, can only one be used per turn?",
+        "What does [1/Turn] in the ability of a card mean?",
+    ),
+    (
+        "Q222",
+        "No, cards with [1/Turn] and the same card number can each use their ability once per turn.",
+        "For an Oshi skill, it can only be used once per turn. For the Arts of a holomem and the like, that ability can only be resolved once per turn.",
+    ),
+    // revealing nothing, not only skipping other Debut holomem
+    (
+        "Q97",
+        "can you skip revealing other Debut holomem if any?",
+        "can you choose not to reveal any card?",
+    ),
+    (
+        "Q97",
+        "Yes, you can choose not to reveal as well.",
+        "Yes, you can choose not to reveal any card.",
+    ),
+    // the reason of the ruling
+    (
+        "Q429",
+        "No, you cannot.",
+        "No, you cannot.\nA support card cannot be used if the specified card cannot be chosen and the situation would not change even if its ability took effect.",
+    ),
+    // the chosen center holomem is Raora Panthera
+    (
+        "Q498",
+        "chose my center holomem.",
+        "chose my center holomem 〈Raora Panthera〉.",
+    ),
+    // [12/22/2025] the general rules of 12/19 also resolve the "when it downs" abilities
+    (
+        "Q160",
+        "resolve abilities triggered by \"downed\".",
+        "resolve the abilities triggered by being downed or by downing a holomem.",
+    ),
+    // the holomem downs the opponent's holomem, in @ogbajoj's sheet
+    (
+        "Q686",
+        "My Oshi holomem is hBP01-007 Hoshimachi Suisei, and my opponent's center holomem has hBP08-110 Takodachi attached, treating my center holomem whose original color is not blue as a holomem with all colors.\nIf I deal damage with that holomem, can I use my Oshi Skill \"Shooting Star\"?",
+        "My Oshi holomem is hBP01-007 Hoshimachi Suisei and my opponent's center holomem is Ninomae Ina'nis with hBP08-110 Takodachi attached. My holomem whose original color is not blue uses an Arts and downs my opponent's holomem.\nIn this case, can I use the SP Oshi Skill \"Shooting Star\" of hBP01-007 Hoshimachi Suisei?",
+    ),
+    (
+        "Q686",
+        "Yes, you can, since the holomem dealing damage is treated as a blue holomem.",
+        "Yes, you can deal the damage, since the holomem that downed your opponent's holomem is treated as a holomem with all colors.",
+    ),
     // the names of the cards, in @ogbajoj's sheet
     ("Q433", "Aurani Iofifteen", "Airani Iofifteen"),
     ("Q716", "Kirara Vivi", "Kikirara Vivi"),
@@ -856,6 +961,85 @@ mod tests {
         assert_eq!(
             other_english_cards(&all_qnas, &all_cards),
             vec![("Q225".into(), "hBP01-034".into(), "hBP01-037".into())]
+        );
+    }
+
+    #[test]
+    fn corrects_once() {
+        use hocg_fan_sim_assets_model::Localized;
+
+        let mut qna = Qna {
+            qna_number: "Q429".into(),
+            answer: Localized::both("いいえ、できません。".into(), "No, you cannot.".into()),
+            ..Default::default()
+        };
+        // the correction adds to the wrong text, it is not added again to the corrected one
+        for _ in 0..2 {
+            correct_qna(
+                &mut qna,
+                Language::English,
+                "No, you cannot.",
+                "No, you cannot.\nA reason.",
+            );
+        }
+        assert_eq!(
+            qna.answer.english.as_deref(),
+            Some("No, you cannot.\nA reason.")
+        );
+
+        // the correct card number can already be in the text
+        let mut qna = Qna {
+            qna_number: "Q587".into(),
+            question: Localized::jp("hBP07-040〈赤井はあと〉とhBP07-40〈赤井はあと〉".into()),
+            ..Default::default()
+        };
+        correct_qna(&mut qna, Language::Japanese, "hBP07-40〈", "hBP07-040〈");
+        assert_eq!(
+            qna.question.japanese.as_deref(),
+            Some("hBP07-040〈赤井はあと〉とhBP07-040〈赤井はあと〉")
+        );
+    }
+
+    #[test]
+    fn finds_outdated_english() {
+        use hocg_fan_sim_assets_model::Localized;
+
+        let qna = |number: &str, jp: &str, en: Option<&str>| {
+            let qna = Qna {
+                qna_number: number.into(),
+                answer: Localized {
+                    japanese: Some(jp.into()),
+                    english: en.map(Into::into),
+                },
+                ..Default::default()
+            };
+            (number.to_string().into(), qna)
+        };
+        let old_qnas: QnaDatabase = [
+            qna("Q1", "いいえ", Some("No")),
+            qna("Q2", "いいえ", Some("No")),
+            qna("Q3", "いいえ", None),
+            qna("Q4", "いいえ", Some("No")),
+        ]
+        .into_iter()
+        .collect();
+        let all_qnas: QnaDatabase = [
+            // the japanese ruling changed, the english one didn't
+            qna("Q1", "はい", Some("No")),
+            // both changed
+            qna("Q2", "はい", Some("Yes")),
+            // not translated
+            qna("Q3", "はい", None),
+            // nothing changed
+            qna("Q4", "いいえ", Some("No")),
+            // new
+            qna("Q5", "はい", Some("Yes")),
+        ]
+        .into_iter()
+        .collect();
+        assert_eq!(
+            outdated_english(&old_qnas, &all_qnas),
+            vec!["Q1".to_string().into()]
         );
     }
 }

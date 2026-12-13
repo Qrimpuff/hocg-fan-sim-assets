@@ -23,7 +23,9 @@ use hocg_fan_sim_assets_cli::{
     },
     price_check::{tcgplayer, yuyutei},
     products::{fix_promos_in_boosters, remove_unused_products},
-    qna::{add_referenced_cards, check_qna_cards, correct_qnas, generate_qna},
+    qna::{
+        add_referenced_cards, check_outdated_english, check_qna_cards, correct_qnas, generate_qna,
+    },
 };
 use hocg_fan_sim_assets_model::{self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase};
 use itertools::Itertools;
@@ -166,6 +168,9 @@ fn main() {
             all_qnas = serde_json::from_str(&s).unwrap();
         }
 
+        // to find the japanese rulings that changed
+        let old_qnas = all_qnas.clone();
+
         let import_language =
             |language: Language| args.language == Language::All || args.language == language;
 
@@ -188,6 +193,7 @@ fn main() {
         // the errors of the sources
         correct_qnas(&mut all_qnas);
         add_referenced_cards(&mut all_qnas);
+        check_outdated_english(&old_qnas, &all_qnas);
 
         // the card numbers that are still wrong, if the cards are there to check
         if let Ok(s) = fs::read_to_string(&card_mapping_file) {
