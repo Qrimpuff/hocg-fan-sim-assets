@@ -1165,11 +1165,11 @@
     "date": { "jp": "2026-04-16", "en": "2024-09-21" },
     "question": {
       "jp": "hBP01-104〈ふつうのパソコン〉を使用し、デッキの中に望むカードがなかった場合、何も公開しなくてもよいですか？",
-      "en": "If you use hBP01-104[Normal PC] and find no desired card in deck, can you skip revealing other Debut holomem if any?"
+      "en": "If you use hBP01-104[Normal PC] and find no desired card in deck, can you choose not to reveal any card?"
     },
     "answer": {
       "jp": "はい、公開しなくてもよいです。\nその場合は、デッキをシャッフルして能力が終了します。",
-      "en": "Yes, you can choose not to reveal as well.\nIn that case, shuffle the deck and ability ends."
+      "en": "Yes, you can choose not to reveal any card.\nIn that case, shuffle the deck and ability ends."
     },
     "referenced_cards": [ "hBP01-104" ]
   },
@@ -1899,7 +1899,7 @@
     },
     "answer": {
       "jp": "以下の順番で処理を行ってください。\n\n①ホロメンAのダウン処理として、「ダウンした時」「ダウンさせた時」の能力を処理します。\n②ホロメンAをアーカイブし、ライフを-1します。ライフを1枚を表向きにし、自分のステージのホロメンにエールを送ります。\n③次に、ホロメンBのダウン処理として、「ダウンした時」「ダウンさせた時」の能力を処理します。\n④ホロメンBをアーカイブし、ライフを-1します。ライフを1枚を表向きにし、自分のステージのホロメンにエールを送ります。\n\n[12/22更新]12/19(金)の総合ルール変更に伴い、内容を変更いたしました。",
-      "en": "Resolve in the following order:\n\n1) Resolve holomem A's down, then resolve abilities triggered by \"downed\".\n2) Archive holomem A, and reduce life by 1. Turn 1 card from your life face up, and attach that cheer card to 1 holomem on your stage.\n3) Next, resolve holomem B's down, and resolve abilities triggered by \"downed\".\n4) Archive holomem B, and reduce life by 1. Turn 1 card from your life face up, and attach that cheer card to 1 holomem on your stage."
+      "en": "Resolve in the following order:\n\n1) Resolve holomem A's down, then resolve the abilities triggered by being downed or by downing a holomem.\n2) Archive holomem A, and reduce life by 1. Turn 1 card from your life face up, and attach that cheer card to 1 holomem on your stage.\n3) Next, resolve holomem B's down, and resolve the abilities triggered by being downed or by downing a holomem.\n4) Archive holomem B, and reduce life by 1. Turn 1 card from your life face up, and attach that cheer card to 1 holomem on your stage."
     }
   },
   "Q161": {
@@ -2601,11 +2601,11 @@
     "date": { "jp": "2026-12-11", "en": "2024-10-23" },
     "question": {
       "jp": "カードの能力にある［ターンに1回]とは、どういう意味ですか？",
-      "en": "If a card other than your Oshi holomem has \"once per turn\" ability written and there are multiple cards with same number, can only one be used per turn?"
+      "en": "What does [1/Turn] in the ability of a card mean?"
     },
     "answer": {
       "jp": "推しスキルであればターンに1回しか使えず、そのホロメンのアーツなどの場合はその能力がターンに1回しか処理できないことを指します。",
-      "en": "No, cards with [1/Turn] and the same card number can each use their ability once per turn."
+      "en": "For an Oshi skill, it can only be used once per turn. For the Arts of a holomem and the like, that ability can only be resolved once per turn."
     }
   },
   "Q223": {
@@ -5090,7 +5090,7 @@
     },
     "answer": {
       "jp": "いいえ、できません。\nサポートカードは、指定されたカードを選ぶことができず、能力が発揮されても状況が変化しない場合は、使用することができません。",
-      "en": "No, you cannot."
+      "en": "No, you cannot.\nA support card cannot be used if the specified card cannot be chosen and the situation would not change even if its ability took effect."
     },
     "referenced_cards": [ "hBP04-094" ]
   },
@@ -5857,7 +5857,7 @@
     "date": { "jp": "2026-09-11", "en": "2026-06-12" },
     "question": {
       "jp": "hBP06-001〈ラオーラ・パンテーラ〉のSP推しスキル「BIG TROUBLE!!」を使った後に、相手がhBP06-088〈ドッキリうさぎ〉を使い、自分のセンターホロメンの〈ラオーラ・パンテーラ〉を選びました。\nこの場合、選ばれたホロメンはお休みしてバックポジションへ移動しますか？",
-      "en": "After using hBP06-001[Raora Panthera]'s SP Oshi skill \"BIG TROUBLE!!\", my opponent used hBP06-088[Prankster Rabbit] and chose my center holomem.\nIn this case, do I rest the chosen holomem and move it to the back position?"
+      "en": "After using hBP06-001[Raora Panthera]'s SP Oshi skill \"BIG TROUBLE!!\", my opponent used hBP06-088[Prankster Rabbit] and chose my center holomem 〈Raora Panthera〉.\nIn this case, do I rest the chosen holomem and move it to the back position?"
     },
     "answer": {
       "jp": "はい、移動します。",
@@ -6057,11 +6057,11 @@
     "date": { "jp": "2026-12-11", "en": "2026-06-12" },
     "question": {
       "jp": "自分のデッキが1枚の時、hBP06-020〈響咲リオナ〉のギフト「意志の指揮者」の能力を使うことはできますか？",
-      "en": "If I have 1 or less cards in my deck, can I use the ability of hBP06-020[Isaki Riona]'s Gift \"Leading with Her Own Will\"?"
+      "en": "If I have 1 card in my deck, can I use the ability of hBP06-020[Isaki Riona]'s Gift \"Leading with Her Own Will\"?"
     },
     "answer": {
       "jp": "はい、できます。デッキの上から1枚をアーカイブした後、「アーカイブしたなら」以降の効果を解決します。\n\n[12/11更新]掲載時の内容に誤りがございました。訂正してお詫び申し上げます。",
-      "en": "No, you cannot."
+      "en": "Yes, you can. Archive the top card of your deck, then resolve the effect from \"If you archive\"."
     },
     "referenced_cards": [ "hBP06-020" ]
   },
@@ -6224,11 +6224,11 @@
     "date": { "jp": "2026-12-11", "en": "2026-06-12" },
     "question": {
       "jp": "自分のデッキが1枚の時、hBP06-060〈森カリオペ〉のアーツ「Bull's-eye!!!!」でデッキの上からカードをアーカイブすることはできますか？",
-      "en": "For the ability of hBP06-060[Mori Calliope]'s Arts \"Bull's-Eye!!!!\", can I archive cards from the top of my deck even if I have 1 or less cards in my deck."
+      "en": "For the ability of hBP06-060[Mori Calliope]'s Arts \"Bull's-Eye!!!!\", can I archive cards from the top of my deck if I have 1 card in my deck?"
     },
     "answer": {
       "jp": "はい、できます。デッキの上から1枚をアーカイブした後、「アーカイブしたなら」以降の効果を解決します。",
-      "en": "Yes, you can."
+      "en": "Yes, you can. Archive the top card of your deck, then resolve the effect from \"If archived\"."
     },
     "referenced_cards": [ "hBP06-060" ]
   },
@@ -8093,11 +8093,11 @@
     "date": { "jp": "2026-06-26", "en": null },
     "question": {
       "jp": "自分の推しホロメンがhBP01-007〈星街すいせい〉で、相手のセンターホロメンが、hBP08-110〈Takodachi〉が付いている〈一伊那尓栖〉の時、自分の元々の色が青でないホロメンがアーツを使い、相手のホロメンをダウンさせました。\nこの場合、hBP01-007〈星街すいせい〉の推しスキル「シューティングスター」を使うことはできますか？",
-      "en": "My Oshi holomem is hBP01-007 Hoshimachi Suisei, and my opponent's center holomem has hBP08-110 Takodachi attached, treating my center holomem whose original color is not blue as a holomem with all colors.\nIf I deal damage with that holomem, can I use my Oshi Skill \"Shooting Star\"?"
+      "en": "My Oshi holomem is hBP01-007 Hoshimachi Suisei and my opponent's center holomem is Ninomae Ina'nis with hBP08-110 Takodachi attached. My holomem whose original color is not blue uses an Arts and downs my opponent's holomem.\nIn this case, can I use the SP Oshi Skill \"Shooting Star\" of hBP01-007 Hoshimachi Suisei?"
     },
     "answer": {
       "jp": "はい、ダウンさせたホロメンはすべての色を持つホロメンとして扱われているため、与えることができます。",
-      "en": "Yes, you can, since the holomem dealing damage is treated as a blue holomem."
+      "en": "Yes, you can deal the damage, since the holomem that downed your opponent's holomem is treated as a holomem with all colors."
     },
     "referenced_cards": [ "hBP01-007", "hBP08-110" ]
   },
