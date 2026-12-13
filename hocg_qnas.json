@@ -178,7 +178,7 @@
     "date": { "jp": "2024-09-21", "en": "2024-09-21" },
     "question": {
       "jp": "hSD01-021〈First Gravity〉の「このカードは、自分の手札がこのカードを含まずに６枚以下でなければ使えない。」とは6枚のときも含みますか？",
-      "en": "Regarding hBP01-021[First Gravity]'s \"This card can only be used if you have 6 or less cards in hand excluding this card.\" does this include when you have exactly 6 cards?"
+      "en": "Regarding hSD01-021[First Gravity]'s \"This card can only be used if you have 6 or less cards in hand excluding this card.\" does this include when you have exactly 6 cards?"
     },
     "answer": { "jp": "はい、含みます。", "en": "Yes, it is included." },
     "referenced_cards": [ "hSD01-021" ]
@@ -2538,7 +2538,7 @@
     "date": { "jp": "2024-10-23", "en": "2024-10-23" },
     "question": {
       "jp": "hBP01-081〈星街すいせい〉のアーツ「輝く彗星」により、推しホロメンがhBP01-004〈兎田ぺこら〉である相手のセンターホロメンのHPを0にしました。\nその後、自分のSP推しスキル「シューティングスター」と相手の推しスキル「野兎たち～」をそれぞれが使いたい場合、どちらから先に処理しますか。",
-      "en": "Your opponent's Oshi holomem is hBP01-004[Usada Pekora] and you reduced opponent's center holomem HP to 0 with hBP01-081[Hoshimachi Suisei]'s Arts ‘Shining Comet’. If both players want to use SP Oshi skills ‘Shooting Star’ and ‘Little Wild Rabbits~’ respectively, in which order will they be resolved?"
+      "en": "Your opponent's Oshi holomem is hBP01-004[Usada Pekora] and you reduced opponent's center holomem HP to 0 with hBP01-081[Hoshimachi Suisei]'s Arts \"Shining Comet\". If both players want to use SP Oshi skills \"Shooting Star\" and \"Little Wild Rabbits~\" respectively, in which order will they be resolved?"
     },
     "answer": {
       "jp": "ホロメンのHPが0になった時点でダウン処理をし、ダウンが確定してから推しスキル「野兎たち～」を使用します。\n能力の処理後、ライフからホロメンにエールを送った後にSP推しスキル「シューティングスター」を使用することができます。",
@@ -2642,7 +2642,7 @@
     "qna_number": "Q226",
     "date": { "jp": "2024-10-23", "en": "2024-10-23" },
     "question": {
-      "jp": "hBP01-023 〈ときのそら〉のアーツ「止まらねえぞ」は、サイコロで奇数が出た回数分のダメ―ジを与えるアーツですか？",
+      "jp": "hBP01-023〈ときのそら〉のアーツ「止まらねえぞ」は、サイコロで奇数が出た回数分のダメ―ジを与えるアーツですか？",
       "en": "Does hBP01-023[Tokino Sora]'s Arts \"Not gonna stop\" deal damage equal to the number of odd dice rolled?"
     },
     "answer": {
@@ -2681,7 +2681,7 @@
     "date": { "jp": "2024-10-23", "en": "2024-10-23" },
     "question": {
       "jp": "hBP01-123〈野うさぎ同盟〉が付いているhBP01-043〈兎田ぺこら〉がアーツ〈全人類兎化計画〉を使いました。\nhBP01-123〈野うさぎ同盟〉の能力を使った場合、振り直せるサイコロの数はいくつですか？",
-      "en": "If hBP01-123[Wild Rabbit Alliance] is attached to hBP01-043[Usada Pekora] who uses Arts \"Operation: Bunnify Humanity\", how many dice can be rerolled using hBP01-123’s ability?"
+      "en": "If hBP01-123[Wild Rabbit Alliance] is attached to hBP01-043[Usada Pekora] who uses Arts \"Operation: Bunnify Humanity\", how many dice can be rerolled using hBP01-123's ability?"
     },
     "answer": {
       "jp": "3回振った結果をなかったことにして、再度3回サイコロを振ります。",
@@ -2694,7 +2694,7 @@
     "date": { "jp": "2024-10-23", "en": "2024-10-23" },
     "question": {
       "jp": "自分のライフが2以上の状態でhBP01-116〈うぱお〉が付いているhBP01-014〈天音かなた〉が相手のセンターホロメンのアーツによってダウンした時、hBP01-116〈うぱお〉の能力によって相手のセンターホロメンにダメージを与えられますか？",
-      "en": "If your Life is 2 or more and your hBP01-014[Amane Kanata] with hBP01-116[Upao] attached is downed by opponent’s center holomem's Arts, can you deal damage to opponent’s center holomem due to hBP01-116[Upao]'s ability?"
+      "en": "If your Life is 2 or more and your hBP01-014[Amane Kanata] with hBP01-116[Upao] attached is downed by opponent's center holomem's Arts, can you deal damage to opponent's center holomem due to hBP01-116[Upao]'s ability?"
     },
     "answer": {
       "jp": "はい、与えられます。\nhBP01-014〈天音かなた〉がダメージを受けたことで、hBP01-116〈うぱお〉の「このマスコットが付いているホロメンがダメージを受けた時」能力が発揮し、待機状態となります。\n\nその後、ルール処理であるダウン処理により、hBP01-014〈天音かなた〉とhBP01-116〈うぱお〉をアーカイブし、チェックタイミングで待機状態となっている「このマスコットが付いているホロメンがダメージを受けた時」の効果を解決します。",
@@ -2899,11 +2899,11 @@
     "date": { "jp": "2024-12-12", "en": "2025-10-17" },
     "question": {
       "jp": "hBP02-060〈癒月ちょこ〉の《ブルームエフェクト》「誘惑の視線」は「回復したダメージ10につき、特殊ダメージ10を与える。」と書かれていますが、ダメージを与える対象をhBP02-100「白銀聖騎士団」が付いている〈白銀ノエル〉にした場合、ダメージ10を複数回与えるだけで何点回復していてもダメージは0になってしまいますか？",
-      "en": "For the \"Deal 10 special damage to your opponent's center holomem for every 10 HP restored.\" of 《Bloom Effect》 \"Seductive Gaze\" of hBP02-060, if the target for dealing damage is 〈Shirogane Noel〉 with hBP02-100 \"Knight's Order of Shirogane\" attached, do the multiple instances of 10 damage dealt get reduced by 10 and result in 0 damage?"
+      "en": "For the \"Deal 10 special damage to your opponent's center holomem for every 10 HP restored.\" of 《Bloom Effect》 \"Seductive Gaze\" of hBP02-060, if the target for dealing damage is 〈Shirogane Noel〉 with hBP02-100[Knight's Order of Shirogane] attached, do the multiple instances of 10 damage dealt get reduced by 10 and result in 0 damage?"
     },
     "answer": {
       "jp": "いいえ、この能力で与えられるダメージは、「50」回復したなら「50」の特殊ダメージとしてまとめて与えられます。\nhBP02-100「白銀聖騎士団」が付いているホロメンに対して使った場合、例として「50」回復していれば「50」の特殊ダメージが与えられますが、「-10」されるので最終的に与えられるダメージは「40」になります。",
-      "en": "No, for this ability's damage, if \"50\" was restored, \"50\" special damage will be dealt in one go.\nIf the target is a holomem with hBP02-100 \"Knight's Order of Shirogane\" attached, and \"50\" was used as the example, the \"-10\" is only applied to the final damage of \"50\" and will result in \"40\" damage dealt."
+      "en": "No, for this ability's damage, if \"50\" was restored, \"50\" special damage will be dealt in one go.\nIf the target is a holomem with hBP02-100[Knight's Order of Shirogane] attached, and \"50\" was used as the example, the \"-10\" is only applied to the final damage of \"50\" and will result in \"40\" damage dealt."
     },
     "referenced_cards": [ "hBP02-060", "hBP02-100" ]
   },
@@ -3386,7 +3386,7 @@
     "date": { "jp": "2025-01-17", "en": "2025-01-17" },
     "question": {
       "jp": "相手のhBP01-116〈うぱお〉が付いている〈天音かなた〉にダメージを与えたことにより、自分のセンターホロメンがダウンし、バックホロメンもおらず、コラボホロメンのみでターンを終了しました。\nこの場合、センターホロメンにホロメンがいないままターンを開始しますか？",
-      "en": "An opponent’s hBP01-116[Upao] is attached to 〈Amane Kanata〉 that you damaged, and you end your turn after your center holomem is downed and you have only collab holomem and no back holomem.\nDoes the next turn start with your center position empty?"
+      "en": "An opponent's hBP01-116[Upao] is attached to 〈Amane Kanata〉 that you damaged, and you end your turn after your center holomem is downed and you have only collab holomem and no back holomem.\nDoes the next turn start with your center position empty?"
     },
     "answer": {
       "jp": "はい、センターホロメンを設定することなく、コラボホロメンのみステージに置かれている状態で、相手のターンを開始します。",
@@ -3424,7 +3424,7 @@
     "date": { "jp": "2025-02-14", "en": "2025-02-14" },
     "question": {
       "jp": "相手のhBP01-005〈鷹嶺ルイ〉のSP推しスキル「ホークアイ」の能力がはたらいているとき、自分の番にコラボホロメンがいないなら、コラボをすることはできますか？",
-      "en": "If opponent’s hBP01-005[Takane Lui]'s SP Oshi skill \"Hawkeye\" is active and you have no collab holomem on your turn, can you still collab?"
+      "en": "If opponent's hBP01-005[Takane Lui]'s SP Oshi skill \"Hawkeye\" is active and you have no collab holomem on your turn, can you still collab?"
     },
     "answer": { "jp": "はい。できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP01-005" ]
@@ -3627,20 +3627,21 @@
     "qna_number": "Q307",
     "date": { "jp": "2025-03-11", "en": "2025-12-11" },
     "question": {
-      "jp": "hBP03-0012〈姫森ルーナ〉のブルームエフェクト「一緒に最高のライブにしようね」の能力で、ファンが付いているセンターホロメンを選びました。\nその後、バトンタッチをし、他のホロメンをセンターポジションに出し、アーツを使用しました。\nこの場合、アーツダメージは「+20」されますか？",
-      "en": "A center holomem with fan attached was chosen for the ability of the bloom effect \"Let's Make this the Best Concert Ever!\" of hBP03-0012[Himemori Luna].\nAnother holomem was moved to the center position using Baton Pass before Arts was used.\nIn this case, does the Arts damage get \"+20\"?"
+      "jp": "hBP03-012〈姫森ルーナ〉のブルームエフェクト「一緒に最高のライブにしようね」の能力で、ファンが付いているセンターホロメンを選びました。\nその後、バトンタッチをし、他のホロメンをセンターポジションに出し、アーツを使用しました。\nこの場合、アーツダメージは「+20」されますか？",
+      "en": "A center holomem with fan attached was chosen for the ability of the bloom effect \"Let's Make this the Best Concert Ever!\" of hBP03-012[Himemori Luna].\nAnother holomem was moved to the center position using Baton Pass before Arts was used.\nIn this case, does the Arts damage get \"+20\"?"
     },
     "answer": {
       "jp": "いいえ、ブルームエフェクトの能力によって選んだホロメンのアーツのみが「+20」されます。",
       "en": "No, only the holomem chosen by the ability of the bloom effect will get Arts \"+20\"."
-    }
+    },
+    "referenced_cards": [ "hBP03-012" ]
   },
   "Q308": {
     "qna_number": "Q308",
     "date": { "jp": "2025-03-11", "en": "2025-12-11" },
     "question": {
       "jp": "hBP03-012〈姫森ルーナ〉のブルームエフェクト「一緒に最高のライブにしようね」の能力で、hBP01-123〈野うさぎ同盟〉が付いているhBP01-096〈兎田ぺこら〉を選びました。\nその後、コラボをし、コラボエフェクト「それは「冒険」」の能力を使い、さらにhBP01-123〈野うさぎ同盟〉の能力でサイコロを振り直しました。\nこの場合、hBP01-123〈野うさぎ同盟〉が付いていないhBP01-096〈兎田ぺこら〉のアーツは「+20」されますか？",
-      "en": "A hBP01-096[Usada Pekora] with hBP01-123[Wild Rabbit Alliance] attached was chosen for the ability of the bloom effect \"Let's Make this the Best Concert Ever!\" of hBP03-0012[Himemori Luna].\nA collab was performed, the ability of the collab effect \"That is an \"Adventure\"\" was used, and a die was rerolled for the ability of hBP01-123[Wild Rabbit Alliance].\nIn this case, does the Arts of a hBP01-096[Usada Pekora] without hBP01-123[Wild Rabbit Alliance] attached get \"+20\"?"
+      "en": "A hBP01-096[Usada Pekora] with hBP01-123[Wild Rabbit Alliance] attached was chosen for the ability of the bloom effect \"Let's Make this the Best Concert Ever!\" of hBP03-012[Himemori Luna].\nA collab was performed, the ability of the collab effect \"That is an \"Adventure\"\" was used, and a die was rerolled for the ability of hBP01-123[Wild Rabbit Alliance].\nIn this case, does the Arts of a hBP01-096[Usada Pekora] without hBP01-123[Wild Rabbit Alliance] attached get \"+20\"?"
     },
     "answer": {
       "jp": "はい、ブルームエフェクトの能力によって選んだホロメンにファンが付いていれば「+20」されるため、アーツを使った時に付いている必要はありません。",
@@ -4278,7 +4279,7 @@
     "qna_number": "Q361",
     "date": { "jp": "2025-03-11", "en": "2025-03-11" },
     "question": {
-      "jp": "hBP01-114〈石の斧〉とhBP01-121〈Kotori〉が付いているホロメンがアーツを使った時、hBP01-121〈kotori〉の能力によってhBP01-114〈石の斧〉によるダメージを「-10」することはできますか？",
+      "jp": "hBP01-114〈石の斧〉とhBP01-121〈Kotori〉が付いているホロメンがアーツを使った時、hBP01-121〈Kotori〉の能力によってhBP01-114〈石の斧〉によるダメージを「-10」することはできますか？",
       "en": "If holomem has both hBP01-114[Stone Axe] and hBP01-121[Kotori] attached and use Arts, can hBP01-121[Kotori]'s ability reduce hBP01-114[Stone Axe]'s damage by 10?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
@@ -4355,7 +4356,7 @@
     "date": { "jp": "2025-04-28", "en": "2025-04-28" },
     "question": {
       "jp": "hBP01-065〈小鳥遊キアラ〉のブルームエフェクト「Let's do this!!!!」で、デッキの上から見た3枚の中にホロメンがあった場合でも、そのホロメンを手札に加えずに、3枚すべてをアーカイブできますか？",
-      "en": "Using hBP01-065[Takanashi Kiara]'s bloom effect \"Let’s do this!!!!,\" can you choose not to add a holomem found among the top 3 cards of the deck to your hand and archive all 3 cards?"
+      "en": "Using hBP01-065[Takanashi Kiara]'s bloom effect \"Let's do this!!!!,\" can you choose not to add a holomem found among the top 3 cards of the deck to your hand and archive all 3 cards?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP01-065" ]
@@ -4378,7 +4379,7 @@
     "date": { "jp": "2025-04-28", "en": "2025-04-28" },
     "question": {
       "jp": "自分のhBP01-081〈星街すいせい〉のアーツ「輝く彗星」を使い、hBP01-116〈うぱお〉が付いているセンターホロメンの〈天音かなた〉をダウンさせました。\nその後ダウン処理を行い、自分のhBP01-007〈星街すいせい〉のSP推しスキル「シューティングスター」を使い、相手のバックホロメンのhBP01-116〈うぱお〉が付いているバックホロメンの〈天音かなた〉をダウンさせました。\nこの場合、それぞれのhBP01-116〈うぱお〉の能力はいつ処理されますか？",
-      "en": "Your hBP01-081[Hoshimachi Suisei] uses Arts \"Shining Comet\" and downed center holomem 〈Amane Kanata〉 with hBP01-116[Upao] attached.\nAfter resolving the down, you use hBP01-007[Hoshimachi Suisei]'s SP Oshi skill \"Shooting Star\" to down opponent’s back holomem with hBP01-116[Upao] attached.\nWhen will each of the hBP01-116[Upao]'s abilities resolve?"
+      "en": "Your hBP01-081[Hoshimachi Suisei] uses Arts \"Shining Comet\" and downed center holomem 〈Amane Kanata〉 with hBP01-116[Upao] attached.\nAfter resolving the down, you use hBP01-007[Hoshimachi Suisei]'s SP Oshi skill \"Shooting Star\" to down opponent's back holomem with hBP01-116[Upao] attached.\nWhen will each of the hBP01-116[Upao]'s abilities resolve?"
     },
     "answer": {
       "jp": "処理の優先順位として、ルールとして処理されるもの（ダウン処理など）が優先的にすべて処理されます。\n次にターンプレイヤー側で処理すべき能力（使った時に発揮される能力など）が優先的にすべて処理されます。\nそして最後に、非ターンプレイヤー側で処理すべき能力（ダメージを与えられた時に発揮される能力など）がすべて処理されます。\n\nhBP01-116〈うぱお〉は非ターンプレイヤー側で処理すべき能力となるため、すべて最後に処理されます。",
@@ -5134,7 +5135,7 @@
     "date": { "jp": "2025-09-12", "en": null },
     "question": {
       "jp": "hBP05-002〈アイラニ・イオフィフティーン〉のSP推しスキル「Kekuatan Iofi」の能力で、#ID1期生1枚のみを手札に加えることはできますか？",
-      "en": "When using hBP05-002 Aurani Iofifteen's SP Oshi Skill \"Kekuatan Iofi\", can I add only 1 holomem with #ID Gen 1 to my hand?"
+      "en": "When using hBP05-002 Airani Iofifteen's SP Oshi Skill \"Kekuatan Iofi\", can I add only 1 holomem with #ID Gen 1 to my hand?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP05-002" ]
@@ -5407,11 +5408,11 @@
     "qna_number": "Q458",
     "date": { "jp": "2025-09-12", "en": "2026-04-16" },
     "question": {
-      "jp": "hBP05-055〈常闇トワ〉のブルームエフェクト「友達がいっぱい増えたよ」の能力で、#歌を持つBuzz以外の1stホロメン１枚、もしくは０枚を選ぶことはできますか？",
+      "jp": "hBP05-062〈常闇トワ〉のブルームエフェクト「友達がいっぱい増えたよ」の能力で、#歌を持つBuzz以外の1stホロメン１枚、もしくは０枚を選ぶことはできますか？",
       "en": "For the ability of hBP05-062[Tokoyami Towa]'s bloom effect \"So Many Friends Made\", can I choose to reveal 1 1st holomem with #Singing that is not Buzz, or can I choose to reveal no cards at all?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
-    "referenced_cards": [ "hBP05-055" ]
+    "referenced_cards": [ "hBP05-062" ]
   },
   "Q459": {
     "qna_number": "Q459",
@@ -5438,7 +5439,7 @@
     "date": { "jp": "2025-09-12", "en": "2026-04-16" },
     "question": {
       "jp": "hBP05-067〈不知火フレア〉のギフト「カラフルストリーム」の能力でエールをバックホロメンに送りたい場合、必ず2枚バックホロメンに送らなければなりませんか？",
-      "en": "For the ability of hBP05-067[Shiranui Flare]’s gift \"Colorful Stream,\" if I send cheers to my back holomem, do I need to send exactly 2 cheers?"
+      "en": "For the ability of hBP05-067[Shiranui Flare]'s gift \"Colorful Stream,\" if I send cheers to my back holomem, do I need to send exactly 2 cheers?"
     },
     "answer": {
       "jp": "はい、エールを送る場合は、指定された枚数をできる限り選び送らなければなりません。",
@@ -5570,7 +5571,7 @@
     "date": { "jp": "2025-09-12", "en": "2026-04-16" },
     "question": {
       "jp": "黄エール５枚とhBP05-084〈角巻わためのハープ〉が付いているhBP03-072〈角巻わため〉がアーツ「わためぇ Night Fever!!」を使った場合、アーカイブからエールを送ってダメージを+100することはできますか？",
-      "en": "If my hBP03-072[Tsunomaki Watame] with 5 yellow cheers and hBP05-084[Tsunomaki Watame’s Harp] attached uses the Arts \"Watame Night Fever!!\", can I attach a cheer from my archive to increase its damage by +100?"
+      "en": "If my hBP03-072[Tsunomaki Watame] with 5 yellow cheers and hBP05-084[Tsunomaki Watame's Harp] attached uses the Arts \"Watame Night Fever!!\", can I attach a cheer from my archive to increase its damage by +100?"
     },
     "answer": { "jp": "いいえ、できません。", "en": "No, you do not." },
     "referenced_cards": [ "hBP03-072", "hBP05-084" ]
@@ -5584,7 +5585,7 @@
     },
     "answer": {
       "jp": "hBP03-107〈35P〉とhBP05-085〈みこだにぇー〉を持つプレイヤーが好きな順番で選びます。",
-      "en": "The player who played hBP03-107[35P] and hBP03-107[Mikodanye] will get to choose the order."
+      "en": "The player who played hBP03-107[35P] and hBP05-085[Mikodanye] will get to choose the order."
     },
     "referenced_cards": [ "hBP03-107", "hBP05-035", "hBP05-085" ]
   },
@@ -5597,7 +5598,7 @@
     },
     "answer": {
       "jp": "はい、できます。\nその場合、hBP05-082〈アキ・ローゼンタールの斧〉の能力によってすでに付いているhBP01-114〈石の斧〉をアーカイブし、hBP05-082〈アキ・ローゼンタールの斧〉をそのホロメンに付けます。",
-      "en": "Yes, you can.\nIn this case, the hBP01-114[Stone Axe] already attached is archived by the ability of hBP05-082[Aki Rosenthal’s Axe], and hBP05-082[Aki Rosenthal’s Axe] is attached to that holomem."
+      "en": "Yes, you can.\nIn this case, the hBP01-114[Stone Axe] already attached is archived by the ability of hBP05-082[Aki Rosenthal's Axe], and hBP05-082[Aki Rosenthal's Axe] is attached to that holomem."
     },
     "referenced_cards": [ "hBP01-114", "hBP05-082" ]
   },
@@ -5606,7 +5607,7 @@
     "date": { "jp": "2025-09-12", "en": "2026-04-16" },
     "question": {
       "jp": "hBP01-114〈石の斧〉とhBP05-082〈アキ・ローゼンタールの斧〉は、同じデッキに４枚ずつ入れることはできますか？",
-      "en": "Can I include 4 copies each of hBP01-114[Stone Axe] and hBP05-082[Aki Rosenthal’s Axe] in the same deck?"
+      "en": "Can I include 4 copies each of hBP01-114[Stone Axe] and hBP05-082[Aki Rosenthal's Axe] in the same deck?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP01-114", "hBP05-082" ]
@@ -5616,11 +5617,11 @@
     "date": { "jp": "2025-09-18", "en": "2026-04-16" },
     "question": {
       "jp": "自分のコラボポジションにhBP05-066〈不知火フレア〉がいる時に、hBP05-016〈兎田ぺこら〉がアーツを使い、hBP03-107〈35P〉が付いている〈さくらみこ〉をダウンさせました。\nこの場合、hBP05-016〈兎田ぺこら〉のギフト「最強女神」の能力とhBP05-066〈不知火フレア〉のギフト「冬の旅」の能力、hBP03-107〈35P〉の能力はどの順で処理されますか？",
-      "en": "While hBP05-066[Shiranui Flare] is in my collab position, hBP05-016[Usada Pekora] used Arts and downed [Sakura Miko] with hBP03-107[35P] attached.\nIn this case, in what order are the abilities of hBP05-016[Usada Pekora]’s gift \"The Strongest Goddess\", hBP05-066[Shiranui Flare]’s gift \"Winter Trip\", and hBP03-107[35P] resolved?"
+      "en": "While hBP05-066[Shiranui Flare] is in my collab position, hBP05-016[Usada Pekora] used Arts and downed [Sakura Miko] with hBP03-107[35P] attached.\nIn this case, in what order are the abilities of hBP05-016[Usada Pekora]'s gift \"The Strongest Goddess\", hBP05-066[Shiranui Flare]'s gift \"Winter Trip\", and hBP03-107[35P] resolved?"
     },
     "answer": {
       "jp": "処理の優先順位として、ルールとして処理されるもの（ダウン処理など）が優先的にすべて処理されるため、hBP03-107〈35P〉の能力を先に処理します。\n次にターンプレイヤー側で処理すべき能力（使った時に発揮される能力など）を処理するので、hBP05-016〈兎田ぺこら〉のギフト「最強女神」の能力とhBP05-066〈不知火フレア〉のギフト「冬の旅」の能力を好きな順で処理します。",
-      "en": "Regarding the order of resolution, rule-based processes (e.g. down resolution, etc.) are resolved first. Therefore, the ability of hBP03-107[35P] is resolved first.\nNext, abilities that the turn player resolves (such as abilities when played, etc.) are resolved, so the turn player may choose the order to resolve the abilities of hBP05-016[Usada Pekora]’s gift \"The Strongest Goddess\" and hBP05-066[Shiranui Flare]’s gift \"Winter Trip\"."
+      "en": "Regarding the order of resolution, rule-based processes (e.g. down resolution, etc.) are resolved first. Therefore, the ability of hBP03-107[35P] is resolved first.\nNext, abilities that the turn player resolves (such as abilities when played, etc.) are resolved, so the turn player may choose the order to resolve the abilities of hBP05-016[Usada Pekora]'s gift \"The Strongest Goddess\" and hBP05-066[Shiranui Flare]'s gift \"Winter Trip\"."
     },
     "referenced_cards": [ "hBP03-107", "hBP05-016", "hBP05-066" ]
   },
@@ -5629,7 +5630,7 @@
     "date": { "jp": "2025-09-18", "en": "2026-04-16" },
     "question": {
       "jp": "自分のコラボポジションにhBP05-066〈不知火フレア〉がいる時に、hBP02-033〈宝鐘マリン〉がアーツを使い、hBP05-085〈みこだにぇー〉が付いている〈さくらみこ〉をダウンさせました。\nこの場合、hBP05-066〈不知火フレア〉のギフト「冬の旅」の能力とhBP05-085〈みこだにぇー〉はどの順で処理されますか？",
-      "en": "While hBP05-066[Shiranui Flare] is in my collab position, hBP02-033[Houshou Marine] used Arts and [Sakura Miko] with hBP03-085[Mikodanye] attached is downed.\nWhich ability resolves first: hBP05-066[Shiranui Flare]’s gift \"Winter Trip\" or hBP05-085[Mikodanye]’s effect?"
+      "en": "While hBP05-066[Shiranui Flare] is in my collab position, hBP02-033[Houshou Marine] used Arts and [Sakura Miko] with hBP05-085[Mikodanye] attached is downed.\nWhich ability resolves first: hBP05-066[Shiranui Flare]'s gift \"Winter Trip\" or hBP05-085[Mikodanye]'s effect?"
     },
     "answer": {
       "jp": "処理の優先順位として、ルールとして処理されるもの（ダウン処理など）が優先的にすべて処理されるため、hBP05-085〈みこだにぇー〉の能力を先に処理します。\n次にターンプレイヤー側で処理すべき能力（使った時に発揮される能力など）を処理するので、hBP05-066〈不知火フレア〉のギフト「冬の旅」の能力を好きな順で処理します。",
@@ -6641,7 +6642,7 @@
     "qna_number": "Q565",
     "date": { "jp": "2026-02-13", "en": "2026-07-10" },
     "question": {
-      "jp": "自分のセンターホロメンがアーツダメージを受ける時、hSD13-001〈エリザベス・ローズ・ブラッドフレイム〉の推しスキル「秩序の先駆者」で、バックホロメンのBP04-102〈やめなー〉が付いているhBP01-071〈尾丸ポルカ〉を選びました。\nこの場合、BP04-102〈やめなー〉が付いているhBP01-071〈尾丸ポルカ〉はダメージを受けますか？\n\n[02/20更新]02/13(金)掲載時の内容に誤りがございました。訂正してお詫び申し上げます。",
+      "jp": "自分のセンターホロメンがアーツダメージを受ける時、hSD13-001〈エリザベス・ローズ・ブラッドフレイム〉の推しスキル「秩序の先駆者」で、バックホロメンのhBP04-102〈やめなー〉が付いているhBP01-071〈尾丸ポルカ〉を選びました。\nこの場合、hBP04-102〈やめなー〉が付いているhBP01-071〈尾丸ポルカ〉はダメージを受けますか？\n\n[02/20更新]02/13(金)掲載時の内容に誤りがございました。訂正してお詫び申し上げます。",
       "en": "When my center holomem is taking Arts damage, I used hSD13-001[Elizabeth Rose Bloodflame]'s Oshi skill \"Harbinger of Order\" to choose my back holomem hBP01-071[Omaru Polka] with hBP04-102[Yamena] attached.\nIn this case, will hBP01-071[Omaru Polka] with hBP04-102[Yamena] attached take damage?"
     },
     "answer": { "jp": "いいえ、受けません。", "en": "No, it will not." },
@@ -6891,7 +6892,7 @@
     "qna_number": "Q587",
     "date": { "jp": "2026-03-02", "en": "2026-11-13" },
     "question": {
-      "jp": "自分のステージにhBP07-039〈赤井はあと〉とhBP07-040〈赤井はあと〉がいる時、hBP07-40〈赤井はあと〉のコラボエフェクト「Haachama ♥ Restaurant」の能力で、バックポジションの〈赤井はあと〉をデッキの下に戻しました。\nこの場合、hBP07-004〈赤井はあと〉の推しステージスキル「はあちゃまなう」とhBP07-039〈赤井はあと〉のギフト「血ゃ舞ってる奴いる！？」のどちらから処理しますか？",
+      "jp": "自分のステージにhBP07-039〈赤井はあと〉とhBP07-040〈赤井はあと〉がいる時、hBP07-040〈赤井はあと〉のコラボエフェクト「Haachama ♥ Restaurant」の能力で、バックポジションの〈赤井はあと〉をデッキの下に戻しました。\nこの場合、hBP07-004〈赤井はあと〉の推しステージスキル「はあちゃまなう」とhBP07-039〈赤井はあと〉のギフト「血ゃ舞ってる奴いる！？」のどちらから処理しますか？",
       "en": "When I have hBP07-039[Akai Haato] and hBP07-040[Akai Haato] on my stage, and with the ability of hBP07-040[Akai Haato]'s collab effect \"Haachama ♥ Restaurant\", I returned a back position [Akai Haato] to the bottom of my deck.\nIn this case, which should I resolve first, hBP07-004[Akai Haato]'s Oshi stage skill \"Haachama Now\" or hBP07-039[Akai Haato]'s gift \"Anyone Covered in Blood!?\"?"
     },
     "answer": {
@@ -7111,7 +7112,7 @@
     "qna_number": "Q606",
     "date": { "jp": "2026-09-11", "en": "2026-11-13" },
     "question": {
-      "jp": "hBP07-092（アーカイブパソコン〉は、デッキにカードがあり、アーカイブにホロメンが無い時でも使うことはできますか？",
+      "jp": "hBP07-092〈アーカイブパソコン〉は、デッキにカードがあり、アーカイブにホロメンが無い時でも使うことはできますか？",
       "en": "Can I use hBP07-092[Archive PC] if I have cards in my deck, but do not have any holomem in my archive?"
     },
     "answer": {
@@ -7124,7 +7125,7 @@
     "qna_number": "Q607",
     "date": { "jp": "2026-03-02", "en": "2026-11-13" },
     "question": {
-      "jp": "hBP07-092（アーカイブパソコン〉は、デッキが0枚でアーカイブにホロメンがある時は使うことはできますか？",
+      "jp": "hBP07-092〈アーカイブパソコン〉は、デッキが0枚でアーカイブにホロメンがある時は使うことはできますか？",
       "en": "Can I use hBP07-092[Archive PC] if I have no cards in my deck, but I do have holomem in my archive?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
@@ -7227,7 +7228,7 @@
     "date": { "jp": "2026-03-02", "en": "2026-04-16" },
     "question": {
       "jp": "hSD01-013〈SorAZ〉のエクストラ能力「このホロメンは〈ときのそら〉〈AZKi〉としても扱う」とは、どういう意味ですか？",
-      "en": "For the extra ability of hBP01-013[SorAZ] which states \"This holomem is also regarded as [Tokino Sora][AZKi]\", what does it mean exactly?"
+      "en": "For the extra ability of hSD01-013[SorAZ] which states \"This holomem is also regarded as [Tokino Sora][AZKi]\", what does it mean exactly?"
     },
     "answer": {
       "jp": "カード名として、〈ときのそら〉、〈AZKi〉、〈SorAZ〉を持つことを指します。",
@@ -7972,7 +7973,7 @@
     "qna_number": "Q675",
     "date": { "jp": "2026-06-12", "en": null },
     "question": {
-      "jp": "hBP08-090（エレガントパソコン〉は、デッキにカードがあり、アーカイブにマスコットやファンが無い時でも使うことはできますか？",
+      "jp": "hBP08-090〈エレガントパソコン〉は、デッキにカードがあり、アーカイブにマスコットやファンが無い時でも使うことはできますか？",
       "en": "Can I use hBP08-090 Elegant PC when there are cards in my deck, but no mascots or fans in my archive?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
@@ -7982,7 +7983,7 @@
     "qna_number": "Q676",
     "date": { "jp": "2026-06-12", "en": null },
     "question": {
-      "jp": "hBP08-090（エレガントパソコン〉は、デッキが0枚でアーカイブにマスコットやファンがある時は使うことはできますか？",
+      "jp": "hBP08-090〈エレガントパソコン〉は、デッキが0枚でアーカイブにマスコットやファンがある時は使うことはできますか？",
       "en": "Can I use hBP08-090 Elegant PC when there are no cards in my deck, but there are mascots or fans in my archive?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
@@ -7992,7 +7993,7 @@
     "qna_number": "Q677",
     "date": { "jp": "2026-06-12", "en": null },
     "question": {
-      "jp": "hBP08-091（クリエイターパソコン〉は、デッキから「このホロメンはデッキに何枚でも入れられる」を持つDebutホロメンを出さずに、アーカイブからDebutホロメンを出すことはできますか？",
+      "jp": "hBP08-091〈クリエイターパソコン〉は、デッキから「このホロメンはデッキに何枚でも入れられる」を持つDebutホロメンを出さずに、アーカイブからDebutホロメンを出すことはできますか？",
       "en": "When using hBP08-091 Creator PC, can I place a Debut holomem on stage from my archive without placing a Debut holomem with Extra text on stage from my deck?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
@@ -8421,7 +8422,7 @@
     "date": { "jp": "2026-09-11", "en": null },
     "question": {
       "jp": "自分の手札が6枚の時に、hBP09-011〈大空スバル〉のアーツ「雨にも負けず風にも負けず」を相手のhBP09-069〈綺々羅々ヴィヴィ〉に使い、デッキを1枚引き、手札が7枚になりました。\nこの場合、相手のhBP09-069〈綺々羅々ヴィヴィ〉に与えられるダメージは-50されますか？",
-      "en": "I have 6 cards in my hand and I use hBP09-011 Oozora Subaru's Arts \"Neither Rain nor Wind Will Stop Me\" on my opponent's hBP09-069 Kirara Vivi, draw one card from my deck, and now have 7 cards in my hand.\nIn this case, will the damage dealt to my opponent's Kirara Vivi be reduced by 50?"
+      "en": "I have 6 cards in my hand and I use hBP09-011 Oozora Subaru's Arts \"Neither Rain nor Wind Will Stop Me\" on my opponent's hBP09-069 Kikirara Vivi, draw one card from my deck, and now have 7 cards in my hand.\nIn this case, will the damage dealt to my opponent's Kikirara Vivi be reduced by 50?"
     },
     "answer": { "jp": "はい、されます。", "en": "Yes, it will." },
     "referenced_cards": [ "hBP09-011", "hBP09-069" ]
@@ -8830,7 +8831,7 @@
     "qna_number": "Q752",
     "date": { "jp": "2026-10-23", "en": null },
     "question": {
-      "jp": "hBP09-060 〈ムーナ・ホシノヴァ〉のアーツ「今日はお姉さんモード」で、相手のセンターホロメンとコラボホロメンに特殊ダメージ10を与えました。 このとき、hBP06-006 〈ムーナ・ホシノヴァ〉の推しスキル「満月の輝き」を使って、相手のセンターホロメンとコラボホロメンに特殊ダメージ20を与えられますか？",
+      "jp": "hBP09-060〈ムーナ・ホシノヴァ〉のアーツ「今日はお姉さんモード」で、相手のセンターホロメンとコラボホロメンに特殊ダメージ10を与えました。 このとき、hBP06-006〈ムーナ・ホシノヴァ〉の推しスキル「満月の輝き」を使って、相手のセンターホロメンとコラボホロメンに特殊ダメージ20を与えられますか？",
       "en": "I used hBP09-060 Moona Hoshinova's Arts \"Today I'm in Big Sis Mode\", dealing 10 special damage to my opponent's center holomem and collab holomem.\nCan I now use hBP06-006 Moona Hoshinova's Oshi Skill \"Bright as the Full Moon\" to deal 20 special damage to my opponent's center holomem and collab holomem?"
     },
     "answer": {
@@ -9428,7 +9429,7 @@
     "date": { "jp": "2026-12-11", "en": null },
     "question": {
       "jp": "自分のステージにファンが3枚あり、アーカイブにファンが0枚の時、hBP10-087〈言えぬ〉を使うことはできますか？",
-      "en": "If I have 3 fans on my stage and 0 fans in my archive, can I use hBP10-087 Don't You Speak?"
+      "en": "If I have 3 fans on my stage and 0 fans in my archive, can I use hBP10-087 I Couldn't Say?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP10-087" ]
@@ -9458,7 +9459,7 @@
     "date": { "jp": "2026-12-11", "en": null },
     "question": {
       "jp": "自分がhBP10-092〈獅白杯〉を使った後、自分のセンターホロメンのhBP03-021〈獅白ぼたん〉がアーツ「神エイム」を使い、残りHP40の相手のセンターホロメンをダウンさせました。\nこの場合、hBP10-092〈獅白杯〉の能力で、相手のセンターホロメンとバックホロメンを交代できますか？",
-      "en": "After I used hBP10-092 Shishiro Cup, my center holomem hBP03-021 Shishiro Botan used the ability of its Arts \"God-Tier Aim\" and downed by opponent's center holomem, which had 40 HP remaining.\nDo I now use the ability of Shishiro Cup to swap my opponent's center holomem with 1 of their back holomem?"
+      "en": "After I used hBP10-092 Shishiro Cup, my center holomem hBP03-021 Shishiro Botan used the ability of its Arts \"God-Tier Aim\" and downed my opponent's center holomem, which had 40 HP remaining.\nDo I now use the ability of Shishiro Cup to swap my opponent's center holomem with 1 of their back holomem?"
     },
     "answer": { "jp": "いいえ、できません。", "en": "No, you do not." },
     "referenced_cards": [ "hBP03-021", "hBP10-092" ]
@@ -9498,7 +9499,7 @@
     "date": { "jp": "2026-12-11", "en": null },
     "question": {
       "jp": "自分がhBP10-095〈チキン温め会場〉を使い、ホロメンをコラボさせ、ターンを終了しました。\nその後、相手がhSD13-002〈ジジ・ムリン〉の推しスキル「Boat Goes Binted」で、選んだセンターホロメンをコラボポジションに移動させました。\nこの場合、選んだホロメンは相手のパフォーマンスステップが開始する時にお休みになり、バックポジションに移動し、次のリセットステップにアクティブになりますか？",
-      "en": "I used hBP10-095 Chicken Warming Station while I had a collab holomem, and ended my turn. Then, my opponent used hSD13-002 Gigi Murin's Oshi Skill \"Boat Goes Binted\" to move that holomem to the collab position.\nWhen my opponent's performance phase begins, the chosen holomem rests moves from the collab position to the back position. At the start of my next turn, does that holomem become active?"
+      "en": "I used hBP10-095 Chicken Warming Station while I had a collab holomem, and ended my turn. Then, my opponent used hSD13-002 Gigi Murin's Oshi Skill \"Boat Goes Binted\" to move that holomem to the collab position.\nWhen my opponent's performance phase begins, the chosen holomem rests and moves from the collab position to the back position. At the start of my next turn, does that holomem become active?"
     },
     "answer": { "jp": "いいえ、なりません。", "en": "No, it does not." },
     "referenced_cards": [ "hBP10-095", "hSD13-002" ]
