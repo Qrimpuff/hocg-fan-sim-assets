@@ -23,7 +23,7 @@ use hocg_fan_sim_assets_cli::{
     },
     price_check::{tcgplayer, yuyutei},
     products::{fix_promos_in_boosters, remove_unused_products},
-    qna::generate_qna,
+    qna::{check_qna_cards, correct_qnas, generate_qna},
 };
 use hocg_fan_sim_assets_model::{self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase};
 use itertools::Itertools;
@@ -124,7 +124,8 @@ struct Args {
     #[arg(long, conflicts_with_all = ["qna", "zip_images"])]
     rebuild_image_similarity: bool,
 
-    /// Generate Q&A file from official sources. Does not rely on asset files.
+    /// Generate Q&A file from official sources. Does not rely on asset files, but checks the card
+    /// numbers of the Q&As against hocg_cards.json when it is there.
     /// Compatible with --clean and --ogbajoj-sheet.
     /// Doesn't update assets.
     #[arg(long)]
@@ -182,6 +183,15 @@ fn main() {
         // still has the Q&As that are not translated yet
         if import_language(Language::English) {
             generate_qna(&mut all_qnas, Language::English.into());
+        }
+
+        // the errors of the sources
+        correct_qnas(&mut all_qnas);
+
+        // the card numbers that are still wrong, if the cards are there to check
+        if let Ok(s) = fs::read_to_string(&card_mapping_file) {
+            let all_cards: CardsDatabase = serde_json::from_str(&s).unwrap();
+            check_qna_cards(&all_qnas, &all_cards);
         }
 
         // save file
