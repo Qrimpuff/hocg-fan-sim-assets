@@ -587,6 +587,13 @@ const RELATED_CARDS_CORRECTIONS: &[(&str, &[&str], &[&str])] = &[
     ("Q458", &["hBP05-055"], &[]),
     // the SP Oshi skill 「みんなで盛り上がろう！」 is the one of hBP05-007
     ("Q446", &["hBP05-002"], &[]),
+    // the cards of the previous start deck (hSD10, Kikirara Vivi), not of hSD11 (Mizumiya Su)
+    ("Q493", &["hSD10-007"], &[]),
+    ("Q494", &["hSD10-008"], &[]),
+    ("Q495", &["hSD10-009"], &[]),
+    ("Q496", &["hSD10-007"], &[]),
+    // [6/26] the corrected text doesn't have hBP07-044〈尾丸ポルカ〉 anymore
+    ("Q682", &["hBP07-044"], &[]),
 ];
 
 /// Errors in the english Q&As: (Q&A number, wrong text, correct text), in the question or the
