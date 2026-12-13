@@ -1135,8 +1135,9 @@ pub fn retrieve_qna_from_ogbajoj_sheet(all_qnas: &mut QnaDatabase, cache_dir: Op
         // fs::write(format!("sheet_{gid}.html"), &html).unwrap();
 
         let document = Html::parse_document(&html);
-        if let Some(table) = document.select(&table_sel).next() {
-            let rows_text: Vec<String> = table
+        if document.select(&table_sel).next().is_some() {
+            // Large tabs can come split in several tables: the rows of all of them, in order
+            let rows_text: Vec<String> = document
                 .select(&tr_sel)
                 .map(|tr| {
                     let tds = tr.select(&td_sel).collect_vec();
