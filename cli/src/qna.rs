@@ -182,9 +182,9 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
                 .collect_vec()
         })
         .collect_vec();
-    // wrong or missing related cards
+    // wrong or missing related cards of the japanese site
     for (number, wrong, missing) in RELATED_CARDS_CORRECTIONS {
-        if *number != qna.qna_number {
+        if *number != qna.qna_number || language != Language::Japanese {
             continue;
         }
         if !wrong.iter().any(|card| relations.iter().any(|r| r == card))
@@ -361,6 +361,67 @@ pub fn check_qna_cards(all_qnas: &QnaDatabase, all_cards: &CardsDatabase) {
             None => eprintln!("Warning: {number}: {card_number} is not a card"),
         }
     }
+    for (number, english, japanese) in other_english_cards(all_qnas, all_cards) {
+        eprintln!(
+            "Warning: {number}: the english text names {english}, but the japanese text {japanese}"
+        );
+    }
+}
+
+/// Adds the cards of the texts of the Q&As (in both languages) to their related cards: the
+/// official sites leave some out. The texts are corrected first by [`correct_qnas`].
+pub fn add_referenced_cards(all_qnas: &mut QnaDatabase) {
+    for qna in all_qnas.values_mut() {
+        let cards = [Language::Japanese, Language::English]
+            .into_iter()
+            .flat_map(|language| text_card_numbers(qna, language))
+            .collect_vec();
+        if cards.iter().all(|card| qna.referenced_cards.contains(card)) {
+            continue;
+        }
+        qna.referenced_cards.extend(cards);
+        qna.referenced_cards.sort();
+        qna.referenced_cards.dedup();
+    }
+}
+
+/// The card numbers in the question and answer of the language, e.g. hBP01-001. A number that is
+/// not written like a card number (e.g. hBP03-0012 or BP04-102) is left out.
+fn text_card_numbers(qna: &Qna, language: Language) -> Vec<String> {
+    static CARD: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?:^|[^A-Za-z0-9])(h[A-Z]{1,4}\d*-\d+)").unwrap());
+    [qna.question.value(language), qna.answer.value(language)]
+        .into_iter()
+        .flatten()
+        .flat_map(|text| CARD.captures_iter(text))
+        .map(|c| c[1].to_string())
+        .filter(|card| card.rsplit('-').next().is_some_and(|n| n.len() == 3))
+        .unique()
+        .collect()
+}
+
+/// The cards of the english text that are another card of the same name in the japanese text,
+/// e.g. hBP01-034 for hBP01-037 (both Aki Rosenthal): (Q&A number, english card, japanese card).
+fn other_english_cards(
+    all_qnas: &QnaDatabase,
+    all_cards: &CardsDatabase,
+) -> Vec<(String, String, String)> {
+    let jp_name = |card: &str| all_cards.get(card).and_then(|c| c.name.japanese.as_deref());
+    let mut other = vec![];
+    for qna in all_qnas.values() {
+        let japanese = text_card_numbers(qna, Language::Japanese);
+        for english in text_card_numbers(qna, Language::English) {
+            if japanese.contains(&english) || jp_name(&english).is_none() {
+                continue;
+            }
+            for card in &japanese {
+                if jp_name(card) == jp_name(&english) {
+                    other.push((qna.qna_number.clone(), english.clone(), card.clone()));
+                }
+            }
+        }
+    }
+    other
 }
 
 /// The cards of the Q&As that are not in the card database (without name), or whose name is not
@@ -482,11 +543,14 @@ const JAPANESE_CORRECTIONS: &[(&str, &str, &str)] = &[
 
 /// Related cards of the official site to correct: (Q&A number, wrong cards, missing cards). A
 /// warning is shown when the official site corrects them, so the correction can be removed.
+///
+/// The cards of the text are added by [`add_referenced_cards`], so only the wrong ones need a
+/// correction.
 const RELATED_CARDS_CORRECTIONS: &[(&str, &[&str], &[&str])] = &[
-    // its card number has a typo (hBP03-0012)
-    ("Q307", &[], &["hBP03-012"]),
     // the bloom effect 「友達がいっぱい増えたよ」 is the one of hBP05-062
-    ("Q458", &["hBP05-055"], &["hBP05-062"]),
+    ("Q458", &["hBP05-055"], &[]),
+    // the SP Oshi skill 「みんなで盛り上がろう！」 is the one of hBP05-007
+    ("Q446", &["hBP05-002"], &[]),
 ];
 
 /// Errors in the english Q&As: (Q&A number, wrong text, correct text), in the question or the
@@ -505,6 +569,53 @@ const ENGLISH_CORRECTIONS: &[(&str, &str, &str)] = &[
     ("Q616", "hBP01-013[SorAZ]", "hSD01-013[SorAZ]"),
     ("Q474", "hBP03-107[Mikodanye]", "hBP05-085[Mikodanye]"),
     ("Q478", "hBP03-085[Mikodanye]", "hBP05-085[Mikodanye]"),
+    // another card of the same name as in the japanese text
+    (
+        "Q225",
+        "hBP01-034[Aki Rosenthal]",
+        "hBP01-037[Aki Rosenthal]",
+    ),
+    (
+        "Q383",
+        "hBP04-024[Juufuutei Raden]",
+        "hBP04-025[Juufuutei Raden]",
+    ),
+    (
+        "Q623",
+        "hSD15-005[Juufuutei Raden]",
+        "hSD15-008[Juufuutei Raden]",
+    ),
+    // the extra "This holomem is also regarded as..." is the one of hBP03-050, not the Oshi
+    (
+        "Q318",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
+    (
+        "Q319",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
+    (
+        "Q320",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
+    (
+        "Q321",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
+    (
+        "Q322",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
+    (
+        "Q359",
+        "hBP03-004[FUWAMOCO] does",
+        "hBP03-050[FUWAMOCO] does",
+    ),
     // the name of the card in brackets, not quotes
     (
         "Q246",
@@ -690,6 +801,61 @@ mod tests {
                     Some("First Gravity".into())
                 ),
             ]
+        );
+    }
+
+    #[test]
+    fn adds_the_cards_of_the_texts() {
+        use hocg_fan_sim_assets_model::Localized;
+
+        let qna = Qna {
+            qna_number: "Q1".into(),
+            question: Localized::both(
+                "hBP01-037〈アキ・ローゼンタール〉とhBP03-0012〈姫森ルーナ〉、BP04-102".into(),
+                "hBP01-037[Aki Rosenthal] and hBP01-114[Stone Axe]".into(),
+            ),
+            referenced_cards: vec!["hBP01-037".into()],
+            ..Default::default()
+        };
+        let mut all_qnas: QnaDatabase = [("Q1".to_string().into(), qna)].into_iter().collect();
+        add_referenced_cards(&mut all_qnas);
+        assert_eq!(
+            all_qnas.values().next().unwrap().referenced_cards,
+            vec!["hBP01-037".to_string(), "hBP01-114".into()]
+        );
+    }
+
+    #[test]
+    fn finds_other_english_cards() {
+        use hocg_fan_sim_assets_model::{Card, Localized};
+
+        let card = |number: &str, jp: &str| {
+            let card = Card {
+                card_number: number.into(),
+                name: Localized::jp(jp.into()),
+                ..Default::default()
+            };
+            (number.to_string(), card)
+        };
+        let all_cards: CardsDatabase = [
+            card("hBP01-034", "アキ・ローゼンタール"),
+            card("hBP01-037", "アキ・ローゼンタール"),
+            card("hBP01-114", "石の斧"),
+        ]
+        .into_iter()
+        .collect();
+        let qna = Qna {
+            qna_number: "Q225".into(),
+            question: Localized::both(
+                "hBP01-114〈石の斧〉が付いているhBP01-037〈アキ・ローゼンタール〉".into(),
+                "hBP01-034[Aki Rosenthal] with hBP01-114[Stone Axe]".into(),
+            ),
+            ..Default::default()
+        };
+        let all_qnas: QnaDatabase = [("Q225".to_string().into(), qna)].into_iter().collect();
+        assert_eq!(
+            other_english_cards(&all_qnas, &all_cards),
+            vec![("Q225".into(), "hBP01-034".into(), "hBP01-037".into())]
         );
     }
 }
