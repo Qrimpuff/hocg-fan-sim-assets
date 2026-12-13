@@ -36,6 +36,22 @@ pub fn clean_text(text: &str) -> String {
     text.trim().to_string()
 }
 
+/// Cleans a card name: normal spaces and digits, e.g. "Akai\u{a0}Haato" -> "Akai Haato" or
+/// "hololive Indonesia Gen ３" -> "hololive Indonesia Gen 3", so the name is the same as in the
+/// texts that refer to the card.
+#[must_use]
+pub fn clean_name(name: &str) -> String {
+    let name = name
+        .chars()
+        .map(|c| match c {
+            '\u{a0}' | '\u{2000}'..='\u{200a}' | '\u{202f}' | '\u{3000}' => ' ',
+            '０'..='９' => char::from_u32(c as u32 - '０' as u32 + '0' as u32).unwrap(),
+            c => c,
+        })
+        .collect::<String>();
+    clean_text(&name)
+}
+
 /// Assigns external images (holoDelta arts, holoBuri art keys, store listings) to
 /// illustrations, going through the matches from the best distance. An image always goes
 /// to its best illustration. It is also shared with other illustrations within tolerance,
@@ -85,6 +101,19 @@ mod tests {
     use hocg_fan_sim_assets_model::{CardRarity, Language, Localized};
 
     use super::*;
+
+    #[test]
+    fn cleans_card_names() {
+        assert_eq!(clean_name(" Akai\u{a0}Haato "), "Akai Haato");
+        assert_eq!(
+            clean_name("hololive Indonesia Gen ３"),
+            "hololive Indonesia Gen 3"
+        );
+        assert_eq!(
+            clean_name("ホロライブインドネシア3期生"),
+            "ホロライブインドネシア3期生"
+        );
+    }
 
     fn card_images() -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/card_images")

@@ -38,7 +38,7 @@ use crate::{
         promo_sources_of, row_product, split_language_tag, tab_category, tab_product_codes,
         update_short_names, update_unofficial_names,
     },
-    utils::{TrimOnce, sanitize_filename},
+    utils::{TrimOnce, clean_name, sanitize_filename},
 };
 
 const SPREADSHEET_ID: &str = "1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64";
@@ -141,7 +141,7 @@ impl SheetCard {
             }
         }
         if card.name.english.is_none() || !en_released {
-            card.name.english = name.english.clone();
+            card.name.english = name.english.as_deref().map(clean_name);
         }
 
         // Card type
