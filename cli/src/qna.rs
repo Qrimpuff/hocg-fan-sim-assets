@@ -158,9 +158,7 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
     let answer = ANSWER.get_or_init(|| Selector::parse(".qa-List_Txt-A").unwrap());
     *qna.answer.value_mut(language) = text(answer, 'A');
 
-    if language == Language::English {
-        apply_english_corrections(qna);
-    }
+    apply_corrections(qna, language);
 
     // Relation, from the japanese site: the english one leaves out the cards that are not
     // released in english
@@ -185,7 +183,18 @@ fn update_qna(qna: &mut Qna, hololive_qna: &scraper::ElementRef, language: Langu
                 .collect_vec()
         })
         .collect_vec();
+    // cards the site leaves out
+    for (number, cards) in MISSING_RELATED_CARDS {
+        if *number != qna.qna_number {
+            continue;
+        }
+        if cards.iter().all(|card| relations.iter().any(|r| r == card)) {
+            eprintln!("Warning: {number}: the related cards are no longer missing: {cards:?}");
+        }
+        relations.extend(cards.iter().map(|card| card.to_string()));
+    }
     relations.sort();
+    relations.dedup();
     qna.referenced_cards = relations;
 }
 
@@ -285,16 +294,24 @@ fn fix_english_text(text: &str) -> String {
     SPACES.replace_all(&text, " ").into_owned()
 }
 
-/// Fixes the errors of [`ENGLISH_CORRECTIONS`] in the english question and answer.
-fn apply_english_corrections(qna: &mut Qna) {
-    for (number, from, to) in ENGLISH_CORRECTIONS {
+/// Fixes the errors of [`JAPANESE_CORRECTIONS`] or [`ENGLISH_CORRECTIONS`] in the question and
+/// answer of the language.
+fn apply_corrections(qna: &mut Qna, language: Language) {
+    let corrections = match language {
+        Language::Japanese => JAPANESE_CORRECTIONS,
+        Language::English => ENGLISH_CORRECTIONS,
+    };
+    for (number, from, to) in corrections {
         if *number != qna.qna_number {
             continue;
         }
         let mut applied = false;
-        for text in [&mut qna.question.english, &mut qna.answer.english]
-            .into_iter()
-            .flatten()
+        for text in [
+            qna.question.value_mut(language),
+            qna.answer.value_mut(language),
+        ]
+        .into_iter()
+        .flatten()
         {
             if text.contains(from) {
                 *text = text.replace(from, to);
@@ -304,7 +321,7 @@ fn apply_english_corrections(qna: &mut Qna) {
             }
         }
         if !applied {
-            eprintln!("Warning: {number}: english correction no longer applies: {from:?}");
+            eprintln!("Warning: {number}: {language:?} correction no longer applies: {from:?}");
         }
     }
 }
@@ -344,10 +361,30 @@ fn double_quotes(text: &str) -> String {
     fixed.into_iter().collect()
 }
 
+/// Errors in the japanese Q&As: (Q&A number, wrong text, correct text). A warning is shown when
+/// the official site changes the text, so the correction can be removed.
+const JAPANESE_CORRECTIONS: &[(&str, &str, &str)] = &[
+    // hBP03-012 is Himemori Luna
+    ("Q307", "hBP03-0012〈", "hBP03-012〈"),
+    // the card number is missing its "h"
+    ("Q565", "のBP04-102〈", "のhBP04-102〈"),
+    ("Q565", "、BP04-102〈", "、hBP04-102〈"),
+    ("Q587", "hBP07-40〈", "hBP07-040〈"),
+];
+
+/// Related cards the official site leaves out: (Q&A number, card numbers).
+const MISSING_RELATED_CARDS: &[(&str, &[&str])] = &[
+    // its card number has a typo (hBP03-0012)
+    ("Q307", &["hBP03-012"]),
+];
+
 /// Errors in the english Q&As: (Q&A number, wrong text, correct text), in the question or the
 /// answer after the fixes of [`fix_english_text`]. A warning is shown when the official site
 /// changes the text, so the correction can be removed.
 const ENGLISH_CORRECTIONS: &[(&str, &str, &str)] = &[
+    // copied from the japanese site, hBP03-012 is Himemori Luna
+    ("Q307", "hBP03-0012[", "hBP03-012["),
+    ("Q308", "hBP03-0012[", "hBP03-012["),
     // the name of the card
     (
         "Q103",
