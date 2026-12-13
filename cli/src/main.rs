@@ -165,18 +165,23 @@ fn main() {
             all_qnas = serde_json::from_str(&s).unwrap();
         }
 
+        let import_language =
+            |language: Language| args.language == Language::All || args.language == language;
+
         // import Q&As
-        // the english Q&As on official site are of lower quality, so only import japanese Q&As by default
-        [Language::Japanese]
-            .into_iter()
-            .filter(|language| args.language == Language::All || args.language == *language)
-            .for_each(|language| {
-                generate_qna(&mut all_qnas, language.into());
-            });
+        if import_language(Language::Japanese) {
+            generate_qna(&mut all_qnas, Language::Japanese.into());
+        }
 
         // import from ogbajoj
         if args.ogbajoj_sheet {
             retrieve_qna_from_ogbajoj_sheet(&mut all_qnas, ogbajoj_sheet_cache_dir);
+        }
+
+        // the official english translations replace the ones from ogbajoj's sheet. the sheet
+        // still has the Q&As that are not translated yet
+        if import_language(Language::English) {
+            generate_qna(&mut all_qnas, Language::English.into());
         }
 
         // save file
