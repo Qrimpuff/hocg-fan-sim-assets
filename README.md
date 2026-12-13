@@ -173,10 +173,14 @@ Options:
    This example demonstrates daily automated asset generation (runs at 15:00 UTC/00:00 JST). It preserves existing 
    data from gh-pages branch before updating with fresh card information from all sources, then deploys to GitHub Pages.
    
-7) Generate JP Q&As plus English translations from @ogbajoj's sheet:
+7) Generate JP Q&As with their English translations: the official English site where it has the Q&A,
+   @ogbajoj's sheet otherwise:
    ```
    cargo run --release -- --qna --ogbajoj-sheet
    ```
+   The official English text is cleaned up to match the card terms (see `cli/src/qna.rs`). Each Q&A
+   keeps the date of both sites (`"date": { "jp": ..., "en": ... }`), since the English site publishes
+   its translations later.
 
 ### Reviewing illustration groups (ground truth for the image hash)
 

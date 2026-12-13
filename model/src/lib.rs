@@ -1402,13 +1402,38 @@ pub type QnaDatabase = BTreeMap<QnaNumber, Qna>;
 #[serde(default)]
 pub struct Qna {
     pub qna_number: String,
-    pub date: Option<String>, // YYYY-MM-DD
+    /// The date (YYYY-MM-DD) of the Q&A on each official site. The english site publishes its
+    /// translations later, so its date is different.
+    #[serde(serialize_with = "Localized::full_serialize")]
+    #[serde(deserialize_with = "deserialize_qna_date")]
+    pub date: Localized<String>,
     #[serde(serialize_with = "Localized::full_serialize")]
     pub question: Localized<String>,
     #[serde(serialize_with = "Localized::full_serialize")]
     pub answer: Localized<String>,
     #[serde(skip_serializing_if = "is_default")]
     pub referenced_cards: Vec<String>,
+}
+
+/// Reads the date of a Q&A, either per language or as the japanese date alone (older files).
+fn deserialize_qna_date<'de, D>(deserializer: D) -> Result<Localized<String>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum QnaDate {
+        Japanese(Option<String>),
+        Localized(Localized<String>),
+    }
+
+    Ok(match QnaDate::deserialize(deserializer)? {
+        QnaDate::Japanese(date) => Localized {
+            japanese: date,
+            english: None,
+        },
+        QnaDate::Localized(date) => date,
+    })
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
