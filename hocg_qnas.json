@@ -40,7 +40,7 @@
       "jp": "はい、条件を満たします。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈ときのそら〉〈AZKi〉としても扱う」と書かれているため、条件を満たします。",
       "en": "Yes, it meets the condition.\nEven if there is no corresponding card name, since it is written in the Extra that \"This holomem is also regarded as 〈Tokino Sora〉〈AZKi〉\", the condition is met."
     },
-    "referenced_cards": [ "hSD01-006" ]
+    "referenced_cards": [ "hSD01-006", "hSD01-013" ]
   },
   "Q5": {
     "qna_number": "Q5",
@@ -207,7 +207,7 @@
       "jp": "いいえ、できません。\nhBP01-001〈天音かなた〉の推しスキル「ぎゅっぎゅっ」は、ダメージを与える能力ではないため、受けるダメージを減らしたり、ダメージを受けないようにすることはできません。",
       "en": "No, it cannot.\nhBP01-001[Amane Kanata]'s Oshi skill \"Squish Squish\" is not an ability that deals damage, so you cannot reduce or avoid damage you receive."
     },
-    "referenced_cards": [ "hBP01-001" ]
+    "referenced_cards": [ "hBP01-001", "hBP01-027" ]
   },
   "Q19": {
     "qna_number": "Q19",
@@ -542,7 +542,7 @@
       "jp": "アーツの使用を宣言できますが、正常にアーツの対象を選ぶことができないため、アーツを使ったことにはならず、ダメージを与えることはできません。\n[2025/03/11更新]hBP01-009〈天音かなた〉にhBP01-114〈石の斧〉が付いている場合でも、「このツールが付いているホロメンがアーツを使った時」能力は発揮しません。",
       "en": "You can declare the use of Arts, but since you cannot properly choose the target, it will not be considered that Arts are used, and no damage can be dealt.\n[Updated 2025/03/11] Even if hBP01-009[Amane Kanata] has hBP01-114[Stone Axe] equipped, the ability \"When the holomem this tool is attached to uses Arts\" does not activate."
     },
-    "referenced_cards": [ "hBP01-009", "hBP01-050" ]
+    "referenced_cards": [ "hBP01-009", "hBP01-050", "hBP01-114" ]
   },
   "Q45": {
     "qna_number": "Q45",
@@ -1197,7 +1197,7 @@
       "jp": "はい、選べます。\nhSD01-013〈SorAZ〉は白としても緑としても扱うカードであるため、色を指定した能力で参照する場合は、どちらの色としても扱います。",
       "en": "Yes, you can choose either.\nhSD01-013[SorAZ] is regarded as both white and green, so it can be referenced as either color in abilities specifying color."
     },
-    "referenced_cards": [ "hBP01-105" ]
+    "referenced_cards": [ "hBP01-105", "hSD01-013" ]
   },
   "Q100": {
     "qna_number": "Q100",
@@ -1233,7 +1233,7 @@
       "jp": "能力全てが変更されます。\nサイコロを振り、3以下を出す必要もありません。",
       "en": "All abilities are changed.\nThere is no need to roll the die to get 3 or less."
     },
-    "referenced_cards": [ "hBP01-110" ]
+    "referenced_cards": [ "hBP01-002", "hBP01-110" ]
   },
   "Q103": {
     "qna_number": "Q103",
@@ -1391,7 +1391,7 @@
       "jp": "いいえ、hBP01-124〈開拓者〉はアーカイブされます。",
       "en": "No, hBP01-124[Pioneers] is archived."
     },
-    "referenced_cards": [ "hBP01-124", "hSD01-013" ]
+    "referenced_cards": [ "hBP01-023", "hBP01-124", "hSD01-013" ]
   },
   "Q117": {
     "qna_number": "Q117",
@@ -2633,7 +2633,7 @@
     "date": { "jp": "2024-10-23", "en": "2024-10-23" },
     "question": {
       "jp": "hBP01-114〈石の斧〉が付いている自分のhBP01-037〈アキ・ローゼンタール〉が、hBP01-037〈アキ・ローゼンタール〉のブルームエフェクト「ゴシックドール」によって回復した場合、hBP01-114〈石の斧〉の能力でカードを引けますか",
-      "en": "If hBP01-034[Aki Rosenthal] with hBP01-114[Stone Axe] attached restores due to hBP01-037[Aki Rosenthal]'s bloom effect \"Gothic Doll\", can you draw cards via hBP01-114[Stone Axe]'s ability?"
+      "en": "If hBP01-037[Aki Rosenthal] with hBP01-114[Stone Axe] attached restores due to hBP01-037[Aki Rosenthal]'s bloom effect \"Gothic Doll\", can you draw cards via hBP01-114[Stone Axe]'s ability?"
     },
     "answer": { "jp": "はい、引けます。", "en": "Yes, it can be drawn." },
     "referenced_cards": [ "hBP01-037", "hBP01-114" ]
@@ -2687,7 +2687,7 @@
       "jp": "3回振った結果をなかったことにして、再度3回サイコロを振ります。",
       "en": "If the die was rolled 3 times, ignore those results, and roll the die 3 more times."
     },
-    "referenced_cards": [ "hBP01-123" ]
+    "referenced_cards": [ "hBP01-043", "hBP01-123" ]
   },
   "Q230": {
     "qna_number": "Q230",
@@ -2713,7 +2713,7 @@
       "jp": "hBP01-071〈尾丸ポルカ〉のエクストラ能力は置換効果を持つ永続能力であるため、ダウンした際のライフダメージは2となっています。\nこの状態のライフダメージに対して、hBP01-006〈小鳥遊キアラ〉のSP推しスキル「Rise from the ashes」の能力で、ライフダメージを1減らすため、ダウンした際のライフダメージは「1」となります。",
       "en": "hBP01-071[Omaru Polka]'s Extra ability is a continuous replacement effect, so life damage when downed is 2.\nApplying hBP01-006[Takanashi Kiara]'s SP Oshi skill \"Rise from the ashes\" reduces life damage by 1, making life damage 1."
     },
-    "referenced_cards": [ "hBP01-006" ]
+    "referenced_cards": [ "hBP01-006", "hBP01-071" ]
   },
   "Q232": {
     "qna_number": "Q232",
@@ -3006,7 +3006,7 @@
       "jp": "いいえ、使用できません。\n［ターンに1回］を［ターンに2回］に変更する能力であるため、センターポジションを離れて再度センターホロメンになってもそのターンに使用できる回数に変化はありません。",
       "en": "No, it cannot be used.\nAs it is an ability that changes [1/Turn] to [2/Turn], even if the center holomem leaves the center position before becoming the center holomem again, there is no change to the number of times the ability was used that turn."
     },
-    "referenced_cards": [ "hBP02-087" ]
+    "referenced_cards": [ "hBP02-005", "hBP02-087" ]
   },
   "Q255": {
     "qna_number": "Q255",
@@ -3164,7 +3164,7 @@
       "en": "If I used the SP Oshi skill \"Reaper's Rap\" of hBP02-007[Mori Calliope] while hBP02-059[Mori Calliope] is on both my center position and collab position, can I target the 〈Mori Calliope〉 in the collab position?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
-    "referenced_cards": [ "hBP02-007" ]
+    "referenced_cards": [ "hBP02-007", "hBP02-059" ]
   },
   "Q269": {
     "qna_number": "Q269",
@@ -3278,7 +3278,7 @@
       "jp": "いいえ、hSD03-013〈おかにゃん〉は、hSD03-013〈おかにゃん〉が付いている〈猫又おかゆ〉の能力によってエールをアーカイブする場合のみ可能となるため、hBP02-092〈フブラ〉の能力でアーカイブすることはできません。",
       "en": "No, as hSD03-013[Oka-nyan] can only be archived if archiving cheers by the ability of the hSD03-008[Nekomata Okayu] that has hSD03-013[Oka-nyan] attached, it cannot be archived by the ability of hBP02-092[Fubzilla]."
     },
-    "referenced_cards": [ "hBP02-092", "hSD03-013" ]
+    "referenced_cards": [ "hBP02-092", "hSD03-008", "hSD03-013" ]
   },
   "Q278": {
     "qna_number": "Q278",
@@ -3759,7 +3759,7 @@
     },
     "answer": {
       "jp": "はい、できます。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, you can.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
+      "en": "Yes, you can.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
     },
     "referenced_cards": [ "hBP03-038", "hBP03-050" ]
   },
@@ -3772,7 +3772,7 @@
     },
     "answer": {
       "jp": "はい、お休みせずに移動します。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, you can move without resting it.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
+      "en": "Yes, you can move without resting it.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
     },
     "referenced_cards": [ "hBP03-039", "hBP03-050" ]
   },
@@ -3785,7 +3785,7 @@
     },
     "answer": {
       "jp": "はい、与えられます。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, you can deal.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
+      "en": "Yes, you can deal.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
     },
     "referenced_cards": [ "hBP03-042", "hBP03-050" ]
   },
@@ -3798,7 +3798,7 @@
     },
     "answer": {
       "jp": "はい、されます。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, it does.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled.\n\n[Updated on 02/13]\nAn error was found in the information posted on Thursday, December 11.\nWe have corrected the content and sincerely apologize for the error."
+      "en": "Yes, it does.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled.\n\n[Updated on 02/13]\nAn error was found in the information posted on Thursday, December 11.\nWe have corrected the content and sincerely apologize for the error."
     },
     "referenced_cards": [ "hBP03-039", "hBP03-050" ]
   },
@@ -3811,7 +3811,7 @@
     },
     "answer": {
       "jp": "はい、できます。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, you can.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
+      "en": "Yes, you can.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
     },
     "referenced_cards": [ "hBP03-043", "hBP03-050" ]
   },
@@ -4258,7 +4258,7 @@
     },
     "answer": {
       "jp": "はい、できます。\nカード名称に該当のカードがない場合でもエクストラに「このホロメンは〈フワワ・アビスガード〉〈モココ・アビスガード〉としても扱う」の様に特定のカード名として扱うカードが存在している場合は、その条件を満たします。",
-      "en": "Yes, you can.\nEven though hBP03-004[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
+      "en": "Yes, you can.\nEven though hBP03-050[FUWAMOCO] does not have the card names specified, as it has the extra ability \"This holomem is also regarded as 〈Fuwawa Abyssgard〉〈Mococo Abyssgard〉\", it allows the card to be regarded as having the specified card name, and that condition will be fulfilled."
     },
     "referenced_cards": [ "hBP03-043", "hBP03-050", "hBP03-109" ]
   },
@@ -4533,7 +4533,7 @@
     "date": { "jp": "2025-06-11", "en": "2026-02-13" },
     "question": {
       "jp": "自分のバックホロメンが1人の場合、hBP04-025〈儒烏風亭らでん〉のアーツ「御後がよろしいようで」の能力を使って「+30」することはできますか？",
-      "en": "When I have 1 back holomem, can I use the Arts \"Looks Like the Next Act Is Ready\" of hBP04-024[Juufuutei Raden] and have the Arts get \"+30\"?"
+      "en": "When I have 1 back holomem, can I use the Arts \"Looks Like the Next Act Is Ready\" of hBP04-025[Juufuutei Raden] and have the Arts get \"+30\"?"
     },
     "answer": {
       "jp": "いいえ、アーツの能力で付いているエール2枚を2人に付けることができなければ「+30」できません。",
@@ -4650,7 +4650,7 @@
       "jp": "サポートカードでも能力で振っていることになるため「2回」となります。",
       "en": "They were rolled by an ability, even if they are from support cards, so it would be counted \"2 times\"."
     },
-    "referenced_cards": [ "hBP02-084", "hBP04-059" ]
+    "referenced_cards": [ "hBP02-084", "hBP04-059", "hSD01-020" ]
   },
   "Q393": {
     "qna_number": "Q393",
@@ -4833,7 +4833,7 @@
       "jp": "ステージにhBP04-099〈古代武器〉が2枚あるので「+20」されます。",
       "en": "Since there are 2 hBP04-099[Ancient Weapon] on stage, it gets \"+20\" damage."
     },
-    "referenced_cards": [ "hBP04-074", "hBP04-076" ]
+    "referenced_cards": [ "hBP04-074", "hBP04-076", "hBP04-099" ]
   },
   "Q408": {
     "qna_number": "Q408",
@@ -5280,7 +5280,7 @@
       "en": "Can I still use hBP05-007[Shiranui Flare]'s SP Oshi skill \"Let's Get This Party Started!\", even if I do not have cheers to reattach to my [Shiranui Flare]?"
     },
     "answer": { "jp": "はい、使えます。", "en": "Yes, you can." },
-    "referenced_cards": [ "hBP05-002" ]
+    "referenced_cards": [ "hBP05-007" ]
   },
   "Q447": {
     "qna_number": "Q447",
@@ -6646,7 +6646,7 @@
       "en": "When my center holomem is taking Arts damage, I used hSD13-001[Elizabeth Rose Bloodflame]'s Oshi skill \"Harbinger of Order\" to choose my back holomem hBP01-071[Omaru Polka] with hBP04-102[Yamena] attached.\nIn this case, will hBP01-071[Omaru Polka] with hBP04-102[Yamena] attached take damage?"
     },
     "answer": { "jp": "いいえ、受けません。", "en": "No, it will not." },
-    "referenced_cards": [ "hBP01-071", "hSD13-001" ]
+    "referenced_cards": [ "hBP01-071", "hBP04-102", "hSD13-001" ]
   },
   "Q566": {
     "qna_number": "Q566",
@@ -6823,7 +6823,7 @@
       "en": "For the ability of hBP07-002[Vestia Zeta]'s SP Oshi skill \"Nothing Is Impossible!\", can I attach hBP07-108[Zecretary] from my archive to my hBP04-039[Kaela Kovalskia]?"
     },
     "answer": { "jp": "いいえ、できません。", "en": "No, you cannot." },
-    "referenced_cards": [ "hBP07-002", "hBP07-108" ]
+    "referenced_cards": [ "hBP04-039", "hBP07-002", "hBP07-108" ]
   },
   "Q581": {
     "qna_number": "Q581",
@@ -7221,7 +7221,7 @@
       "jp": "はい、できます。\nその場合、残りHPが0になるため、アーカイブからホロメンを1枚手札に戻した後にダウン処理を行います。",
       "en": "Yes, you can.\nIn this case, the remaining HP becomes 0, return 1 holomem from your archive to your hand, and then resolve the down resolution."
     },
-    "referenced_cards": [ "hBP07-106" ]
+    "referenced_cards": [ "hBP07-028", "hBP07-106" ]
   },
   "Q616": {
     "qna_number": "Q616",
@@ -7323,7 +7323,7 @@
     },
     "answer": {
       "jp": "相手のホロメンのダウン処理として、hSD15-008〈儒烏風亭らでん〉の「ダウンさせた時」の能力を先に処理します。\nこの場合、hSD15-008〈儒烏風亭らでん〉のHPを20回復してから、相手のホロメンをアーカイブし、相手のライフを1つ減らします。相手はライフを1枚を表向きにし、相手のステージのホロメンにそのエールを送ります。",
-      "en": "For the down resolution of your opponent's holomem, the \"if... downed\" ability of hSD15-008[Juufuutei Raden] will be resolved first.\nIn this case, recover 20 HP to hSD15-005[Juufuutei Raden], your opponent archives their holomem, and reduces their life by 1. Your opponent turns it face up, and sends that cheer to 1 of their holomem."
+      "en": "For the down resolution of your opponent's holomem, the \"if... downed\" ability of hSD15-008[Juufuutei Raden] will be resolved first.\nIn this case, recover 20 HP to hSD15-008[Juufuutei Raden], your opponent archives their holomem, and reduces their life by 1. Your opponent turns it face up, and sends that cheer to 1 of their holomem."
     },
     "referenced_cards": [ "hSD15-008" ]
   },
@@ -7680,7 +7680,7 @@
       "jp": "いいえ、1枚のみを加え、処理を終えることができます。",
       "en": "No, you do not. You may choose to reveal zero or one Otomo from your deck and add them to hand."
     },
-    "referenced_cards": [ "hBP08-021" ]
+    "referenced_cards": [ "hBP08-021", "hBP08-107" ]
   },
   "Q652": {
     "qna_number": "Q652",
@@ -9396,7 +9396,7 @@
       "jp": "ギフト「自分を虎だと思ってる成人女性」の能力でアーカイブした黄エールは2枚として数えるため、アーツダメージは120になります。",
       "en": "Since the archived yellow cheer is regarded as 2 cheers by the gift \"Woman Who Thinks of Herself As a Tiger\", the total Arts damage will be 120."
     },
-    "referenced_cards": [ "hBP10-084" ]
+    "referenced_cards": [ "hBP10-084", "hSD11-006" ]
   },
   "Q801": {
     "qna_number": "Q801",
@@ -9522,7 +9522,7 @@
       "en": "I have a hBP10-039 Aki Rosenthal with hBP10-100 T-Rex attached which has taken at least 200 damage, and my opponent used hBP10-086 Ayunda Mode, choosing the ability \"Your opponent archives 1 tool from their stage.\"\nCan I choose to archive the T-Rex?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
-    "referenced_cards": [ "hBP10-086", "hBP10-100" ]
+    "referenced_cards": [ "hBP10-039", "hBP10-086", "hBP10-100" ]
   },
   "Q813": {
     "qna_number": "Q813",
