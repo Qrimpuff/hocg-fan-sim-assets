@@ -5804,7 +5804,7 @@
       "jp": "バトンタッチに必要な、アーカイブするエールの数を無色1つ分増やす能力です。",
       "en": "It is an ability that increases the number of neutral cheers needed to be archived for Baton Pass by 1."
     },
-    "referenced_cards": [ "hSD10-007", "hSD11-007" ]
+    "referenced_cards": [ "hSD11-007" ]
   },
   "Q494": {
     "qna_number": "Q494",
@@ -5817,7 +5817,7 @@
       "jp": "バトンタッチに必要な、アーカイブするエールの数を無色1つ分増やす能力です。",
       "en": "It is an ability that increases the number of neutral cheers needed to be archived for Baton Pass by 1."
     },
-    "referenced_cards": [ "hSD10-008", "hSD11-008" ]
+    "referenced_cards": [ "hSD11-008" ]
   },
   "Q495": {
     "qna_number": "Q495",
@@ -5830,7 +5830,7 @@
       "jp": "バトンタッチに必要な、アーカイブするエールの数を無色3つ分増やす能力です。",
       "en": "It is an ability that increases the number of neutral cheers needed to be archived for Baton Pass by 3."
     },
-    "referenced_cards": [ "hSD10-009", "hSD11-009" ]
+    "referenced_cards": [ "hSD11-009" ]
   },
   "Q496": {
     "qna_number": "Q496",
@@ -5840,7 +5840,7 @@
       "en": "With the ability of hSD11-007[Mizumiya Su]'s Arts \"Shupi Shuwa\", my hBP01-068[Omaru Polka]'s required Baton Pass was increased by +1 colorless, then used hBP05-075[Beef Bowl] on it.\nIn this case, what would be the number of neutral cheers required for its Baton Pass?"
     },
     "answer": { "jp": "この場合、0になります。", "en": "In this case, it would become 0." },
-    "referenced_cards": [ "hBP01-068", "hBP05-075", "hSD10-007", "hSD11-007" ]
+    "referenced_cards": [ "hBP01-068", "hBP05-075", "hSD11-007" ]
   },
   "Q497": {
     "qna_number": "Q497",
@@ -8014,7 +8014,7 @@
     "date": { "jp": "2026-06-12", "en": null },
     "question": {
       "jp": "自分のアーカイブにhBP04-091〈限界飯〉が4枚ある場合、hBP08-096〈優しいモンスター〉を使うことはできますか？",
-      "en": "Can I use hBP08-096 Gentle Monster if I have 4 copies of hBP04-091 Struggle Meal in my archive?"
+      "en": "Can I use hBP08-096 Kind Monster if I have 4 copies of hBP04-091 Struggle Meal in my archive?"
     },
     "answer": { "jp": "はい、使えます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP04-091", "hBP08-096" ]
@@ -8050,7 +8050,7 @@
       "jp": "受けるライフダメージは1になります。\n\n[6/26更新]6/12(金)掲載時の内容に誤りがございました。訂正してお詫び申し上げます。",
       "en": "You take 1 life damage."
     },
-    "referenced_cards": [ "hBP01-006", "hBP07-044", "hBP08-103" ]
+    "referenced_cards": [ "hBP01-006", "hBP08-103" ]
   },
   "Q683": {
     "qna_number": "Q683",
