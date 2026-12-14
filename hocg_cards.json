@@ -12447,7 +12447,7 @@
   },
   "hBP01-111": {
     "card_number": "hBP01-111",
-    "name": { "jp": "ホロライブインドネシア3期生", "en": "hololive Indonesia Gen ３" },
+    "name": { "jp": "ホロライブインドネシア3期生", "en": "hololive Indonesia Gen 3" },
     "card_type": { "support": "event" },
     "limited": true,
     "text": {
@@ -21945,7 +21945,7 @@
   },
   "hBP03-015": {
     "card_number": "hBP03-015",
-    "name": { "jp": "轟はじめ", "en": "Todoroki Hajime" },
+    "name": { "jp": "轟はじめ", "en": "Todoroki Hajime" },
     "card_type": "holomem",
     "colors": [ "white" ],
     "hp": 190,
@@ -23354,7 +23354,7 @@
   },
   "hBP03-031": {
     "card_number": "hBP03-031",
-    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
+    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
     "card_type": "holomem",
     "colors": [ "red" ],
     "hp": 100,
@@ -23431,7 +23431,7 @@
   },
   "hBP03-032": {
     "card_number": "hBP03-032",
-    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
+    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
     "card_type": "holomem",
     "colors": [ "red" ],
     "hp": 170,
@@ -23486,7 +23486,7 @@
   },
   "hBP03-033": {
     "card_number": "hBP03-033",
-    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
+    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
     "card_type": "holomem",
     "colors": [ "red" ],
     "hp": 120,
@@ -23552,7 +23552,7 @@
   },
   "hBP03-034": {
     "card_number": "hBP03-034",
-    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
+    "name": { "jp": "赤井はあと", "en": "Akai Haato" },
     "card_type": "holomem",
     "colors": [ "red" ],
     "hp": 240,
@@ -27375,7 +27375,7 @@
   },
   "hBP03-080": {
     "card_number": "hBP03-080",
-    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
+    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
     "card_type": "holomem",
     "colors": [ "yellow" ],
     "hp": 130,
@@ -27477,7 +27477,7 @@
   },
   "hBP03-081": {
     "card_number": "hBP03-081",
-    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
+    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
     "card_type": "holomem",
     "colors": [ "yellow" ],
     "hp": 180,
@@ -27533,7 +27533,7 @@
   },
   "hBP03-082": {
     "card_number": "hBP03-082",
-    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
+    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
     "card_type": "holomem",
     "colors": [ "yellow" ],
     "hp": 160,
@@ -27599,7 +27599,7 @@
   },
   "hBP03-083": {
     "card_number": "hBP03-083",
-    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
+    "name": { "jp": "音乃瀬奏", "en": "Otonose Kanade" },
     "card_type": "holomem",
     "colors": [ "yellow" ],
     "hp": 250,
@@ -58378,10 +58378,10 @@
     "oshi_skills": [
       {
         "holo_power": 2,
-        "name": { "jp": "ネフィリムの祝福", "en": "Nephilim's Blessing" },
+        "name": { "jp": "ネフィリムの祝福", "en": "A Nephilim's Blessing" },
         "text": {
           "jp": "[ターンに1回]自分のステージのホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+20。選んだホロメンに紫エールが付いているなら、かわりに、そのホロメンのアーツ+50。",
-          "en": "[1/Turn] Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+20. If the chosen holomem has purple cheer attached, it gets Arts+50 instead."
+          "en": "[1/Turn] Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+20. If a purple cheer is attached to the chosen holomem, it gets Arts+50 instead."
         }
       },
       {
@@ -58390,7 +58390,7 @@
         "name": { "jp": "HOPE and DESPAIR", "en": "HOPE and DESPAIR" },
         "text": {
           "jp": "[ゲームに1回]自分の〈IRyS〉全員のエール1枚につき、自分のデッキを1枚引く。その後、自分の〈IRyS〉全員の紫エール1枚につき、自分のデッキの上から1枚をホロパワーにする。",
-          "en": "[1/Game] Draw 1 card for each cheer attached to all of your <IRyS>. Put 1 card from the top of your deck to holo Power for each purple cheer attached to all of your <IRyS>."
+          "en": "[1/Game] Draw 1 card for each cheer attached to all of your <IRyS>. Put the top card of your deck as holo Power for each purple cheer attached to all of your <IRyS>."
         }
       }
     ],
@@ -60221,7 +60221,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "機巧のシュトライヒ", "en": "Mechanical Streich" },
+        "name": { "jp": "機巧のシュトライヒ", "en": "A Mechanical Streich" },
         "text": {
           "jp": "自分のお休みしている#Justiceを持つホロメンが2人以上いるなら、このターンの間、このホロメンのアーツ+50。",
           "en": "If you have 2 or more resting holomem with #Justice, during this turn, this holomem gets Arts+50."
@@ -60231,7 +60231,7 @@
     "arts": [
       {
         "cheers": [ "green", "colorless" ],
-        "name": { "jp": "奏楽のヴィンデ", "en": "Musical Winde" },
+        "name": { "jp": "奏楽のヴィンデ", "en": "Melody of Winde" },
         "power": "90",
         "advantage": [ "blue", 50 ]
       }
@@ -61255,17 +61255,17 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "桜の気配に誘われて", "en": "Drawn In By the Scent of Sakura" },
+        "name": { "jp": "桜の気配に誘われて", "en": "Enticed By the Scent of Cherry Blossoms" },
         "text": {
           "jp": "このホロメンに〈鬼神刀「阿修羅」〉が付いていて、相手のコラボホロメンがいないなら、相手は、自身のバックホロメン1人をコラボポジションに移動させる（移動はコラボとしては扱わない）。",
-          "en": "If this holomem has <Demon Blade Asura> attached, and your opponent has no collab holomem, your opponent moves 1 of their back holomem to the collab position (Moving is not regarded as collab)."
+          "en": "If <Demon Blade Asura> is attached to this holomem, and your opponent has no collab holomem, your opponent moves 1 of their back holomem to the collab position (Moving is not regarded as collab)."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "red", "colorless" ],
-        "name": { "jp": "お花見デート", "en": "Sakura Viewing Date" },
+        "name": { "jp": "お花見デート", "en": "Date Under the Cherry Blossoms" },
         "power": "30+",
         "text": {
           "jp": "自分のアーカイブの赤エール1枚につき、このアーツ+10。",
@@ -73675,6 +73675,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-001",
+        "manage_id": { },
+        "rarity": "OUR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-001_OUR.webp", "en": null },
+        "img_hash": "v3|H32=XNWqRIu1VKWTqlSLU9hUi6tcFNXWlomwVqXNGjplpJnnUlRpklWrtGtbqVQrVak0taqpkvCpTZN1q1Wq0dLVqrW0Uik|CYM=011E28|L=JP",
+        "img_placeholder": "1gH-Fpg-JzjSlnpWV1e5SriirukkrLkdckSmpckSpSsBvE1lqkKuVf",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K2" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -73779,6 +73794,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-003",
+        "manage_id": { },
+        "rarity": "",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-003_.webp", "en": null },
+        "img_hash": "v3|H32=UjEiU8VT5MSpSpRMu1CcETdSmTVsl5EqNMUpNjbL3GWstlSrR8eptJGmKdcqVa2+pUKPVCZVqTQlVQUl+bJg1a1Utak|CYM=121A2D|L=JP",
+        "img_placeholder": "1hXqGnkouM2W04SERnfXh3FrbtjsjTiShqjiVOI6dghp4KmSTCrbWa",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K4" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -73885,6 +73915,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-005",
+        "manage_id": { },
+        "rarity": "SEC",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-005_SEC.webp", "en": null },
+        "img_hash": "v3|H32=yqpbylIpbNZ2VSw0LHatqIyq2ciU2dMFatVtHSs35ZJbKhZqVWlJpUlXVTzt410qDa/aVUoV4fRdNWqVj6+SpK+utWo|CYM=212020|L=JP",
+        "img_placeholder": "1fHuAjXdWlFM53tldeyIhWFayW1a7szeaUalMmUbBqB7FpUYZPdo1n",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K6" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -74580,7 +74625,7 @@
         "advantage": [ "purple", 50 ],
         "text": {
           "jp": "自分のアーカイブの[マスコットとファン]合計2枚を選び、自分の〈IRyS〉に割り振って付けられる。",
-          "en": "You may choose 2 [mascot or fan] cards in your archive, and attach them divided as you choose to your <IRyS>."
+          "en": "You may choose 2 [mascot and/or fan] cards in your archive, and attach them divided as you choose to your <IRyS>."
         }
       }
     ],
@@ -75254,6 +75299,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-030",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-030_UR.webp", "en": null },
+        "img_hash": "v3|H32=XEprKm3KZCtLG7Y13VRSVOlUUlVKXyKlXi2iJcQlpDWVNlZNkjRdVVa1qdMuyQXVYKuysBYVBZU+lEWPD8vVLqIS2qU|CYM=142113|L=JP",
+        "img_placeholder": "1hYF7hmi6MnI5JhyWXiJp3bUVkzjejajNaUlHZWYKhplppjVolVZ-l",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K31" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -78182,7 +78242,7 @@
   },
   "hBP10-087": {
     "card_number": "hBP10-087",
-    "name": { "jp": "言えぬ", "en": "I Couldn't Say" },
+    "name": { "jp": "言えぬ", "en": "Don't You Speak" },
     "card_type": { "support": "event" },
     "limited": true,
     "text": {
@@ -85139,7 +85199,7 @@
   },
   "hSD05-009": {
     "card_number": "hSD05-009",
-    "name": { "jp": "轟はじめ", "en": "Todoroki Hajime" },
+    "name": { "jp": "轟はじめ", "en": "Todoroki Hajime" },
     "card_type": "holomem",
     "colors": [ "white" ],
     "hp": 180,
