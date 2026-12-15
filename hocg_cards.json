@@ -61634,23 +61634,23 @@
         "type": "collab",
         "name": {
           "jp": "今年は豊作になりそうやねん！",
-          "en": "Looks Like a Bountiful Harvest This Year!"
+          "en": "Looks like a Bountiful Harvest This Year!"
         },
         "text": {
           "jp": "このターンの間、自分の推しホロメンの〈ハコス・ベールズ〉と自分のステージの〈ハコス・ベールズ〉の能力でサイコロを振る時、そのサイコロの目の数すべてを倍の数として扱う。",
-          "en": "During this turn, when you roll a die for the ability of your Oshi holomem <Hakos Baelz> or your holomem <Hakos Baelz>, regard all numbers on the die as doubled."
+          "en": "During this turn, if you would roll a die for the ability of your Oshi holomem <Hakos Baelz> or any <Hakos Baelz> on your stage, all numbers on the faces of that die are regarded as doubled instead."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "red" ],
-        "name": { "jp": "ボクはボクらしく生きたい。", "en": "I Want to Live True to Myself" },
+        "name": { "jp": "ボクはボクらしく生きたい。", "en": "I Just Want to Live My Own Life." },
         "power": "50+",
         "advantage": [ "green", 50 ],
         "text": {
           "jp": "自分のステージのホロメン1人を選び、サイコロを1回振る。出た目の数1につき、このターンの間、選んだホロメンのアーツ+10。",
-          "en": "Choose 1 holomem on your stage and roll a die once. During this turn, the chosen holomem gets Arts+10x the result."
+          "en": "Choose 1 holomem on your stage, and roll a die once. During this turn, the chosen holomem gets Arts+10 times the number rolled."
         }
       }
     ],
@@ -61770,10 +61770,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "はい、天才！", "en": "Yes, Genius!" },
+        "name": { "jp": "はい、天才！", "en": "Yes, I'm a Genius!" },
         "text": {
           "jp": "自分が後攻で最初のターンなら、自分のデッキを1枚引き、相手のセンターホロメンのバトンタッチに必要な無色1つにつき、自分のデッキを1枚引く。",
-          "en": "If you went second and it is your first turn, draw 1 card, and draw 1 more card for each colorless required for your opponent's center holomem's baton pass."
+          "en": "If you went second and it is your first turn, draw 1 card, and draw 1 card for each colorless required for your opponent's center holomem to baton pass."
         }
       }
     ],
@@ -64428,7 +64428,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "めでたい日なのに……", "en": "It's Supposed to Be a Joyous Day, But..." },
+        "name": { "jp": "めでたい日なのに……", "en": "It's a Joyous Occasion..." },
         "text": {
           "jp": "自分のステージのエールの枚数が相手より多いなら、このターンの間、このホロメンのアーツ+40。",
           "en": "If the number of cheers on your stage is more than your opponent's, during this turn, this holomem gets Arts+40."
@@ -65298,12 +65298,12 @@
   },
   "hBP08-096": {
     "card_number": "hBP08-096",
-    "name": { "jp": "優しいモンスター", "en": "Gentle Monster" },
+    "name": { "jp": "優しいモンスター", "en": "Kind Monster" },
     "card_type": { "support": "event" },
     "limited": true,
     "text": {
       "jp": "このカードは、自分の推しホロメンが〈一条莉々華〉でなければ使えない。\n\n自分のデッキから、[〈一条莉々華〉と〈限界飯〉]1枚ずつを公開し、手札に加える。そしてデッキをシャッフルする。その後、自分のアーカイブに〈限界飯〉が3枚以上あるなら、このターンの間、自分のステージの〈一条莉々華〉全員のアーツ+50。",
-      "en": "This card can only be used if your Oshi holomem is <Ichijou Ririka>.\n\nReveal 1 [<Ichijou Ririka> and/or <Struggle Meal>] each from your deck, and add them to hand. Then, shuffle the deck. If there are 3 or more <Struggle Meal> in your archive, during this turn, all <Ichijou Ririka> on your stage get Arts+50."
+      "en": "This card can only be used if your Oshi holomem is <Ichijou Ririka>.\n\nReveal 1 <Ichijou Ririka> and 1 <Struggle Meal> from your deck, and add them to your hand. Shuffle your deck. If you have 3 or more <Struggle Meal> in your archive, during this turn, all <Ichijou Ririka> on your stage get Arts+50."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -73738,6 +73738,21 @@
       {
         "card_number": "hBP10-002",
         "manage_id": { },
+        "rarity": "OUR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-002_OUR.webp", "en": null },
+        "img_hash": "v3|H32=0oy6ZpzSZI+tUkyTTcpUpUuzFG1QNZsrFE3LqDuOlNpknlRro0m1thRdlZaqJCmtNrrqVkpTqpRRrTS1lv7ZkmlXWl4|CYM=123125|L=JP",
+        "img_placeholder": "1eYWCscug2iQ9lmEibrWmEhtjslOjbcY7baFLmnqVkvpAqh2kmmpqm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K3" ] ],
+        "similarity_index": 3,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-002",
+        "manage_id": { },
         "rarity": "SEC",
         "illustrator": null,
         "products": { "jp": [ "hBP10" ] },
@@ -73798,10 +73813,10 @@
       {
         "card_number": "hBP10-003",
         "manage_id": { },
-        "rarity": "",
+        "rarity": "SEC",
         "illustrator": null,
         "products": { "jp": [ "hBP10" ] },
-        "img_path": { "jp": "unreleased/hBP10-003_.webp", "en": null },
+        "img_path": { "jp": "unreleased/hBP10-003_SEC.webp", "en": null },
         "img_hash": "v3|H32=UjEiU8VT5MSpSpRMu1CcETdSmTVsl5EqNMUpNjbL3GWstlSrR8eptJGmKdcqVa2+pUKPVCZVqTQlVQUl+bJg1a1Utak|CYM=121A2D|L=JP",
         "img_placeholder": "1hXqGnkouM2W04SERnfXh3FrbtjsjTiShqjiVOI6dghp4KmSTCrbWa",
         "ogbajoj_sheet_cells": [ [ 505534664, "K4" ] ],
@@ -73856,6 +73871,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-004",
+        "manage_id": { },
+        "rarity": "OUR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-004_OUR.webp", "en": null },
+        "img_hash": "v3|H32=3K2zLROtNauzlSeRo7SjlKqkybSk1otaZNu0Sq1KliiMqvZKVK2pdE+a2qWSVE0Wqy2pVGpVjpZrwaA0S60t9Fm2Wqs|CYM=233322|L=JP",
+        "img_placeholder": "1bIN9msa1LQFKBemngpGrW6sl6fi0qgabSwWLRqhoBomSGnZ6OFTi7",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K5" ] ],
+        "similarity_index": 3,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       },
       {
         "card_number": "hBP10-004",
@@ -74367,6 +74397,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-013",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-013_UR.webp", "en": null },
+        "img_hash": "v3|H32=HJ1LtRudTNujuUjTJUpstTkydCHSNLMq9OWXJulqttLMmlZplqWLVi5bVJrS0qpVaqEp1Uttv7RZSqqlVtLbkramS6s|CYM=264B13|L=JP",
+        "img_placeholder": "1c4pzR0e-zot1YuGeYp1jB8tThjhKypnypWuGbS4IFW6ZwI87Qvp8i",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K14" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -75805,6 +75850,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP10-039",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-039_UR.webp", "en": null },
+        "img_hash": "v3|H32=1KyRrLUsmKKtclrhy1JMxGOdyUTElSlXStpOdWNpVKfhPVZbsKW1rKlKL1VUVYlVVtQl2dWSpV5lVfWopdKV0k+VVUs|CYM=1F1D29|L=JP",
+        "img_placeholder": "1aXmDrm-C012mIE1lVSJpZEVLW8T2eVtz1TbWlJRtFVZaZnzRujqpa",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K40" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
