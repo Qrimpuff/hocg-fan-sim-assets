@@ -76525,6 +76525,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-052",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-052_UR.webp", "en": null },
+        "img_hash": "v3|H32=7CqkCtQqyJozKtrSWxQyZd7VLG2WlEltVlVroUZXJOVvk1BrNlUtEkkqtLSXSmlZJNui0qiSypKdWmpFtaoqreol2to|CYM=091D32|L=JP",
+        "img_placeholder": "1d3uJieuDclW5qZqR2a2lzciMUSkjklfdrkW-pilQZVeVIuiWUM-lf",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K53" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -77220,6 +77235,21 @@
         "img_placeholder": "1foeFegq9zaS-FVsxGa5h42bsLhziiiiMSBdOmV2JkqYinaoaagpfM",
         "ogbajoj_sheet_cells": [ [ 505534664, "C66" ] ],
         "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-065",
+        "manage_id": { },
+        "rarity": "UR",
+        "illustrator": null,
+        "products": { "jp": [ "hBP10" ] },
+        "img_path": { "jp": "unreleased/hBP10-065_UR.webp", "en": null },
+        "img_hash": "v3|H32=0tmsqtnYtKobjDRctrZHVaKWQ1HnyisVVtmttFKdpL2rBpRKm1TqpHXpTdFKtZWWSqmp0mpV5ZCvtIWqmjStVlertFo|CYM=033347|L=JP",
+        "img_placeholder": "1cYWIikslcjOi2Uqk2wrSWrQrrdPsEkUtiHzW3YXxntCW3mVuquiqm",
+        "ogbajoj_sheet_cells": [ [ 505534664, "K66" ] ],
+        "similarity_index": 3,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": null
