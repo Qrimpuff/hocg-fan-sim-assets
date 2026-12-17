@@ -20,7 +20,8 @@
 //!
 //! Grids are not stored in the hash: [`ImageGrids`] makes them from the saved images when
 //! they are needed, and keeps them for the rest of the run. It also makes the placeholders
-//! of the images ([`to_placeholder`]), stored next to the hash as a preview of the image.
+//! of the images ([`to_placeholder`]), stored next to the hash as a preview of the image, and
+//! the hashes of their artworks ([`to_art_hash`]), to recognize cards in photos.
 
 use std::{
     collections::HashMap,
@@ -31,7 +32,7 @@ use std::{
 };
 
 pub use hocg_fan_sim_assets_model::dist_hash;
-use hocg_fan_sim_assets_model::{CardIllustration, Language, cardhash};
+use hocg_fan_sim_assets_model::{ArtHash, CardIllustration, Language, cardhash};
 use image::{GrayImage, RgbImage, imageops};
 use image_hasher::HasherConfig;
 use itertools::Itertools;
@@ -160,6 +161,7 @@ pub struct IllustrationGrid {
 struct ImageSummary {
     grid: Grid,
     placeholder: Arc<str>,
+    art_hash: Arc<str>,
 }
 
 impl ImageSummary {
@@ -167,6 +169,7 @@ impl ImageSummary {
         Self {
             grid: Grid::of(img),
             placeholder: to_placeholder(img).into(),
+            art_hash: to_art_hash(img).into(),
         }
     }
 }
@@ -222,6 +225,13 @@ impl ImageGrids {
         Some(self.summary_at(&path)?.placeholder.to_string())
     }
 
+    /// The hash of the artwork of the image of an illustration (the image its grid is made
+    /// from, see [`Self::image_of`]), `None` if its image is missing or cannot be decoded.
+    pub fn art_hash(&self, illust: &CardIllustration) -> Option<String> {
+        let (_, path) = self.image_of(illust)?;
+        Some(self.summary_at(&path)?.art_hash.to_string())
+    }
+
     fn summary_at(&self, path: &Path) -> Option<ImageSummary> {
         let modified = fs::metadata(path).and_then(|m| m.modified()).ok()?;
         if let Some((time, summary)) = self.images.lock().get(path)
@@ -254,6 +264,11 @@ impl ImageGrids {
 /// preview of the card.
 pub fn to_placeholder(img: &RgbImage) -> String {
     cardhash::encode(img.as_raw(), img.width(), img.height())
+}
+
+/// The hash of the artwork of a card image (see [`ArtHash`]), to recognize the card in photos.
+pub fn to_art_hash(img: &RgbImage) -> String {
+    ArtHash::of_image(img.width() as usize, img.height() as usize, img.as_raw()).to_string()
 }
 
 /// Removes the grid (`G`) from a hash: older hashes have one, grids are now made from the
@@ -546,6 +561,10 @@ mod tests {
         assert_eq!(
             grids.placeholder(&illust).unwrap(),
             to_placeholder(&solid([10, 10, 200]))
+        );
+        assert_eq!(
+            grids.art_hash(&illust).unwrap(),
+            to_art_hash(&solid([10, 10, 200]))
         );
     }
 

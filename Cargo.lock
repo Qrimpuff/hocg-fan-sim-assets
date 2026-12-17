@@ -1185,8 +1185,8 @@ dependencies = [
 name = "hocg-fan-sim-assets-model"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "hocg-fan-sim-assets-cardhash",
- "image_hasher",
  "serde",
  "serde_json",
 ]
