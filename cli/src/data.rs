@@ -14,6 +14,7 @@ pub mod deck_log {
     use reqwest::header::REFERER;
     use serde::{Deserialize, Deserializer, Serialize};
 
+    use crate::utils::clean_name;
     use crate::{body_excerpt, deck_log_en_http_client, deck_log_http_client, warn_skipped};
 
     /// After that many Deck Log pages that can't be read, Deck Log is considered down for the
@@ -380,7 +381,7 @@ pub mod deck_log {
                                         all_cards.entry(dl_card.card_number.clone()).or_default();
 
                                     card.card_number = dl_card.card_number.clone();
-                                    *card.name.value_mut(language) = Some(dl_card.name.clone());
+                                    *card.name.value_mut(language) = Some(clean_name(&dl_card.name));
                                     card.card_type = dl_card.card_type();
                                     if let CardType::OshiHoloMember = card.card_type {
                                         *card.max_amount.value_mut(language) =
@@ -582,7 +583,7 @@ pub mod hololive_official {
         ListedProduct, ProductEntry, catalog_names, fix_product_urls, needs_details,
         update_catalog, update_printings, update_short_names,
     };
-    use crate::utils::{TrimOnce, clean_text};
+    use crate::utils::{TrimOnce, clean_name, clean_text};
     use crate::{http_client, warn_skipped};
 
     fn card_type_from_str(card_type: &str) -> CardType {
@@ -668,7 +669,7 @@ pub mod hololive_official {
             .select(&CARD_NAME)
             .next()
             .map(|c| c.text().collect::<String>())
-            .map(|n| clean_text(&n));
+            .map(|n| clean_name(&n));
         *card.name.value_mut(language) = card_name;
 
         static INFO: LazyLock<Selector> =

@@ -9,7 +9,6 @@ edition = "2024"
 
 [workspace.dependencies]
 hocg-fan-sim-assets-cardhash = { path = "cardhash", version = "*" }
-hocg-fan-sim-assets-cli = { path = "cli", version = "*" }
 hocg-fan-sim-assets-model = { path = "model", version = "*" }
 base64 = "0.22.1"
 clap = { version = "4.6.7", features = ["derive"] }

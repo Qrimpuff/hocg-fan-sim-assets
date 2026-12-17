@@ -23,7 +23,9 @@ use hocg_fan_sim_assets_cli::{
     },
     price_check::{tcgplayer, yuyutei},
     products::{fix_promos_in_boosters, remove_unused_products},
-    qna::generate_qna,
+    qna::{
+        add_referenced_cards, check_outdated_english, check_qna_cards, correct_qnas, generate_qna,
+    },
 };
 use hocg_fan_sim_assets_model::{self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase};
 use itertools::Itertools;
@@ -124,7 +126,8 @@ struct Args {
     #[arg(long, conflicts_with_all = ["qna", "zip_images"])]
     rebuild_image_similarity: bool,
 
-    /// Generate Q&A file from official sources. Does not rely on asset files.
+    /// Generate Q&A file from official sources. Does not rely on asset files, but checks the card
+    /// numbers of the Q&As against hocg_cards.json when it is there.
     /// Compatible with --clean and --ogbajoj-sheet.
     /// Doesn't update assets.
     #[arg(long)]
@@ -165,18 +168,37 @@ fn main() {
             all_qnas = serde_json::from_str(&s).unwrap();
         }
 
+        // to find the japanese rulings that changed
+        let old_qnas = all_qnas.clone();
+
+        let import_language =
+            |language: Language| args.language == Language::All || args.language == language;
+
         // import Q&As
-        // the english Q&As on official site are of lower quality, so only import japanese Q&As by default
-        [Language::Japanese]
-            .into_iter()
-            .filter(|language| args.language == Language::All || args.language == *language)
-            .for_each(|language| {
-                generate_qna(&mut all_qnas, language.into());
-            });
+        if import_language(Language::Japanese) {
+            generate_qna(&mut all_qnas, Language::Japanese.into());
+        }
 
         // import from ogbajoj
         if args.ogbajoj_sheet {
             retrieve_qna_from_ogbajoj_sheet(&mut all_qnas, ogbajoj_sheet_cache_dir);
+        }
+
+        // the official english translations replace the ones from ogbajoj's sheet. the sheet
+        // still has the Q&As that are not translated yet
+        if import_language(Language::English) {
+            generate_qna(&mut all_qnas, Language::English.into());
+        }
+
+        // the errors of the sources
+        correct_qnas(&mut all_qnas);
+        add_referenced_cards(&mut all_qnas);
+        check_outdated_english(&old_qnas, &all_qnas);
+
+        // the card numbers that are still wrong, if the cards are there to check
+        if let Ok(s) = fs::read_to_string(&card_mapping_file) {
+            let all_cards: CardsDatabase = serde_json::from_str(&s).unwrap();
+            check_qna_cards(&all_qnas, &all_cards);
         }
 
         // save file
