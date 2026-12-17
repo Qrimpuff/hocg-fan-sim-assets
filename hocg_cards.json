@@ -62858,10 +62858,10 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "秘密結社のおもてなし", "en": "Secret Society Hospitality" },
+        "name": { "jp": "秘密結社のおもてなし", "en": "Secret Society's Hospitality" },
         "text": {
           "jp": "自分が後攻で最初のターンで、自分の推しホロメンが〈鷹嶺ルイ〉なら、相手は、自身のホロパワーの上から1枚を手札に加える。",
-          "en": "If you went second and it is your first turn, and your Oshi holomem is <Takane Lui>, your opponent adds the top card of their holo Power to hand."
+          "en": "If you went second, it is your first turn, and your Oshi holomem is <Takane Lui>, your opponent adds the top card of their holo Power to their hand."
         }
       }
     ],
@@ -64819,6 +64819,21 @@
         "yuyutei_sell_paths": [ "/hocg/card/hbp08/10181" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP08-086",
+        "manage_id": { },
+        "rarity": "P",
+        "illustrator": null,
+        "promo_sources": { "jp": [ "Basic PR Pack vol 15" ] },
+        "img_path": { "jp": "unreleased/hBP08-086_P.webp", "en": null },
+        "img_hash": "v3|H32=vKqbLNQ6tOtKWqTtZcqmTOumaE1aOkpRenNeVamXWtKthFpFqrXpNFeUbpaB0lS9q0fpqlW1rir1vHSh6yXRqk0Ntmg|CYM=181333|L=JP",
+        "img_placeholder": "1gnWKboe18IRLlSnxZubZ9vbkcnLcrkjdlcpltXmprpY6mUVN9mKFV",
+        "ogbajoj_sheet_cells": [ [ 192967415, "C8" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -65649,7 +65664,7 @@
   },
   "hBP08-103": {
     "card_number": "hBP08-103",
-    "name": { "jp": "ホロマント", "en": "holoCape" },
+    "name": { "jp": "ホロマント", "en": "holo Cape" },
     "card_type": { "support": "tool" },
     "text": {
       "jp": "■このツールが付いているホロメンのHP+50。\n■このツールが付いているホロメンがダウンした時、自分のライフ-1。\n\nツールは、自分のホロメン1人につき1枚だけ付けられる。",
@@ -67429,7 +67444,7 @@
         "img_path": { "jp": "unreleased/hBP09-018_P.webp", "en": null },
         "img_hash": "v3|H32=GirmlGOziW1n0om5yUg3kvGpeVZkozltTE+1IVstSFuX9ExLllUWtEnaBmsWrUrVam2tsrXWaltly7YuVW3StrZlWrY|CYM=101504|L=JP",
         "img_placeholder": "1ln53jgg6EWTGGaGl2l3iYkjrj0cUjjkarkpmaVmVlpqaleJaWmVmV",
-        "ogbajoj_sheet_cells": [ [ 192967415, "C8" ] ],
+        "ogbajoj_sheet_cells": [ [ 192967415, "C9" ] ],
         "similarity_index": 2,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
@@ -68476,7 +68491,7 @@
         "img_last_modified": { "jp": "Fri, 20 Nov 2026 09:00:03 GMT" },
         "img_hash": "v3|H32=ko6hyqxKk6u2KZVkbKLolEM3apdbFSZnetkaF0J32J1LdiplVXLksqy0orWUmimPKYlJSk1qtLS2laRVJUslqVulYWk|CYM=0B2929|L=JP",
         "img_placeholder": "1b4GAZoZg8Jw-ZO4h7_INS5igZxirxMpNkeaXWyzUyYtymEOcpZYzQ",
-        "ogbajoj_sheet_cells": [ [ 192967415, "C9" ] ],
+        "ogbajoj_sheet_cells": [ [ 192967415, "C10" ] ],
         "similarity_index": 2,
         "yuyutei_sell_paths": [ "/hocg/card/promo-hbp10/10296" ],
         "tcgplayer_product_ids": null,
@@ -70469,7 +70484,7 @@
         "img_last_modified": { "jp": "Fri, 20 Nov 2026 09:00:04 GMT" },
         "img_hash": "v3|H32=yiqVKt6iNUqVkrZZl9JjbGgNbJQ6hWqVMpVKlaZVZNZPadZk5XSolilZqtSpmoWKRtFqtZamqtqqS3WKpkfBotWqqyo|CYM=2E0E0D|L=JP",
         "img_placeholder": "1fnF9fdo-TWLOW2FaGuodbbScccTlUKL0TelliJKGaqapPZSKvtPtd",
-        "ogbajoj_sheet_cells": [ [ 192967415, "C10" ] ],
+        "ogbajoj_sheet_cells": [ [ 192967415, "C11" ] ],
         "similarity_index": 2,
         "yuyutei_sell_paths": [ "/hocg/card/promo-hbp10/10297" ],
         "tcgplayer_product_ids": null,
@@ -73063,6 +73078,21 @@
         "yuyutei_sell_paths": [ "/hocg/card/hbp09/10204" ],
         "tcgplayer_product_ids": null,
         "delta_art_index": 0
+      },
+      {
+        "card_number": "hBP09-098",
+        "manage_id": { },
+        "rarity": "P",
+        "illustrator": null,
+        "promo_sources": { "jp": [ "Basic PR Pack vol 15" ] },
+        "img_path": { "jp": "unreleased/hBP09-098_P.webp", "en": null },
+        "img_hash": "v3|H32=TKWvqlZFSlXLVdJVqUitKLWqNK29pZSVtpaalJ263Joq+pJNfDANmoODLZvgB+2L4NupKoLH6Wjgw+ngDl/pug7w4Ps|CYM=12173A|L=JP",
+        "img_placeholder": "1gnOJReYyNaZOyN8Qla2aaiccaiMbbjRJTuGcnBcFrL6WUNipaOsxB",
+        "ogbajoj_sheet_cells": [ [ 192967415, "C12" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -74026,7 +74056,7 @@
         "card_number": "hBP10-005",
         "manage_id": { "jp": [ 3210 ] },
         "rarity": "SEC",
-        "illustrator": null,
+        "illustrator": "",
         "products": { "jp": [ "hBP10" ] },
         "img_path": { "jp": "hBP10/hBP10-005_SEC.webp", "en": null },
         "img_last_modified": { "jp": "Wed, 16 Dec 2026 09:00:06 GMT" },
@@ -74156,6 +74186,21 @@
         "img_placeholder": "1eXp8Uj55TKzGmWHVEnGpYcUjS2j0TKrh9n5x5Ola53VulignVZmju",
         "ogbajoj_sheet_cells": null,
         "similarity_index": 1,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-007",
+        "manage_id": { },
+        "rarity": "P",
+        "illustrator": null,
+        "promo_sources": { "jp": [ "Basic PR Pack vol 15" ] },
+        "img_path": { "jp": "unreleased/hBP10-007_P.webp", "en": null },
+        "img_hash": "v3|H32=dNSym1S0xbRUqUzmrQmZMixdqaKS1UMsUqvKcWsqKVOvsshKWmXVh5aWtNQKaaWp0qVStazaLWlWyaWttdBFrVaaR8s|CYM=16180E|L=JP",
+        "img_placeholder": "1aHx_lk-VcE4p5iClqR5AXsETAcVj8JVimaFrDHJ8S5iWhVQrwjGcP",
+        "ogbajoj_sheet_cells": [ [ 192967415, "C13" ] ],
+        "similarity_index": 2,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": null
@@ -76899,6 +76944,21 @@
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
         "delta_art_index": null
+      },
+      {
+        "card_number": "hBP10-046",
+        "manage_id": { },
+        "rarity": "P",
+        "illustrator": null,
+        "promo_sources": { "jp": [ "Basic PR Pack vol 15" ] },
+        "img_path": { "jp": "unreleased/hBP10-046_P.webp", "en": null },
+        "img_hash": "v3|H32=UtYtSVr2pFGZZiQtj1a5LUzNi8oMtWtazlU6d8duDNOftlBKSVJqtZWotSqq2g3SkpaqrfXKLVUumzUttW1VsrVcqto|CYM=05374A|L=JP",
+        "img_placeholder": "1W4GHdmY3MnepUVJhzFYM0DdSMjROUMwcy2wZFe0kZD_Nwy1fcldS4",
+        "ogbajoj_sheet_cells": [ [ 192967415, "C14" ] ],
+        "similarity_index": 2,
+        "yuyutei_sell_paths": null,
+        "tcgplayer_product_ids": null,
+        "delta_art_index": null
       }
     ]
   },
@@ -78244,7 +78304,7 @@
         "img_path": { "jp": "unreleased/hBP10-065_P.webp", "en": null },
         "img_hash": "v3|H32=qlXLVYlVSaZZo0WmUpuUvTaZJZ1qplzqSa5W+pWplj03KL4qQ625elV0V69LFNvSlYpVqmkprQ6NSi8pqVVtLalVKlU|CYM=1F200A|L=JP",
         "img_placeholder": "1i3x1glY57j6-2S3t6eGOLdkc0bbpabbSalmnJcii6qVDirlGSa6lF",
-        "ogbajoj_sheet_cells": [ [ 192967415, "C11" ] ],
+        "ogbajoj_sheet_cells": [ [ 192967415, "C15" ] ],
         "similarity_index": 2,
         "yuyutei_sell_paths": null,
         "tcgplayer_product_ids": null,
@@ -80198,7 +80258,7 @@
     "card_type": { "support": "tool" },
     "text": {
       "jp": "◆2nd〈アキ・ローゼンタール〉に付いていたら能力追加\n■このホロメンのHP+300。\n■このホロメンのアーツは、自分のコラボホロメンがいなければ使えない。\n■このホロメンがダウンした時、さらに自分のライフ-2。\n\nツールは、自分のホロメン1人につき1枚だけ付けられる。",
-      "en": "◆Additional ability if attached to a 2nd holomem <Aki Rosenthal>\n■This holomem gets +300 HP.\n■This holomem can only use Arts if you have a collab holomem.\n■If this holomem is downed, you get life-2.\n\nOnly 1 tool can be attached to each of your holomem."
+      "en": "◆Additional ability if attached to a 2nd holomem <Aki Rosenthal>\n■This holomem gets +300 HP.\n■This holomem can only use Arts if you have a collab holomem.\n■If this holomem is downed, you get an additional life-2.\n\nOnly 1 tool can be attached to each of your holomem."
     },
     "tags": [ { "jp": "#恐竜", "en": "#Dinosaur" } ],
     "max_amount": { "jp": 4 },
@@ -83644,7 +83704,7 @@
         "illustrator": "Yoshimo",
         "products": { "jp": [ "hPR" ], "en": [ "hPR" ] },
         "promo_sources": {
-          "jp": [ "Basic PR Pack vol 1", "Basic PR Pack vol 5" ],
+          "jp": [ "Basic PR Pack vol 1", "Basic PR Pack vol 5", "Basic PR Pack vol 15" ],
           "en": [ "Welcome Pack 2025", "Monthly Tournament Pack Vol.01 2025" ]
         },
         "img_path": { "jp": "hPR/hSD01-016_P.webp", "en": "hPR/EN_hSD01-016_P.webp" },
