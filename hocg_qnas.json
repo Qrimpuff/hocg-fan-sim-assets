@@ -8004,7 +8004,7 @@
     "date": { "jp": "2026-06-12", "en": null },
     "question": {
       "jp": "hBP08-094〈パパは仕事を辞める〉の「アーツダメージ」とは、アーツの能力による特殊ダメージも含まれますか？",
-      "en": "In hBP08-094 Papa Quits His Job, does \"Arts damage\" also include special damage dealt by the text of an Arts?"
+      "en": "In hBP08-094 Dad's Going to Quit His Job, does \"Arts damage\" also include special damage dealt by the text of an Arts?"
     },
     "answer": { "jp": "いいえ、含みません。", "en": "No, it does not." },
     "referenced_cards": [ "hBP08-094" ]
@@ -8024,7 +8024,7 @@
     "date": { "jp": "2026-06-26", "en": null },
     "question": {
       "jp": "自分の推しホロメンがhSD13-001〈エリザベス・ローズ・ブラッドフレイム〉の時、hBP08-094〈パパは仕事を辞める〉を使いました。\nその後、自分のセンターホロメンがアーツダメージを受ける時、hSD13-001〈エリザベス・ローズ・ブラッドフレイム〉の推しスキル「秩序の先駆者」の能力を使い、センターホロメンはダメージを受けませんでした。\nこの場合、次に自分のセンターホロメンがアーツダメージを受ける時、受けるダメージを-300することはできますか？",
-      "en": "My Oshi holomem is hSD13-001 Elizabeth Rose Bloodflame, and I play hBP08-094 Papa Quits His Job.\nDuring my opponent's next turn, when my center holomem would take Arts damage, I use Elizabeth Rose Bloodflame's Oshi Skill \"Harbinger of Order\" and my center holomem took no damage.\nIn this case, the next time my center holomem would take Arts damage, do I reduce that damage by 300?"
+      "en": "My Oshi holomem is hSD13-001 Elizabeth Rose Bloodflame, and I play hBP08-094 Dad's Going to Quit His Job.\nDuring my opponent's next turn, when my center holomem would take Arts damage, I use Elizabeth Rose Bloodflame's Oshi Skill \"Harbinger of Order\" and my center holomem took no damage.\nIn this case, the next time my center holomem would take Arts damage, do I reduce that damage by 300?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP08-094", "hSD13-001" ]
@@ -8034,7 +8034,7 @@
     "date": { "jp": "2026-06-26", "en": null },
     "question": {
       "jp": "自分のコラボポジションにhBP01-027〈ベスティア・ゼータ〉がいる時、hBP08-094〈パパは仕事を辞める〉を使いました。\nその後、自分のセンターホロメンがアーツダメージを受ける時、hBP01-027〈ベスティア・ゼータ〉のギフト「V.7」の能力を使い、奇数を出したのでダメージを受けませんでした。\nこの場合、次に自分のセンターホロメンがアーツダメージを受ける時、受けるダメージを-300することはできますか？",
-      "en": "I have hBP01-027 Vestia Zeta in my collab position, and I play hBP08-094 Papa Quits His Job.\nDuring my opponent's next turn, when my center holomem would take Arts damage, I use Vestia Zeta's Gift \"V.7\" and roll an odd number, so no damage is taken.\nIn this case, the next time my center holomem would take Arts damage, do I reduce that damage by 300?"
+      "en": "I have hBP01-027 Vestia Zeta in my collab position, and I play hBP08-094 Dad's Going to Quit His Job.\nDuring my opponent's next turn, when my center holomem would take Arts damage, I use Vestia Zeta's Gift \"V.7\" and roll an odd number, so no damage is taken.\nIn this case, the next time my center holomem would take Arts damage, do I reduce that damage by 300?"
     },
     "answer": { "jp": "はい、できます。", "en": "Yes, you can." },
     "referenced_cards": [ "hBP01-027", "hBP08-094" ]
@@ -8044,7 +8044,7 @@
     "date": { "jp": "2026-06-26", "en": null },
     "question": {
       "jp": "自分の推しホロメンがhBP01-006〈小鳥遊キアラ〉で、hBP08-103〈ホロマント〉が付いている赤ホロメンがダウンした時、hBP01-006〈小鳥遊キアラ〉の推しスキル「Rise from the ashes」の能力を使い、減るライフを-1しました。\nこの場合、受けるライフダメージはいくつになりますか？",
-      "en": "My Oshi holomem is hBP01-006 Takanashi Kiara, and when my red holomem with hBP08-103 holoCape is downed, I use my SP Oshi Skill Rise from the Ashes to reduce the life lost by 1.\nIn this case, how much life damage will I take?"
+      "en": "My Oshi holomem is hBP01-006 Takanashi Kiara, and when my red holomem with hBP08-103 holo Cape is downed, I use my SP Oshi Skill Rise from the Ashes to reduce the life lost by 1.\nIn this case, how much life damage will I take?"
     },
     "answer": {
       "jp": "受けるライフダメージは1になります。\n\n[6/26更新]6/12(金)掲載時の内容に誤りがございました。訂正してお詫び申し上げます。",
