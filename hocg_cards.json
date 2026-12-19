@@ -59980,14 +59980,14 @@
         "name": { "jp": "エスケープメント", "en": "Escapement" },
         "text": {
           "jp": "このホロメンがバトンタッチしてバックポジションに移動した時、このホロメンをお休みさせる。",
-          "en": "When this holomem uses baton pass and moves to the back position, this holomem is rested."
+          "en": "If this holomem baton passes and moves to the back position, set this holomem to resting."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless" ],
-        "name": { "jp": "エレガントに行くのです", "en": "Let's Do It Elegantly" },
+        "name": { "jp": "エレガントに行くのです", "en": "You Must Approach with Elegance" },
         "power": "20"
       }
     ],
@@ -63862,22 +63862,22 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "目覚めよ、赤き眼の黒龍", "en": "Awaken, Crimson Eyes Obsidian Dragon" },
+        "name": { "jp": "目覚めよ、赤き眼の黒龍", "en": "Awaken, Crimson-Eyed Black Dragon" },
         "text": {
           "jp": "[センターポジション限定]相手の推しホロメンと異なる色を持つ相手のステージのホロメン1人につき、自分のデッキを1枚引く。",
-          "en": "[Center Position Only] Draw 1 card for each holomem on your opponent's stage with a different color to their Oshi holomem."
+          "en": "[Center Position Only] Draw 1 card for each holomem on your opponent's stage with a different color from your opponent's Oshi holomem."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless", "colorless", "colorless" ],
-        "name": { "jp": "ネクロ・エリミネーション!!", "en": "Necro Elimination!!" },
+        "name": { "jp": "ネクロ・エリミネーション!!", "en": "Necro ElimINAtion!!" },
         "power": "110",
         "advantage": [ "yellow", 50 ],
         "text": {
           "jp": "自分の手札1～3枚をアーカイブできる:この能力でアーカイブしたカード1枚につき、相手のホロメン1人を選ぶ。このターンの間、選んだホロメンは、すべての色を持つホロメンとして扱う。",
-          "en": "You may archive 1~3 cards from your hand: Choose 1 of your opponent's holomem for each card archived with this ability. During this turn, the chosen holomem are regarded as holomem with all colors."
+          "en": "You may archive 1~3 cards from your hand: Choose 1 of your opponent's holomem for each card archived this way. During this turn, the chosen holomem are regarded as holomem with all colors."
         }
       }
     ],
