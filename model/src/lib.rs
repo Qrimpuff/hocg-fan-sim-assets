@@ -1,5 +1,7 @@
 pub mod art_hash;
 pub mod img_hash;
+pub mod recognition;
+pub mod whole_hash;
 
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
@@ -12,6 +14,7 @@ use serde::{Deserialize, Serialize, Serializer};
 
 pub use crate::art_hash::ArtHash;
 pub use crate::img_hash::{ImgHash, dist_hash};
+pub use crate::whole_hash::WholeHash;
 /// Previews of card images: see [`CardIllustration::img_placeholder`].
 pub use hocg_fan_sim_assets_cardhash as cardhash;
 
@@ -639,10 +642,6 @@ pub struct CardIllustration {
     /// image, the Japanese one first. Empty when there is no saved image.
     #[serde(skip_serializing_if = "is_default")]
     pub img_placeholder: String,
-    /// The hash of the artwork of the image the placeholder is made from, to recognize the card
-    /// in photos: read with [`ArtHash::parse`]. Empty when there is no saved image.
-    #[serde(skip_serializing_if = "is_default")]
-    pub art_hash: String,
     pub ogbajoj_sheet_cells: Option<BTreeSet<(SheetId, SheetCell)>>,
     #[serde(skip_serializing_if = "is_default")]
     pub similarity_index: u32,

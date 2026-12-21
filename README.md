@@ -265,6 +265,14 @@ is a quarter smaller than a 5x7 BlurHash and much closer to the image. Its table
 with `cargo run --release -p hocg-fan-sim-assets-cardhash --example fit_tables -- assets`;
 fitting them again makes a new version of the format. Every run makes the placeholders
 again from the saved images, reusing the ones already decoded.
+
+The hashes to recognize cards in photos (of their artwork, and of the whole card for foils)
+are made from the same images, and saved in their own file, `hocg_recognition_v1.bin`: only
+apps that read photos need them. The `recognition` module of the model crate describes the
+file and reads it. The hashes are looked up by the `img_hash` of an illustration. Changing how
+they are made needs a new version of the file, and the old one must stay for the apps that
+read it.
+
 Unreleased images (samples, sheet crops, scans), and official images that are missing,
 are compared with the tolerant perceptual hash distance, which is also used to match
 images from other sources. The only per-card exception is `SAME_ACROSS_LANGUAGES` in
@@ -292,6 +300,7 @@ illustrations that have already been merged into one entry.
 - `assets/` - Output directory for all generated assets
   - `hocg_cards.json` - Complete card database
   - `hocg_qnas.json` - Generated questions & answers database
+  - `hocg_recognition_v1.bin` - Hashes to recognize cards in photos
   - `img/` - Downloaded card images (Japanese)
   - `img_en/` - Proxy card images (English)
 

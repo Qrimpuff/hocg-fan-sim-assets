@@ -27,7 +27,9 @@ use hocg_fan_sim_assets_cli::{
         add_referenced_cards, check_outdated_english, check_qna_cards, correct_qnas, generate_qna,
     },
 };
-use hocg_fan_sim_assets_model::{self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase};
+use hocg_fan_sim_assets_model::{
+    self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase, recognition,
+};
 use itertools::Itertools;
 use json_pretty_compact::PrettyCompactFormatter;
 use rayon::iter::{IntoParallelIterator, ParallelIterator};
@@ -149,6 +151,7 @@ fn main() {
     let card_mapping_file = assets_path.join("hocg_cards.json");
     let qna_mapping_file = assets_path.join("hocg_qnas.json");
     let products_mapping_file = assets_path.join("hocg_products.json");
+    let recognition_file = assets_path.join(recognition::FILE_NAME);
     let images_jp_path = assets_path.join("img");
     let images_en_path = assets_path.join("img_en");
     // the grids of the images, made when they are needed to compare illustrations
@@ -434,7 +437,7 @@ fn main() {
         );
     }
 
-    // previews and artwork hashes of the images, once they are all saved
+    // previews of the images, once they are all saved
     update_placeholders(&mut all_cards, &image_grids);
 
     // save file
@@ -453,6 +456,13 @@ fn main() {
     let mut ser = Serializer::with_formatter(&mut json, formatter);
     all_products.serialize(&mut ser).unwrap();
     fs::write(&products_mapping_file, json).unwrap();
+
+    // save the hashes to recognize the cards in photos
+    fs::write(
+        &recognition_file,
+        recognition_bytes(&all_cards, &image_grids),
+    )
+    .unwrap();
 
     if args.zip_images {
         zip_images(
@@ -870,27 +880,45 @@ fn rebuild_image_hashes(all_cards: &mut CardsDatabase, grids: &ImageGrids) -> Re
     Ok(())
 }
 
-/// Sets the placeholder and the artwork hash of every illustration from its saved image (see
-/// [`ImageGrids::image_of`]), or clears them when there is none. They are made again on every
-/// run, so they follow the images whichever step changed them; images already decoded during
-/// the run are not decoded again.
+/// Sets the placeholder of every illustration from its saved image (see
+/// [`ImageGrids::image_of`]), or clears it when there is none. It is made again on every run,
+/// so it follows the images whichever step changed them; images already decoded during the
+/// run are not decoded again.
 fn update_placeholders(all_cards: &mut CardsDatabase, grids: &ImageGrids) {
     all_cards
         .values_mut()
         .flat_map(|card| card.illustrations.iter_mut())
         .collect_vec()
         .into_par_iter()
-        .for_each(|illust| {
-            illust.img_placeholder = grids.placeholder(illust).unwrap_or_default();
-            illust.art_hash = grids.art_hash(illust).unwrap_or_default();
-        });
+        .for_each(|illust| illust.img_placeholder = grids.placeholder(illust).unwrap_or_default());
+}
+
+/// The bytes of the [`recognition`] file: the hashes of the saved image of every illustration
+/// that has one, made again on every run like the placeholders.
+fn recognition_bytes(all_cards: &CardsDatabase, grids: &ImageGrids) -> Vec<u8> {
+    let hashes: Vec<_> = all_cards
+        .values()
+        .flat_map(|card| &card.illustrations)
+        .filter(|illust| !illust.img_hash.is_empty())
+        .collect_vec()
+        .into_par_iter()
+        .filter_map(|illust| {
+            let hashes = grids.recognition(illust)?;
+            Some((
+                illust.card_number.as_str(),
+                illust.img_hash.as_str(),
+                hashes,
+            ))
+        })
+        .collect();
+    recognition::to_bytes(hashes)
 }
 
 #[cfg(test)]
 mod image_similarity_tests {
     use super::*;
     use hocg::{Card, CardIllustration, CardRarity, Localized};
-    use hocg_fan_sim_assets_cli::img_hash::{to_art_hash, to_placeholder};
+    use hocg_fan_sim_assets_cli::img_hash::{to_placeholder, to_recognition};
 
     fn card_with_images() -> CardsDatabase {
         let illustrations = [
@@ -949,17 +977,32 @@ mod image_similarity_tests {
             .img_path
             .japanese = Some("missing-image.webp".to_owned());
         cards.get_mut("hBP09-105").unwrap().illustrations[1].img_placeholder = "stale".to_owned();
-        cards.get_mut("hBP09-105").unwrap().illustrations[1].art_hash = "stale".to_owned();
         update_placeholders(&mut cards, &grids);
         let illustrations = &cards["hBP09-105"].illustrations;
         let image = image::open(images.join("hBP09-105_U.webp"))
             .unwrap()
             .into_rgb8();
         assert_eq!(illustrations[0].img_placeholder, to_placeholder(&image));
-        assert_eq!(illustrations[0].art_hash, to_art_hash(&image));
         // no saved image, no preview
         assert_eq!(illustrations[1].img_placeholder, "");
-        assert_eq!(illustrations[1].art_hash, "");
+    }
+
+    #[test]
+    fn recognition_hashes_come_from_the_saved_images() {
+        let mut cards = card_with_images();
+        let images = test_images();
+        let grids = ImageGrids::new(&images, &images);
+        let illustrations = &mut cards.get_mut("hBP09-105").unwrap().illustrations;
+        illustrations[0].img_hash = "first".to_owned();
+        illustrations[1].img_path.japanese = Some("missing-image.webp".to_owned());
+        let bytes = recognition_bytes(&cards, &grids);
+        let table = recognition::RecognitionTable::parse(&bytes).unwrap();
+        let image = image::open(images.join("hBP09-105_U.webp"))
+            .unwrap()
+            .into_rgb8();
+        assert_eq!(table.get("first"), Some(&to_recognition(&image)));
+        // no saved image, no hashes
+        assert_eq!(table.len(), 1);
     }
 
     #[test]

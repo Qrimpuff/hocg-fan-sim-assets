@@ -1,5 +1,5 @@
 //! Hashes of the artwork of a card image, to recognize cards in photos (see
-//! [`crate::CardIllustration::art_hash`]).
+//! [`crate::recognition`]).
 //!
 //! In photos, cards are lit unevenly, glossy, worn or foiled, and their frames and texts look
 //! alike from card to card: the image hash of the whole card ([`crate::img_hash`]) is not
@@ -15,12 +15,6 @@
 //! The light of the artwork is sampled in [`SAMPLES`] cells over [`WINDOW`] of the card (see
 //! [`ArtHash::of_light`]): a reader of photos samples its own crops of cards the same way, and
 //! compares them with the hashes of the illustrations ([`ArtHash::dist`]).
-
-use base64::{Engine, engine::general_purpose::STANDARD_NO_PAD};
-
-/// The version of the hash, the first part of its string.
-const VERSION: &str = "v1";
-const KEY_HASH: &str = "HOG";
 
 /// The artwork of a card: left, top, width, height, in fractions of the card.
 pub const WINDOW: [f32; 4] = [0.06, 0.10, 0.88, 0.52];
@@ -59,16 +53,6 @@ pub struct Activity {
 }
 
 impl ArtHash {
-    /// Reads a hash (`v1|HOG=..`). Hashes of other versions are not read.
-    pub fn parse(s: &str) -> Option<Self> {
-        let mut parts = s.split('|');
-        if parts.next() != Some(VERSION) {
-            return None;
-        }
-        let value = parts.find_map(|part| part.strip_prefix(KEY_HASH)?.strip_prefix('='))?;
-        Self::from_bytes(&STANDARD_NO_PAD.decode(value).ok()?)
-    }
-
     /// A hash from its bytes (see [`Self::to_bytes`]), `None` if there are not [`BYTES`].
     pub fn from_bytes(bytes: &[u8]) -> Option<Self> {
         if bytes.len() != BYTES {
@@ -190,13 +174,6 @@ impl ArtHash {
     }
 }
 
-impl std::fmt::Display for ArtHash {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let bytes = STANDARD_NO_PAD.encode(self.to_bytes());
-        write!(f, "{VERSION}|{KEY_HASH}={bytes}")
-    }
-}
-
 /// The light of the artwork of a card image: [`SAMPLES`] cells over [`WINDOW`], each the average
 /// luma of the pixels of its area (rounded to whole pixels, at least one).
 pub fn light(width: usize, height: usize, rgb: &[u8]) -> Vec<f32> {
@@ -258,15 +235,10 @@ mod tests {
     }
 
     #[test]
-    fn strings_round_trip() {
+    fn bytes_round_trip() {
         let hash = ArtHash::of_image(200, 280, &card(200, 280, false));
-        let s = hash.to_string();
-        assert!(s.starts_with("v1|HOG="), "{s}");
-        assert_eq!(ArtHash::parse(&s), Some(hash));
         assert_eq!(ArtHash::from_bytes(&hash.to_bytes()), Some(hash));
-        assert_eq!(ArtHash::parse(&s.replace("v1", "v2")), None);
-        assert_eq!(ArtHash::parse("v1|HOG=AAAA"), None);
-        assert_eq!(ArtHash::parse(""), None);
+        assert_eq!(ArtHash::from_bytes(&[0; BYTES - 1]), None);
     }
 
     #[test]
