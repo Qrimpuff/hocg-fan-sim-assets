@@ -10,9 +10,7 @@ use image::DynamicImage;
 use indexmap::IndexMap;
 use itertools::Itertools;
 use parking_lot::{Condvar, Mutex, RwLock};
-use rayon::iter::{
-    IntoParallelIterator, IntoParallelRefIterator, ParallelBridge, ParallelIterator,
-};
+use rayon::iter::{IntoParallelIterator, ParallelBridge, ParallelIterator};
 use reqwest::Url;
 use scraper::{Html, Selector};
 use serde_json::Value;
@@ -318,7 +316,9 @@ pub fn yuyutei(all_cards: &mut CardsDatabase, mode: PriceCheckMode, grids: &Imag
                         // find the best match, otherwise
                         println!();
                         let images: Vec<_> = urls
-                            .par_iter()
+                            // not in parallel: the lock is held, and a rayon thread that waits here
+                            // can start another card, which deadlocks on the same lock
+                            .iter()
                             .filter_map(|(url, img_path, _)| {
                                 // skip "Now Printing" images
                                 if img_path.contains("noimage") {
@@ -806,7 +806,9 @@ pub fn tcgplayer(all_cards: &mut CardsDatabase, mode: PriceCheckMode, grids: &Im
                         // find the best match, otherwise
                         println!();
                         let images: Vec<_> = product_ids
-                            .par_iter()
+                            // not in parallel: the lock is held, and a rayon thread that waits here
+                            // can start another card, which deadlocks on the same lock
+                            .iter()
                             .filter_map(|(product_id, img_path)| {
                                 // download the image
                                 println!("Checking TCGplayer image: {img_path}");
