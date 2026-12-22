@@ -62300,19 +62300,22 @@
         "name": { "jp": "この絆が私達！", "en": "That's Our Bond!" },
         "text": {
           "jp": "自分の推しホロメンの色が緑か青か黄なら、自分のアーカイブの青エールを自分の#ID1期生を持つホロメン1～3人に1枚ずつ送る。",
-          "en": "If your Oshi holomem's color is green, blue or yellow, send 1 blue cheer each from your archive to 1~3 of your holomem with #ID Gen 1."
+          "en": "If the color of your Oshi holomem is green, blue, or yellow, send 1 blue cheer each from your archive to 1~3 of your holomem with #ID Gen 1."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "colorless", "colorless", "colorless" ],
-        "name": { "jp": "ひとりじゃない、今は共に", "en": "You're Not Alone, We're Together Now" },
+        "name": {
+          "jp": "ひとりじゃない、今は共に",
+          "en": "I'm Not Alone Anymore, with Others Here Together with Me"
+        },
         "power": "130",
         "advantage": [ "red", 50 ],
         "text": {
           "jp": "このホロメンに付いているエール3枚をアーカイブできる:自分のデッキを3枚引く。",
-          "en": "You may archive 3 cheers from this holomem: Draw 3 cards."
+          "en": "You may archive 3 cheers attached to this holomem: Draw 3 cards."
         }
       }
     ],
@@ -64167,7 +64170,7 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "楽しい月曜日だよー！！！！！！！！", "en": "It's a Fun Monday!!!!!!!!" },
+        "name": { "jp": "楽しい月曜日だよー！！！！！！！！", "en": "Fun Monday!!!!!!!!" },
         "text": {
           "jp": "自分のステージの#歌を持つ2ndホロメン1人を選ぶ。このターンの間、選んだホロメンのアーツ+20。",
           "en": "Choose 1 2nd holomem with #Singing on your stage. During this turn, the chosen holomem gets Arts+20."
@@ -64175,7 +64178,7 @@
       }
     ],
     "arts": [
-      { "cheers": [ "colorless" ], "name": { "jp": "れろれろれろれろ", "en": "Nerr Nerrrr" }, "power": "20" }
+      { "cheers": [ "colorless" ], "name": { "jp": "れろれろれろれろ", "en": "Pbbbt" }, "power": "20" }
     ],
     "tags": [
       { "jp": "#DEV_IS", "en": "#DEV_IS" },
