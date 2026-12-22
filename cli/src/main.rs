@@ -900,6 +900,11 @@ fn recognition_bytes(all_cards: &CardsDatabase, grids: &ImageGrids) -> Vec<u8> {
         .values()
         .flat_map(|card| &card.illustrations)
         .filter(|illust| !illust.img_hash.is_empty())
+        // (always in the same order: when a foil has the `img_hash` of the usual card, the foil is
+        // kept, as it was in the hashes that photos were tested with)
+        .sorted_by(|a, b| {
+            (&a.card_number, &a.rarity, &a.img_path).cmp(&(&b.card_number, &b.rarity, &b.img_path))
+        })
         .collect_vec()
         .into_par_iter()
         .filter_map(|illust| {

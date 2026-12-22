@@ -10,7 +10,7 @@
 //! illustrations of a card can change, and the path of an unreleased image can be reused. They
 //! are sorted by card number, then by key, so the file only changes where the images did.
 
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::HashMap;
 
 use crate::art_hash::{self, ArtHash};
 use crate::whole_hash::{self, WholeHash};
@@ -47,24 +47,22 @@ pub fn key(img_hash: &str) -> u64 {
 }
 
 /// The bytes of the file, from the card number, the `img_hash` and the hashes of each
-/// illustration, in any order. An image shared by illustrations is there once.
+/// illustration. When some have the same `img_hash` (e.g. a card and its foil), the last one is
+/// kept: other than that, their order doesn't matter.
 pub fn to_bytes<'a>(
     illustrations: impl IntoIterator<Item = (&'a str, &'a str, RecognitionHashes)>,
 ) -> Vec<u8> {
-    let mut records = BTreeMap::new();
+    let mut records = HashMap::new();
     for (card_number, img_hash, hashes) in illustrations {
-        let (art, whole) = (hashes.art.to_bytes(), hashes.whole.to_bytes());
-        // (also sorted by the hashes, to always keep the same ones for a key)
-        records.insert((card_number, key(img_hash), art, whole), ());
+        records.insert(key(img_hash), (card_number, hashes));
     }
-    let mut keys = HashSet::new();
-    let mut bytes = vec![];
-    for (_, key, art, whole) in records.into_keys() {
-        if keys.insert(key) {
-            bytes.extend(key.to_le_bytes());
-            bytes.extend(art);
-            bytes.extend(whole);
-        }
+    let mut records: Vec<_> = records.into_iter().collect();
+    records.sort_by_key(|&(key, (card_number, _))| (card_number, key));
+    let mut bytes = Vec::with_capacity(records.len() * RECORD);
+    for (key, (_, hashes)) in records {
+        bytes.extend(key.to_le_bytes());
+        bytes.extend(hashes.art.to_bytes());
+        bytes.extend(hashes.whole.to_bytes());
     }
     bytes
 }
@@ -136,17 +134,18 @@ mod tests {
             ("hBP02-001", "d", hashes(4)),
             ("hBP01-001", "a", hashes(1)),
             ("hBP01-001", "b", hashes(2)),
-            // the same image for another card, and the same image hash for another image
-            ("hBP02-001", "a", hashes(1)),
-            ("hBP01-001", "b", hashes(3)),
         ];
         let bytes = to_bytes(illustrations.iter().copied());
         illustrations.reverse();
-        assert_eq!(to_bytes(illustrations), bytes);
+        assert_eq!(to_bytes(illustrations.iter().copied()), bytes);
         assert_eq!(bytes.len(), 3 * RECORD);
         // sorted by card number
         assert_eq!(bytes[2 * RECORD..][..8], key("d").to_le_bytes());
+        // the last one with an image hash is kept
+        illustrations.push(("hBP01-001", "b", hashes(3)));
+        let bytes = to_bytes(illustrations);
+        assert_eq!(bytes.len(), 3 * RECORD);
         let table = RecognitionTable::parse(&bytes).unwrap();
-        assert_eq!(table.get("b"), Some(&hashes(2)));
+        assert_eq!(table.get("b"), Some(&hashes(3)));
     }
 }
