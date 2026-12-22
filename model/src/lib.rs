@@ -1,4 +1,7 @@
-mod img_hash;
+pub mod art_hash;
+pub mod img_hash;
+pub mod recognition;
+pub mod whole_hash;
 
 use std::cmp::Reverse;
 use std::collections::{BTreeMap, BTreeSet};
@@ -9,7 +12,9 @@ use std::{cmp::Ordering, num::ParseIntError};
 use serde::ser::SerializeStruct;
 use serde::{Deserialize, Serialize, Serializer};
 
-pub use crate::img_hash::dist_hash;
+pub use crate::art_hash::ArtHash;
+pub use crate::img_hash::{ImgHash, dist_hash};
+pub use crate::whole_hash::WholeHash;
 /// Previews of card images: see [`CardIllustration::img_placeholder`].
 pub use hocg_fan_sim_assets_cardhash as cardhash;
 
