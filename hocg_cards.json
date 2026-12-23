@@ -59072,7 +59072,7 @@
         "name": { "jp": "Race with Me!!", "en": "Race with Me!!" },
         "text": {
           "jp": "自分のデッキから、[〈Bloom＆Gloom〉か〈GuyRyS〉]1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
-          "en": "Reveal 1 [<Bloom&Gloom> or <GuyRyS>] from your deck, and add it to hand. Then, shuffle the deck."
+          "en": "Reveal 1 [<Bloom & Gloom> or <GuyRyS>] from your deck, and add it to hand. Then, shuffle the deck."
         }
       }
     ],
@@ -63959,10 +63959,10 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "ロボ子さん↔ろぼさー", "en": "Robocosan↔Roboser" },
+        "name": { "jp": "ロボ子さん↔ろぼさー", "en": "Robocosan ↔ Roboser" },
         "text": {
           "jp": "自分のデッキから、〈ろぼさー〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。",
-          "en": "Reveal 1 <Roboser> from your deck, and add it to hand. Then, shuffle the deck."
+          "en": "Reveal 1 <Roboser> from your deck, and add it to your hand. Shuffle your deck."
         }
       }
     ],
@@ -65760,11 +65760,11 @@
   },
   "hBP08-105": {
     "card_number": "hBP08-105",
-    "name": { "jp": "Bloom＆Gloom", "en": "Bloom&Gloom" },
+    "name": { "jp": "Bloom＆Gloom", "en": "Bloom & Gloom" },
     "card_type": { "support": "mascot" },
     "text": {
       "jp": "このマスコットが付いているホロメンのHP+20。\n\n◆〈IRyS〉に付いていたら能力追加\nこのホロメンに白エールと紫エールが付いているなら、このホロメンのアーツ+20。\n\nマスコットは、自分のホロメン1人につき1枚だけ付けられる。",
-      "en": "The holomem this mascot is attached to gets +20 HP.\n\n◆Additional ability if attached to <IRyS>\nWhile this holomem has white cheer and purple cheer attached, this holomem gets Arts+20.\n\nOnly 1 mascot can be attached to each of your holomem."
+      "en": "The holomem this mascot is attached to gets +20 HP.\n\n◆Additional ability if attached to <IRyS>\nIf a white cheer and a purple cheer are attached to this holomem, this holomem gets Arts+20.\n\nOnly 1 mascot can be attached to each of your holomem."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
