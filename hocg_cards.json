@@ -60046,17 +60046,17 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "一緒に居てくれる時間", "en": "Time to Be Together" },
+        "name": { "jp": "一緒に居てくれる時間", "en": "We'll Be in It the Entire Time" },
         "text": {
           "jp": "このホロメンをお休みさせることができる。その後、自分のお休みしている#Justiceを持つホロメンが2人以上いるなら、自分のホロメン1人のHP50回復。",
-          "en": "You may rest this holomem. Then, if you have 2 or more resting holomem with #Justice, restore 50 HP to 1 of your holomem."
+          "en": "You may set this holomem to resting. If you have 2 or more resting holomem with #Justice, restore 50 HP to 1 of your holomem."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "green" ],
-        "name": { "jp": "とってもとっても特別！", "en": "Very, Very Special!" },
+        "name": { "jp": "とってもとっても特別！", "en": "It's Super Super Special!" },
         "power": "40"
       }
     ],
