@@ -28,7 +28,8 @@ use hocg_fan_sim_assets_cli::{
     },
 };
 use hocg_fan_sim_assets_model::{
-    self as hocg, CardsDatabase, ProductsDatabase, QnaDatabase, recognition,
+    self as hocg, CardIllustration, CardsDatabase, ProductsDatabase, QnaDatabase, card_codes,
+    recognition,
 };
 use itertools::Itertools;
 use json_pretty_compact::PrettyCompactFormatter;
@@ -152,6 +153,7 @@ fn main() {
     let qna_mapping_file = assets_path.join("hocg_qnas.json");
     let products_mapping_file = assets_path.join("hocg_products.json");
     let recognition_file = assets_path.join(recognition::FILE_NAME);
+    let card_codes_file = assets_path.join(card_codes::FILE_NAME);
     let images_jp_path = assets_path.join("img");
     let images_en_path = assets_path.join("img_en");
     // the grids of the images, made when they are needed to compare illustrations
@@ -463,6 +465,7 @@ fn main() {
         recognition_bytes(&all_cards, &image_grids),
     )
     .unwrap();
+    fs::write(&card_codes_file, card_codes_bytes(&all_cards, &image_grids)).unwrap();
 
     if args.zip_images {
         zip_images(
@@ -896,7 +899,24 @@ fn update_placeholders(all_cards: &mut CardsDatabase, grids: &ImageGrids) {
 /// The bytes of the [`recognition`] file: the hashes of the saved image of every illustration
 /// that has one, made again on every run like the placeholders.
 fn recognition_bytes(all_cards: &CardsDatabase, grids: &ImageGrids) -> Vec<u8> {
-    let hashes: Vec<_> = all_cards
+    recognition::to_bytes(of_hashed_images(all_cards, |illust| {
+        grids.recognition(illust)
+    }))
+}
+
+/// The bytes of the [`card_codes`] file: the code of the saved image of every illustration that has
+/// one, made again on every run too.
+fn card_codes_bytes(all_cards: &CardsDatabase, grids: &ImageGrids) -> Vec<u8> {
+    card_codes::to_bytes(of_hashed_images(all_cards, |illust| grids.code(illust)))
+}
+
+/// The card number, the `img_hash` and what is made from the image of every illustration that has
+/// them.
+fn of_hashed_images<T: Send>(
+    all_cards: &CardsDatabase,
+    make: impl Fn(&CardIllustration) -> Option<T> + Sync,
+) -> Vec<(&str, &str, T)> {
+    all_cards
         .values()
         .flat_map(|card| &card.illustrations)
         .filter(|illust| !illust.img_hash.is_empty())
@@ -908,21 +928,20 @@ fn recognition_bytes(all_cards: &CardsDatabase, grids: &ImageGrids) -> Vec<u8> {
         .collect_vec()
         .into_par_iter()
         .filter_map(|illust| {
-            let hashes = grids.recognition(illust)?;
             Some((
                 illust.card_number.as_str(),
                 illust.img_hash.as_str(),
-                hashes,
+                make(illust)?,
             ))
         })
-        .collect();
-    recognition::to_bytes(hashes)
+        .collect()
 }
 
 #[cfg(test)]
 mod image_similarity_tests {
     use super::*;
     use hocg::{Card, CardIllustration, CardRarity, Localized};
+    use hocg_fan_sim_assets_cli::card_code::card_code;
     use hocg_fan_sim_assets_cli::img_hash::{to_placeholder, to_recognition};
 
     fn card_with_images() -> CardsDatabase {
@@ -1008,6 +1027,10 @@ mod image_similarity_tests {
         assert_eq!(table.get("first"), Some(&to_recognition(&image)));
         // no saved image, no hashes
         assert_eq!(table.len(), 1);
+
+        let codes = card_codes::CardCodes::parse(&card_codes_bytes(&cards, &grids)).unwrap();
+        assert_eq!(codes.get("first"), card_code(&image).as_ref());
+        assert_eq!(codes.len(), 1);
     }
 
     #[test]

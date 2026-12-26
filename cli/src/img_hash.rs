@@ -21,7 +21,8 @@
 //! Grids are not stored in the hash: [`ImageGrids`] makes them from the saved images when
 //! they are needed, and keeps them for the rest of the run. It also makes the placeholders
 //! of the images ([`to_placeholder`]), stored next to the hash as a preview of the image, and
-//! their hashes to recognize cards in photos ([`to_recognition`]), saved in their own file.
+//! their hashes to recognize cards in photos ([`to_recognition`]), saved in their own file, like
+//! their codes for the network that does the same ([`card_code`]).
 
 use std::{
     collections::HashMap,
@@ -33,13 +34,15 @@ use std::{
 
 pub use hocg_fan_sim_assets_model::dist_hash;
 use hocg_fan_sim_assets_model::{
-    CardIllustration, Language, cardhash, recognition::RecognitionHashes,
+    CardIllustration, Language, card_codes::CardCode, cardhash, recognition::RecognitionHashes,
 };
 use image::{GrayImage, RgbImage, imageops};
 use image_hasher::HasherConfig;
 use itertools::Itertools;
 use palette::{Hsv, IntoColor, Srgb};
 use parking_lot::Mutex;
+
+use crate::card_code::card_code;
 
 const DEBUG: bool = false;
 
@@ -232,6 +235,33 @@ impl ImageGrids {
     pub fn recognition(&self, illust: &CardIllustration) -> Option<RecognitionHashes> {
         let (_, path) = self.image_of(illust)?;
         Some(self.summary_at(&path)?.recognition)
+    }
+
+    /// The code to recognize an illustration in photos with a network, of the image its grid is made
+    /// from (see [`Self::image_of`]), `None` if its image is missing, cannot be decoded, or is not
+    /// of a whole card (with a warning when there is an image). It is not kept: it takes longer to make than to decode the image again, and
+    /// is only needed once, for the file of the codes.
+    pub fn code(&self, illust: &CardIllustration) -> Option<CardCode> {
+        let (_, path) = self.image_of(illust)?;
+        if !path.exists() {
+            return None;
+        }
+        let skipped = |reason: &str| {
+            let number = &illust.card_number;
+            eprintln!("Warning: no code to recognize {number} in photos, {reason}: {path:?}");
+        };
+        let img = image::open(&path)
+            .inspect_err(|e| skipped(&format!("its image cannot be decoded ({e})")))
+            .ok()?
+            .into_rgb8();
+        let code = card_code(&img);
+        if code.is_none() {
+            let (width, height) = img.dimensions();
+            skipped(&format!(
+                "its image is not of a whole card ({width}x{height})"
+            ));
+        }
+        code
     }
 
     fn summary_at(&self, path: &Path) -> Option<ImageSummary> {
