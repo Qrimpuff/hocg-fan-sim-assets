@@ -1,4 +1,5 @@
 pub mod art_hash;
+pub mod card_codes;
 pub mod img_hash;
 pub mod recognition;
 pub mod whole_hash;

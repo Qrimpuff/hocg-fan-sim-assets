@@ -273,6 +273,14 @@ file and reads it. The hashes are looked up by the `img_hash` of an illustration
 they are made needs a new version of the file, and the old one must stay for the apps that
 read it.
 
+Apps can also read photos with a small neural network, which compares the cards with a code of
+each image. The codes are made by the same network (`cli/src/card_code.rs`), so a new card is
+recognized without training it again. They are saved in `hocg_card_codes_v1.bin`, described and
+read by the `card_codes` module of the model crate. The network is trained in hocg-deck-convert
+(`detector/`), where `export_coder.py` writes the weights of `cli/src/card_code.bin`. Codes only go
+with the network they were made for: other weights need a new version of the file, and the old one
+must stay too.
+
 Unreleased images (samples, sheet crops, scans), and official images that are missing,
 are compared with the tolerant perceptual hash distance, which is also used to match
 images from other sources. The only per-card exception is `SAME_ACROSS_LANGUAGES` in
@@ -301,6 +309,7 @@ illustrations that have already been merged into one entry.
   - `hocg_cards.json` - Complete card database
   - `hocg_qnas.json` - Generated questions & answers database
   - `hocg_recognition_v1.bin` - Hashes to recognize cards in photos
+  - `hocg_card_codes_v1.bin` - Codes to recognize cards in photos with a neural network
   - `img/` - Downloaded card images (Japanese)
   - `img_en/` - Proxy card images (English)
 
