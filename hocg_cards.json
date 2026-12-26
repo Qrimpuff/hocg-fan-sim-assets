@@ -61618,10 +61618,10 @@
     "keywords": [
       {
         "type": "bloom",
-        "name": { "jp": "グーテンモルゲン -穏やかな朝-", "en": "Guten Morgen -Good Morning-" },
+        "name": { "jp": "グーテンモルゲン -穏やかな朝-", "en": "Guten Morgen -A Peaceful Morning-" },
         "text": {
           "jp": "自分の手札1～3枚をアーカイブできる:自分のステージのホロメン1人を選ぶ。この能力でアーカイブしたカード1枚につき、このターンの間、選んだホロメンのアーツ+10。",
-          "en": "You may archive 1~3 cards from your hand: Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+10 for each card archived by this ability."
+          "en": "You may archive 1~3 cards from your hand: Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+10 for each card archived this way."
         }
       }
     ],
