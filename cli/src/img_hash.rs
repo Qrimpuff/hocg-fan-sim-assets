@@ -239,11 +239,29 @@ impl ImageGrids {
 
     /// The code to recognize an illustration in photos with a network, of the image its grid is made
     /// from (see [`Self::image_of`]), `None` if its image is missing, cannot be decoded, or is not
-    /// of a whole card. It is not kept: it takes longer to make than to decode the image again, and
+    /// of a whole card (with a warning when there is an image). It is not kept: it takes longer to make than to decode the image again, and
     /// is only needed once, for the file of the codes.
     pub fn code(&self, illust: &CardIllustration) -> Option<CardCode> {
         let (_, path) = self.image_of(illust)?;
-        card_code(&image::open(path).ok()?.into_rgb8())
+        if !path.exists() {
+            return None;
+        }
+        let skipped = |reason: &str| {
+            let number = &illust.card_number;
+            eprintln!("Warning: no code to recognize {number} in photos, {reason}: {path:?}");
+        };
+        let img = image::open(&path)
+            .inspect_err(|e| skipped(&format!("its image cannot be decoded ({e})")))
+            .ok()?
+            .into_rgb8();
+        let code = card_code(&img);
+        if code.is_none() {
+            let (width, height) = img.dimensions();
+            skipped(&format!(
+                "its image is not of a whole card ({width}x{height})"
+            ));
+        }
+        code
     }
 
     fn summary_at(&self, path: &Path) -> Option<ImageSummary> {

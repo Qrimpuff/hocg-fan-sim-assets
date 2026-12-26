@@ -322,6 +322,25 @@ fn from_half(bits: u16) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use hocg_fan_sim_assets_model::card_codes::FILE_NAME;
+    use sha2::{Digest, Sha256};
+
+    /// Codes only go with the network they were made for: apps already released would misread the
+    /// cards with others. New weights need a new version in the name of the file of the codes, then
+    /// both are changed here.
+    #[test]
+    fn new_weights_need_a_new_file() {
+        let digest = Sha256::digest(WEIGHTS);
+        let digest: String = digest.iter().map(|b| format!("{b:02x}")).collect();
+        assert_eq!(
+            (FILE_NAME, digest.as_str()),
+            (
+                "hocg_card_codes_v1.bin",
+                "fca083c6154f6ac94730fa5b3240140edb391fc6d707cc6c03f6005c43c30a4c"
+            ),
+            "the weights and the version of the file must change together"
+        );
+    }
 
     #[test]
     fn halves_are_read() {
