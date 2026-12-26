@@ -5,8 +5,8 @@ version.workspace = true
 autotests = false
 
 [dependencies]
+base64 = { workspace = true }
 hocg-fan-sim-assets-cardhash = { workspace = true }
-image_hasher = { workspace = true }
 serde = { workspace = true }
 
 [dev-dependencies]
