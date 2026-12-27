@@ -61089,7 +61089,7 @@
     "arts": [
       {
         "cheers": [ "red" ],
-        "name": { "jp": "やったぁ大勝ちだ！！", "en": "Yay, a Big Win!" },
+        "name": { "jp": "やったぁ大勝ちだ！！", "en": "Yay, I Won Big!!" },
         "power": "10+",
         "text": {
           "jp": "このホロメンに青エールが付いているなら、このアーツ+30。",
@@ -65660,7 +65660,7 @@
     "card_type": { "support": "event" },
     "text": {
       "jp": "以下の能力から1つを選んで使う。\n\n■自分の#トリを持つホロメンのエール1枚をアーカイブする。アーカイブしたなら、自分のデッキを2枚引いた後、手札1枚をデッキの下に戻す。\n■自分のアーカイブのエール1枚を自分の#トリを持つホロメンに送る。\n\n自分の〈HOLOTORI〉はターンに1回しか使えない。",
-      "en": "Choose 1 of the following abilities to use.\n\n■Archive 1 cheer from your holomem with #Bird. If you archived a cheer, draw 2 cards, and return 1 card from your hand to the bottom of the deck.\n■Send 1 cheer from your archive to your holomem with #Bird.\n\nYou may only use <HOLOTORI> once per turn."
+      "en": "Choose 1 of the following abilities and use it.\n\n■Archive 1 cheer from your holomem with #Bird. If you archived a cheer this way, draw 2 cards, and return 1 card from your hand to the bottom of your deck.\n■Send 1 cheer from your archive to your holomem with #Bird.\n\nYou may only use <HOLOTORI> once per turn."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
@@ -80038,7 +80038,7 @@
     "card_type": { "support": "event" },
     "text": {
       "jp": "このカードは、自分の推しホロメンが〈アユンダ・リス〉でなければ使えない。\n\n以下の能力から1つを選んで使う。\n\n■相手のアーカイブのエール以外のカードを1枚選ぶ。選んだカードを相手のデッキの下に戻す。\n■相手は、自身のステージのツール1枚をアーカイブする。\n\n自分の〈アユンダモード〉はターンに1回しか使えない。",
-      "en": "This card can only be used if your Oshi holomem is <Ayunda Risu>.\n\nChoose 1 of the following abilities to use.\n■Choose 1 card other than cheer from your opponent's archive. Return the chosen card to the bottom of your opponent's deck.\n■Your opponent archives 1 tool from their stage.\n\nYou may only use <Ayunda Mode> once per turn."
+      "en": "This card can only be used if your Oshi holomem is <Ayunda Risu>.\n\nChoose 1 of the following abilities and use it.\n\n■Choose 1 card other than cheer from your opponent's archive. Return the chosen card to the bottom of your opponent's deck.\n■Your opponent archives 1 tool from their stage.\n\nYou may only use <Ayunda Mode> once per turn."
     },
     "max_amount": { "jp": 4 },
     "illustrations": [
