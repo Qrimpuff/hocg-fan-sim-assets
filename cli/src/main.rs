@@ -14,12 +14,14 @@ use hocg_fan_sim_assets_cli::{
         deck_log::retrieve_card_info_from_deck_log, fill_cheer_basics,
         hololive_official::retrieve_card_info_from_hololive,
     },
+    former_names::SavedNames,
     holoburi::import_holoburi,
     holodelta::{import_holodelta, import_holodelta_db},
     images::{PROXIES_FOLDER, download_images, prepare_en_proxy_images, zip_images},
     ogbajoj::{
         download_images_from_ogbajoj_sheet, retrieve_card_info_from_ogbajoj_sheet,
-        retrieve_product_info_from_ogbajoj_sheet, retrieve_qna_from_ogbajoj_sheet,
+        retrieve_meta_tags_from_ogbajoj_sheet, retrieve_product_info_from_ogbajoj_sheet,
+        retrieve_qna_from_ogbajoj_sheet,
     },
     price_check::{tcgplayer, yuyutei},
     products::{fix_promos_in_boosters, remove_unused_products},
@@ -67,7 +69,7 @@ struct Args {
     #[arg(short = 'z', long)]
     zip_images: bool,
 
-    /// Don't read existing file
+    /// Don't read existing file, except for the former names of the cards
     #[arg(short = 'c', long)]
     clean: bool,
 
@@ -221,12 +223,24 @@ fn main() {
     }
 
     let mut all_cards: CardsDatabase = CardsDatabase::new();
+    let mut saved_names = SavedNames::default();
 
     // load file
-    if !args.clean
-        && let Ok(s) = fs::read_to_string(&card_mapping_file)
-    {
-        all_cards = serde_json::from_str(&s).unwrap();
+    if let Ok(s) = fs::read_to_string(&card_mapping_file) {
+        match serde_json::from_str(&s) {
+            Ok(saved_cards) => {
+                // no source has the former names: a clean run keeps them too
+                saved_names = SavedNames::new(&saved_cards);
+                if !args.clean {
+                    all_cards = saved_cards;
+                }
+            }
+            Err(err) if args.clean => eprintln!(
+                "Warning: cannot read {}, the former names saved in it are lost: {err}",
+                card_mapping_file.display()
+            ),
+            Err(err) => panic!("cannot read {}: {err}", card_mapping_file.display()),
+        }
     }
     // grids are made from the images, older hashes still have one
     for illust in all_cards
@@ -339,6 +353,7 @@ fn main() {
     // import from ogbajoj
     if args.ogbajoj_sheet {
         retrieve_card_info_from_ogbajoj_sheet(&mut all_cards, ogbajoj_sheet_cache_dir);
+        retrieve_meta_tags_from_ogbajoj_sheet(&mut all_cards, ogbajoj_sheet_cache_dir);
     }
 
     // import promo sources (with the PR packs) and product names from ogbajoj, after the sheet
@@ -367,6 +382,10 @@ fn main() {
     if filled_count > 0 {
         println!("Filled {filled_count} cheer names and texts");
     }
+
+    // the fan names replaced by the official ones, once all the sources are imported
+    let replaced_count = saved_names.keep_former_names(&mut all_cards);
+    println!("Replaced {replaced_count} english names, kept as former names");
 
     // merge english cards
     merge_similar_cards(&mut all_cards, &image_grids);

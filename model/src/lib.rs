@@ -172,6 +172,11 @@ pub struct Card {
     pub card_number: String,
     #[serde(serialize_with = "Localized::full_serialize")]
     pub name: Localized<String>,
+    /// Names the card had before, that players still use, from the oldest: the fan translations
+    /// replaced by the official English name, e.g. ["Mane-chan"] for "Manager-chan". Not in
+    /// [`Card::names`]: the texts of the cards don't refer to them.
+    #[serde(skip_serializing_if = "is_default")]
+    pub former_names: Localized<Vec<String>>,
     pub card_type: CardType,
     #[serde(skip_serializing_if = "is_default")]
     pub colors: Vec<Color>, // oshi, holomem
@@ -198,6 +203,11 @@ pub struct Card {
     pub extra: Option<Extra>, // holomem, support
     #[serde(skip_serializing_if = "is_default")]
     pub tags: Vec<Tag>, // holomem, support
+    /// Words to search the card with, from the "Meta Tags" of @ogbajoj's sheet: nicknames and
+    /// romaji ("teki", "giriwaru"), and what the card does ("draw", "gravity"), in lowercase. They
+    /// are not the tags printed on the card.
+    #[serde(skip_serializing_if = "is_default")]
+    pub meta_tags: Vec<String>,
     #[serde(skip_serializing_if = "is_default")]
     pub baton_pass: Vec<Color>, // holomem
     pub max_amount: Localized<u32>, //different restrictions per language

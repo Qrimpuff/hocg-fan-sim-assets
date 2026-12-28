@@ -1,5 +1,6 @@
 pub mod card_code;
 pub mod data;
+pub mod former_names;
 pub mod holoburi;
 pub mod holodelta;
 pub mod images;
