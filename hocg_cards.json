@@ -64211,17 +64211,17 @@
     "keywords": [
       {
         "type": "collab",
-        "name": { "jp": "おいしいごはんの夢", "en": "Dreaming of Delicious Food" },
+        "name": { "jp": "おいしいごはんの夢", "en": "Dream of Delicious Food" },
         "text": {
           "jp": "自分のデッキの上から3枚を見る。その中から、[#料理を持つホロメンと#食べ物を持つイベント]1枚ずつを公開し、手札に加える。そして残ったカードを好きな順でデッキの下に戻す。",
-          "en": "Look at the top 3 cards of your deck. Reveal 1 [holomem with #Cooking and/or event with #Food] each from among them, and add the revealed cards to hand. Then, return the remaining cards to the bottom of the deck in any order."
+          "en": "Look at the top 3 cards of your deck. Reveal 1 holomem with #Cooking and 1 event with #Food from among them, and add them to your hand. Return the remaining cards to the bottom of your deck in any order."
         }
       }
     ],
     "arts": [
       {
         "cheers": [ "purple", "colorless", "colorless" ],
-        "name": { "jp": "ごはんをいっぱい食べたあとには……", "en": "After Eating a Big Meal" },
+        "name": { "jp": "ごはんをいっぱい食べたあとには……", "en": "After Having a Big Meal..." },
         "power": "120",
         "advantage": [ "blue", 50 ],
         "text": {
@@ -65389,7 +65389,7 @@
     "card_type": { "support": "event" },
     "text": {
       "jp": "このカードは、自分のステージのホロメン全員が〈癒月ちょこ〉で、自分のライフが3以下でなければ使えない。\n\nこのターンの間、自分のステージの[Debutホロメンと1stホロメン]全員のアーツ+20。その後、自分のステージの2ndホロメン全員のアーツ+60。\n\n自分の〈ちょこのなすユッケ〉はターンに1回しか使えない。",
-      "en": "This card can only be used if all holomem on your stage are <Yuzuki Choco> and your life is 3 or less.\n\nDuring this turn, all [Debut holomem and 1st holomem] on your stage get Arts+20. Then, all 2nd holomem on your stage get Arts+60.\n\nYou may only use <Choco's Eggplant Yukhoe> once per turn."
+      "en": "This card can only be used if all holomem on your stage are <Yuzuki Choco>, and your life is 3 or less.\n\nDuring this turn, all [Debut holomem and 1st holomem] on your stage get Arts+20, and all 2nd holomem on your stage get Arts+60.\n\nYou may only use <Choco's Eggplant Yukhoe> once per turn."
     },
     "tags": [ { "jp": "#食べ物", "en": "#Food" } ],
     "max_amount": { "jp": 4 },
