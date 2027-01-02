@@ -212,6 +212,13 @@ pub mod deck_log {
                 if self.manage_id == Some(419) {
                     self.img = "hBP02/EN_hBP02-084_SEC.png".into();
                 }
+
+                // fix the max amount of the restricted cards (IRyS and ASMR Microphone), update
+                // when the official list changes:
+                // https://en.hololive-official-cardgame.com/news_detail/deck-construction-rules/
+                if ["hBP01-030", "hBP07-101"].contains(&self.card_number.as_str()) {
+                    self.max = self.max.min(1);
+                }
             }
         }
     }
@@ -552,6 +559,33 @@ pub mod deck_log {
                 format!("http://{}/", listener.local_addr().unwrap())
             };
             assert!(fetch(&url, &no_delay).is_err());
+        }
+
+        #[test]
+        fn test_fix_restricted_cards() {
+            let fixed_max = |card_number: &str, max: u32, language: Language| {
+                let mut card = DeckLogCard {
+                    manage_id: None,
+                    card_number: card_number.into(),
+                    card_kind: "Support - Item".into(),
+                    name: String::new(),
+                    rare: "U".into(),
+                    img: String::new(),
+                    bloom_level: String::new(),
+                    max,
+                };
+                card.fix_card(language);
+                card.max
+            };
+
+            assert_eq!(fixed_max("hBP07-101", 4, Language::English), 1);
+            assert_eq!(fixed_max("hBP01-030", 1, Language::English), 1);
+            // a stricter limit is kept
+            assert_eq!(fixed_max("hBP07-101", 0, Language::English), 0);
+            // only the English list
+            assert_eq!(fixed_max("hBP07-101", 4, Language::Japanese), 4);
+            // not a restricted card
+            assert_eq!(fixed_max("hBP07-100", 4, Language::English), 4);
         }
     }
 }
