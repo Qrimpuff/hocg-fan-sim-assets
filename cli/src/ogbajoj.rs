@@ -711,6 +711,75 @@ pub fn retrieve_card_info_from_ogbajoj_sheet(
     println!("Missing english names: {missing_english}");
 }
 
+/// Retrieves the "Meta Tags" of the cards: the words to search them with, by card number. They are
+/// only in the Master Sheet, and nothing else is read from it: its data is less reliable than the
+/// other tabs. The cards that are not in the database are not added.
+pub fn retrieve_meta_tags_from_ogbajoj_sheet(
+    all_cards: &mut CardsDatabase,
+    cache_dir: Option<&Path>,
+) {
+    let meta_tags = retrieve_spreadsheet(cache_dir)
+        .and_then(|spreadsheet| {
+            spreadsheet
+                .sheets
+                .into_iter()
+                .find(|sheet| sheet.properties.title == "Master Sheet")
+        })
+        .and_then(|sheet| retrieve_sheet_html(sheet.properties.sheet_id, cache_dir))
+        .map(|html| parse_meta_tags(&html))
+        .unwrap_or_default();
+    if meta_tags.is_empty() {
+        eprintln!("Warning: no meta tags found in @ogbajoj's sheet, keeping the saved ones");
+        return;
+    }
+
+    let mut updated_count = 0;
+    for (number, card) in all_cards.iter_mut() {
+        card.meta_tags = meta_tags.get(number).cloned().unwrap_or_default();
+        updated_count += usize::from(!card.meta_tags.is_empty());
+    }
+    println!("Meta tags of {updated_count} cards");
+}
+
+/// The words of the "Meta Tags" column by card number, in lowercase. Empty if the columns are not
+/// found.
+fn parse_meta_tags(html: &str) -> BTreeMap<String, Vec<String>> {
+    let tr_sel = Selector::parse("tr").unwrap();
+    let td_sel = Selector::parse("td").unwrap();
+
+    let mut meta_tags: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let mut columns = None;
+    // the tab comes split in several tables, only the first one has the header
+    for tr in Html::parse_document(html).select(&tr_sel) {
+        let tds = tr.select(&td_sel).collect_vec();
+        let Some((set_code_idx, meta_tags_idx)) = columns else {
+            let find = |name: &str| {
+                tds.iter().position(|td| {
+                    let header = td.text().collect::<String>().to_ascii_lowercase();
+                    header.trim() == name
+                })
+            };
+            columns = find("setcode").zip(find("meta tags"));
+            continue;
+        };
+
+        let set_code = extract_cell_text(&tds, Some(set_code_idx));
+        if set_code.is_empty() {
+            continue;
+        }
+        for word in extract_cell_text(&tds, Some(meta_tags_idx))
+            .to_lowercase()
+            .split_whitespace()
+        {
+            let words = meta_tags.entry(set_code.clone()).or_default();
+            if !words.iter().any(|w| w == word) {
+                words.push(word.to_owned());
+            }
+        }
+    }
+    meta_tags
+}
+
 pub fn download_images_from_ogbajoj_sheet(
     images_jp_path: &Path,
     images_en_path: &Path,
@@ -3314,6 +3383,40 @@ mod pr_pack_tests {
                 vec!["Basic PR Pack vol 8"]
             ]
         );
+    }
+
+    #[test]
+    fn test_parse_meta_tags() {
+        let row = |cells: [&str; 4]| {
+            let tds = cells.map(|cell| format!("<td>{cell}</td>")).join("");
+            format!("<tr><th id=\"118173957R1\">1</th>{tds}</tr>")
+        };
+        let html = format!(
+            "<table>{}{}{}</table><table>{}{}</table>",
+            row(["Setcode", "Card Name", "Tags", "Meta Tags"]),
+            row(["hBP07-099", "Oink!", "#Fan", "buhi  Kaela<br>draw buhi"]),
+            row(["hBP11-001", "New", "#JP", ""]),
+            // the next table has no header
+            row(["hBP08-094", "Dad", "", "papakin"]),
+            row(["", "", "", "note"]),
+        );
+        assert_eq!(
+            parse_meta_tags(&html),
+            BTreeMap::from([
+                (
+                    "hBP07-099".to_owned(),
+                    vec!["buhi".to_owned(), "kaela".to_owned(), "draw".to_owned()]
+                ),
+                ("hBP08-094".to_owned(), vec!["papakin".to_owned()]),
+            ])
+        );
+
+        // without the column, nothing is read
+        let html = format!(
+            "<table>{}</table>",
+            row(["Setcode", "Card Name", "Tags", "x"])
+        );
+        assert!(parse_meta_tags(&html).is_empty());
     }
 
     /// A tab of card rows, split in two tables like large tabs sometimes are, with the frozen rows

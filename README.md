@@ -71,7 +71,7 @@ Options:
           Package the image into a zip file
   
   -c, --clean
-          Don't read existing file
+          Don't read existing file, except for the former names of the cards
   
   -p, --proxy-path <PROXY_PATH>
           The path to the english proxy folder
@@ -317,10 +317,21 @@ illustrations that have already been merged into one entry.
 
 - **Deck Log** - The primary source for card information
 - **Hololive Official Website** - Additional card info for unreleased cards
-- **@ogbajoj's Sheet** - English translations and additional card details
+- **@ogbajoj's Sheet** - English translations and additional card details. The "Master Sheet" tab is less
+  reliable: only its "Meta Tags" are read (`meta_tags`), the words players search the cards with
 - **holoDelta Database** - Additional card image variants
 - **Yuyu-tei** - Japanese card pricing and marketplace information
 - **TCGPlayer** - English card pricing and marketplace information
+
+### Former names
+
+`former_names` has the names a card had before in `hocg_cards.json`: the fan translations that players
+still use after the official English name replaced them ("Mane-chan", now "Manager-chan"). The names are
+compared before and after each run, and no source has the old ones, so `--clean` reads them from the
+existing `hocg_cards.json`: don't delete it before a clean run.
+
+The names replaced before December 2026 are in `cli/src/former_names.json`, which is applied on every run.
+A wrong name that was kept can be removed by adding it to the `mistakes` of that file.
 
 ## Development
 
